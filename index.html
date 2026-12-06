@@ -20,15 +20,17 @@
 ════════════════════════════════════════════════════ */
 :root {
   /* Surfaces — Warm Lab Paper */
-  --bg:           #f4f4f1;
-  --bg2:          #ecece8;
-  --bg3:          #e4e4df;
-  --surface:      #ffffff;
-  --surface2:     #f9f9f7;
+  --bg:            #f4f4f1;
+  --bg2:           #eaeae4;
+  --bg3:           #dfdfd8;
+  --surface:       #ffffff;
+  --surface2:      #f8f8f5;
 
   /* Hairline Borders */
-  --border:       #d8d8d2;
-  --border2:      #c2c2ba;
+  --border:        #dcdcd5;
+  --border2:       #c4c4bc;
+  --border-strong: #b6b6ad;
+  --ink-rule:      #1e2025;
 
   /* Primary Instrument Accent — Technical Blue */
   --accent:       #1d4ed8;
@@ -78,8 +80,9 @@
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 
-  /* Structural Elevation (Overlays Only) */
+  /* Structural Elevation (Overlays & Focal Anchors Only) */
   --shadow-sm:    0 1px 2px rgba(22, 23, 26, 0.05);
+  --shadow-focal: 0 2px 6px rgba(22, 23, 26, 0.05), 0 10px 24px -6px rgba(22, 23, 26, 0.06);
   --shadow-md:    0 12px 32px rgba(22, 23, 26, 0.14);
   --header-bg:    rgba(244, 244, 241, 0.94);
 
@@ -92,29 +95,33 @@
 
   /* Dynamic Font Scale */
   --font-scale: 1;
-  --f-xs:   calc(10.5px * var(--font-scale));
-  --f-sm:   calc(11.5px * var(--font-scale));
-  --f-base: calc(12.5px * var(--font-scale));
-  --f-md:   calc(13px   * var(--font-scale));
-  --f-lg:   calc(14px   * var(--font-scale));
-  --f-xl:   calc(15px   * var(--font-scale));
-  --f-2xl:  calc(18px   * var(--font-scale));
-  --f-3xl:  calc(22px   * var(--font-scale));
-  --f-17:   calc(17px   * var(--font-scale));
-  --f-20:   calc(20px   * var(--font-scale));
-  --f-36:   calc(32px   * var(--font-scale));
-  --f-40:   calc(36px   * var(--font-scale));
+  --f-xs:      calc(10.5px * var(--font-scale));
+  --f-sm:      calc(11.5px * var(--font-scale));
+  --f-base:    calc(12.5px * var(--font-scale));
+  --f-md:      calc(13px   * var(--font-scale));
+  --f-lg:      calc(14px   * var(--font-scale));
+  --f-xl:      calc(15px   * var(--font-scale));
+  --f-2xl:     calc(18px   * var(--font-scale));
+  --f-3xl:     calc(22px   * var(--font-scale));
+  --f-hero-sm: calc(24px   * var(--font-scale));
+  --f-hero:    calc(28px   * var(--font-scale));
+  --f-17:      calc(17px   * var(--font-scale));
+  --f-20:      calc(20px   * var(--font-scale));
+  --f-36:      calc(32px   * var(--font-scale));
+  --f-40:      calc(36px   * var(--font-scale));
 }
 
 :root[data-theme=dark] {
-  --bg:           #111215;
-  --bg2:          #17191d;
-  --bg3:          #202329;
-  --surface:      #1a1c21;
-  --surface2:     #15171b;
+  --bg:            #111215;
+  --bg2:           #16181d;
+  --bg3:           #1f2229;
+  --surface:       #1c1f26;
+  --surface2:      #14161b;
 
-  --border:       #2a2d35;
-  --border2:      #3a3f4a;
+  --border:        #262932;
+  --border2:       #363b47;
+  --border-strong: #434958;
+  --ink-rule:      #60a5fa;
 
   --accent:       #60a5fa;
   --accent2:      #93c5fd;
@@ -156,6 +163,7 @@
   --text3:        #6c7282;
 
   --shadow-sm:    0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-focal: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   --shadow-md:    0 16px 40px rgba(0, 0, 0, 0.55);
   --header-bg:    rgba(17, 18, 21, 0.94);
 }
@@ -625,6 +633,12 @@ input[type=time],
 .btn-danger { background: var(--red-dim); color: var(--red); border-color: var(--red-line); }
 .btn-danger:hover:not(:disabled) { background: var(--solid-red); color: #fff; border-color: var(--solid-red); }
 
+.btn-tonal { background: var(--accent-dim); color: var(--accent); border-color: var(--accent-line); font-weight: 600; }
+.btn-tonal:hover:not(:disabled) { background: var(--solid-accent); color: #fff; border-color: var(--solid-accent); }
+
+.btn-danger-quiet { background: transparent; color: var(--text3); border-color: transparent; }
+.btn-danger-quiet:hover:not(:disabled) { background: var(--red-dim); color: var(--red); border-color: var(--red-line); }
+
 .btn-ghost { background: transparent; color: var(--text2); border-color: transparent; }
 .btn-ghost:hover:not(:disabled) { background: var(--bg3); color: var(--text); }
 
@@ -705,8 +719,15 @@ input[type=range]::-webkit-slider-thumb {
 ::placeholder { color: var(--text3); }
 
 input.inRequired, textarea.inRequired, select.inRequired {
-  border-color: var(--red) !important;
-  background: var(--red-dim) !important;
+  border-bottom-color: var(--amber-line) !important;
+  border-bottom-style: dashed !important;
+  background: transparent !important;
+}
+.sc-card input.inRequired {
+  background: var(--surface) !important;
+  border-style: solid !important;
+  border-color: var(--border2) !important;
+  border-bottom: 1.5px dashed var(--amber) !important;
 }
 
 .divider { height: 1px; background: var(--border); margin: 10px 0; }
@@ -740,12 +761,33 @@ input.inRequired, textarea.inRequired, select.inRequired {
 }
 
 /* ════════════════════════════════════════════════════
-   FORMULA WORKBENCH — 2-COLUMN SPLIT
+   FORMULA WORKBENCH — 2-COLUMN SPLIT + 3-TIER HIERARCHY
 ════════════════════════════════════════════════════ */
+.mobile-hud-strip {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--r);
+  padding: 6px 8px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.mh-cell { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.mh-k { font-size: 9.5px; color: var(--text3); font-weight: 600; }
+.mh-v { font-size: var(--f-md); font-weight: 700; color: var(--text); line-height: 1.25; }
+.mh-v.good { color: var(--green); }
+.mh-v.warn { color: var(--amber); }
+.mh-v.bad  { color: var(--red); }
+.mh-v.cyan { color: var(--cyan); }
+
 .formula-workbench {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 356px;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 368px;
+  gap: 18px;
   align-items: start;
 }
 .workbench-main { min-width: 0; }
@@ -759,12 +801,92 @@ input.inRequired, textarea.inRequired, select.inRequired {
 }
 .workbench-hud .card { margin-bottom: 0; }
 
-/* Metadata single-band strip */
+/* Tier-3 Flush Metadata Masthead */
+.meta-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  margin-bottom: 14px;
+  box-shadow: none;
+}
+.meta-card > .card-header {
+  min-height: 24px;
+  padding: 0 2px 4px;
+  background: transparent;
+  border-bottom: none;
+}
+.meta-card > .card-header:hover { background: transparent; }
+.meta-card > .card-header .card-title {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+}
+.meta-card > .card-body { padding: 2px 0 10px; }
+.meta-card.collapsed { margin-bottom: 10px; }
+
 .meta-grid {
   display: grid;
-  grid-template-columns: 124px 126px 96px minmax(0, 1fr);
-  gap: 8px;
+  grid-template-columns: 136px 118px 96px minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
 }
+.meta-card label { font-size: 10px; color: var(--text3); margin-bottom: 1px; }
+.meta-card input[type=text] {
+  height: 26px;
+  padding: 0 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom-color: var(--border);
+  border-radius: 0;
+  color: var(--text2);
+  font-size: var(--f-sm);
+}
+.meta-card input#exp-id {
+  font-size: var(--f-lg);
+  font-weight: 700;
+  color: var(--text);
+}
+.meta-card input[type=text]:hover { border-bottom-color: var(--border2); }
+.meta-card input[type=text]:focus {
+  background: var(--surface);
+  border-color: var(--accent) !important;
+  border-style: solid !important;
+  border-radius: var(--rs);
+  box-shadow: 0 0 0 2px var(--accent-dim);
+}
+
+/* Tier-1 Focal Formulation Ledger */
+.ledger-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 2.5px solid var(--ink-rule);
+  box-shadow: var(--shadow-focal);
+  margin-bottom: 16px;
+}
+.ledger-card > .card-header {
+  background: var(--surface);
+  min-height: 40px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.ledger-card > .card-header .card-title { font-size: var(--f-md); font-weight: 700; }
+
+.ledger-foot {
+  padding: 8px 14px;
+  background: var(--surface2);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: var(--f-xs);
+  color: var(--text2);
+}
+.ledger-foot strong { color: var(--text); font-weight: 700; }
 
 /* Inline-editable Formulation Ledger */
 .ledger-count {
@@ -795,7 +917,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
   grid-template-columns: minmax(140px, 1.45fr) 104px 104px 76px 50px 64px 28px;
   gap: 6px;
   align-items: center;
-  padding: 7px 10px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border);
   border-left: 3px solid var(--cat-other);
   background: var(--surface);
@@ -803,6 +925,56 @@ input.inRequired, textarea.inRequired, select.inRequired {
 }
 .reagent-row:last-child { border-bottom: none; }
 .reagent-row:hover { background: var(--surface2); }
+.reagent-row input[data-field="vol_or_mass"] {
+  background: var(--bg2);
+  border: 1px solid transparent;
+  border-bottom-color: var(--border2);
+  font-weight: 600;
+  color: var(--text);
+  font-size: var(--f-md);
+}
+.reagent-row input[data-field="actual_vol_or_mass"] {
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 1px dashed var(--border2);
+  color: var(--green);
+  font-weight: 600;
+}
+.reagent-row input[data-field="actual_vol_or_mass"]:placeholder-shown {
+  color: var(--text3);
+  font-weight: 400;
+}
+.reagent-row input[data-field="mw"],
+.reagent-row input[data-field="f"],
+.reagent-density-wrap input {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text3);
+  font-size: var(--f-xs);
+}
+.reagent-row:hover input[data-field="mw"],
+.reagent-row:hover input[data-field="f"],
+.reagent-row:hover .reagent-density-wrap input {
+  border-bottom-color: var(--border);
+  color: var(--text2);
+}
+.reagent-row input:hover {
+  background: var(--surface);
+  border-color: var(--border2) !important;
+  border-style: solid !important;
+}
+.reagent-row input:focus {
+  background: var(--surface) !important;
+  border-color: var(--accent) !important;
+  border-style: solid !important;
+  color: var(--text) !important;
+  box-shadow: 0 0 0 2px var(--accent-dim);
+}
+@media (hover: hover) {
+  .reagent-row .row-del { opacity: 0.22; transition: opacity 0.12s; }
+  .reagent-row:hover .row-del,
+  .reagent-row:focus-within .row-del { opacity: 1; }
+}
 .reagent-row[data-cat="polyol"]  { border-left-color: var(--cat-polyol); }
 .reagent-row[data-cat="iso"]     { border-left-color: var(--cat-iso); }
 .reagent-row[data-cat="chain"]   { border-left-color: var(--cat-chain); }
@@ -910,7 +1082,10 @@ input.inRequired, textarea.inRequired, select.inRequired {
 .type-solvent { background: var(--bg3);        color: var(--cat-solvent); }
 .type-other   { background: var(--bg3);        color: var(--cat-other); }
 
-/* Quick-Add bar & Categorized Preset Matrix */
+/* Tier-2 Quick-Add bar & Borderless Categorized Preset Matrix */
+.add-card { background: var(--surface2); border-color: var(--border); box-shadow: none; }
+.add-card > .card-header { background: transparent; min-height: 32px; }
+.add-card > .card-header .card-title { color: var(--text2); font-size: var(--f-xs); }
 .add-inline-grid {
   display: grid;
   grid-template-columns: minmax(110px, 1.4fr) 104px 78px 50px 58px auto 86px 72px;
@@ -948,12 +1123,12 @@ input.preset-header-search {
   align-items: center;
   gap: 4px;
   font-family: var(--mono);
-  font-size: var(--f-xs);
-  padding: 3px 8px;
+  font-size: 11px;
+  padding: 2.5px 8px;
   border-radius: 3px;
-  border: 1px solid var(--border);
-  border-left: 2px solid var(--border2);
-  background: var(--surface2);
+  border: 1px solid transparent;
+  border-left: 2.5px solid var(--border2);
+  background: var(--bg2);
   color: var(--text2);
   cursor: pointer;
   transition: border-color 0.12s, color 0.12s, background 0.12s;
@@ -962,7 +1137,7 @@ input.preset-header-search {
 .preset-pill:hover {
   border-color: var(--accent-line);
   color: var(--accent);
-  background: var(--accent-dim);
+  background: var(--surface);
 }
 .preset-pill[data-cat="polyol"]  { border-left-color: var(--cat-polyol); }
 .preset-pill[data-cat="iso"]     { border-left-color: var(--cat-iso); }
@@ -994,17 +1169,37 @@ input.preset-header-search {
 .preset-pill-del:hover { background: var(--red-dim); color: var(--red); }
 
 /* ════════════════════════════════════════════════════
-   RIGHT STICKY TELEMETRY HUD
+   RIGHT STICKY TELEMETRY HUD — TIER-1 INSTRUMENT BEZEL
 ════════════════════════════════════════════════════ */
+.hud-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent);
+  box-shadow: var(--shadow-focal);
+}
+.hud-card > .card-header { background: var(--surface); }
+.sc-card, .gs-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.sc-card > .card-header, .gs-card > .card-header { background: transparent; }
+
 .hud-hero-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-bottom: 1px solid var(--border);
 }
 .hud-hero-cell {
-  padding: 10px 12px;
+  padding: 9px 14px;
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.hud-hero-cell:nth-child(1),
+.hud-hero-cell:nth-child(2) {
+  padding: 14px 14px 12px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%);
 }
 .hud-hero-cell:nth-child(2n) { border-right: none; }
 .hud-hero-cell:nth-last-child(-n+2) { border-bottom: none; }
@@ -1015,18 +1210,19 @@ input.preset-header-search {
   margin-bottom: 2px;
 }
 .hud-val {
-  font-size: calc(20px * var(--font-scale));
+  font-size: var(--f-hero);
   font-weight: 700;
-  line-height: 1.2;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--text);
 }
-.hud-val.sm { font-size: calc(15px * var(--font-scale)); }
+.hud-val.sm { font-size: var(--f-17); font-weight: 600; letter-spacing: 0; line-height: 1.2; }
 .hud-val.good { color: var(--green); }
 .hud-val.warn { color: var(--amber); }
 .hud-val.bad  { color: var(--red); }
 .hud-val.cyan { color: var(--cyan); }
 .hud-sub {
-  margin-top: 2px;
+  margin-top: 3px;
   font-size: var(--f-xs);
   color: var(--text3);
   display: flex;
@@ -1035,7 +1231,7 @@ input.preset-header-search {
 }
 .hud-sub .val { color: var(--accent); font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 500; }
 
-.hud-kv-list { padding: 4px 12px 6px; }
+.hud-kv-list { padding: 5px 14px 6px; background: var(--surface2); }
 .hud-kv-row {
   display: flex;
   align-items: center;
@@ -1045,9 +1241,9 @@ input.preset-header-search {
   font-size: var(--f-xs);
 }
 .hud-kv-row:last-child { border-bottom: none; }
-.hud-kv-key { color: var(--text2); }
+.hud-kv-key { color: var(--text3); }
 .hud-kv-vals { display: inline-flex; align-items: center; gap: 6px; }
-.hud-kv-val { font-weight: 600; color: var(--text); }
+.hud-kv-val { font-weight: 500; color: var(--text2); }
 .hud-kv-val.actual { color: var(--accent); font-weight: 500; }
 .hud-kv-sep { color: var(--border2); }
 
@@ -1141,6 +1337,31 @@ input.preset-header-search {
   align-items: center;
   margin-top: 8px;
 }
+.sc-water-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sc-in-prefix {
+  position: absolute;
+  left: 8px;
+  font-size: var(--f-xs);
+  color: var(--text3);
+  pointer-events: none;
+}
+.sc-water-input-wrap input {
+  padding-left: 52px;
+  padding-right: 22px;
+  text-align: right;
+}
+.sc-in-unit {
+  position: absolute;
+  right: 7px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  pointer-events: none;
+}
 .sc-actual-readout {
   font-size: var(--f-xs);
   color: var(--text2);
@@ -1166,8 +1387,28 @@ input.preset-header-search {
 }
 
 /* ════════════════════════════════════════════════════
-   PROCESS TIMELINE
+   PROCESS TIMELINE — 3-TIER ACTIVE STEP GRAVITY
 ════════════════════════════════════════════════════ */
+.process-summary-bar {
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  font-size: var(--f-xs);
+}
+.psb-progress { display: inline-flex; align-items: center; gap: 8px; }
+.psb-lbl { color: var(--text3); font-weight: 600; }
+.psb-track { width: 100px; height: 5px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
+.psb-fill { height: 100%; background: var(--solid-green); width: 0%; transition: width 0.2s; }
+.psb-ref { color: var(--text2); }
+
 .timeline-rail {
   position: relative;
   padding-left: 38px;
@@ -1185,14 +1426,41 @@ input.preset-header-search {
 
 .step-card {
   position: relative;
-  background: var(--surface);
+  background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: var(--r);
   margin-bottom: 10px;
 }
+.step-card:not(.collapsed) {
+  background: var(--surface);
+  border: 1px solid var(--accent-line);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--shadow-focal);
+  margin: 14px 0;
+}
+.step-card:not(.collapsed) .step-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.step-card:not(.collapsed) .step-title {
+  font-size: var(--f-md);
+  font-weight: 700;
+  color: var(--accent);
+}
+.step-card:not(.collapsed) .step-num:not(.done) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
 .step-card.collapsed .step-body { display: none; }
 .step-card.collapsed .step-chevron { transform: rotate(-90deg); }
 .step-card.collapsed .step-header { border-bottom: none; }
+@media (hover: hover) {
+  .step-card.collapsed .step-header button { opacity: 0; transition: opacity 0.12s; }
+  .step-card.collapsed .step-header:hover button,
+  .step-card.collapsed .step-header:focus-within button { opacity: 1; }
+}
 
 .step-num {
   position: absolute;
@@ -1256,8 +1524,9 @@ input.preset-header-search {
 
 .step-param-strip {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.35fr;
-  gap: 8px;
+  grid-template-columns: 140px 140px 220px;
+  max-width: 540px;
+  gap: 10px;
   margin-bottom: 10px;
 }
 .time-input-wrap { display: flex; gap: 4px; align-items: center; }
@@ -1448,10 +1717,26 @@ input.preset-header-search {
   color: var(--accent);
 }
 
+.db-focal-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 2.5px solid var(--ink-rule);
+  box-shadow: var(--shadow-focal);
+  margin-bottom: 14px;
+}
+.db-import-card {
+  background: var(--surface2);
+  border-color: var(--border);
+  box-shadow: none;
+}
+.db-import-card > .card-header { background: transparent; }
+
 .db-toolbar {
   display: flex;
   gap: 8px;
-  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
   flex-wrap: wrap;
   align-items: center;
 }
@@ -1486,6 +1771,11 @@ input.preset-header-search {
 }
 .db-table tbody tr:last-child { border-bottom: none; }
 .db-table tbody tr:hover { background: var(--surface2); }
+@media (hover: hover) {
+  .db-table tbody tr button[data-action] { opacity: 0.3; transition: opacity 0.12s; }
+  .db-table tbody tr:hover button[data-action],
+  .db-table tbody tr:focus-within button[data-action] { opacity: 1; }
+}
 .db-table tbody td { height: 38px; padding: 0 10px; color: var(--text2); }
 .db-table tbody td:nth-child(2) { color: var(--accent); font-weight: 600; }
 .cell-r-good { color: var(--green) !important; font-weight: 600; }
@@ -1497,9 +1787,14 @@ input.preset-header-search {
    REPORT DATASHEET
 ════════════════════════════════════════════════════ */
 .report-viewer {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--ink-rule);
   border-radius: var(--r);
+  box-shadow: var(--shadow-focal);
   overflow: hidden;
 }
 .report-toolbar {
@@ -1512,7 +1807,18 @@ input.preset-header-search {
   flex-wrap: wrap;
 }
 .report-exp-id { font-family: var(--mono); font-size: var(--f-md); font-weight: 700; color: var(--accent); }
-.report-content { max-width: 920px; margin: 0 auto; padding: 24px 28px; }
+.report-content { padding: 28px 36px 36px; }
+.rpt-banner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--text);
+}
+.rpt-banner-title { font-size: var(--f-2xl); font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.rpt-banner-stamp { font-family: var(--mono); font-size: var(--f-sm); color: var(--text2); }
 .report-placeholder { text-align: center; padding: 64px 20px; color: var(--text3); display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
 .rpt-section { margin-bottom: 24px; }
@@ -1589,8 +1895,13 @@ input.preset-header-search {
 }
 .rpt-stat:nth-child(4n) { border-right: none; }
 .rpt-stat:nth-last-child(-n+4) { border-bottom: none; }
+.rpt-stat:nth-child(1),
+.rpt-stat:nth-child(2) { background: var(--surface2); }
+.rpt-stat:nth-child(1) .rpt-stat-theory,
+.rpt-stat:nth-child(2) .rpt-stat-theory { font-size: var(--f-3xl); }
+.rpt-stat:nth-child(n+5) .rpt-stat-theory { font-size: var(--f-xl); font-weight: 600; }
 .rpt-stat-label { font-size: var(--f-xs); color: var(--text3); margin-bottom: 3px; }
-.rpt-stat-theory { font-family: var(--mono); font-size: var(--f-xl); font-weight: 700; color: var(--text); }
+.rpt-stat-theory { font-family: var(--mono); font-size: var(--f-2xl); font-weight: 700; color: var(--text); }
 .rpt-stat-actual { font-family: var(--mono); font-size: var(--f-xs); color: var(--green); margin-top: 2px; }
 .rpt-stat.r-good .rpt-stat-theory { color: var(--green); }
 .rpt-stat.r-warn .rpt-stat-theory { color: var(--amber); }
@@ -1627,14 +1938,31 @@ input.preset-header-search {
 .rpt-photo-cap { padding: 5px 7px; font-size: var(--f-xs); color: var(--text2); background: var(--surface2); }
 
 /* ════════════════════════════════════════════════════
-   COST STUDIO — 2-COLUMN SPLIT
+   COST STUDIO — 2-COLUMN SPLIT + 3-TIER HIERARCHY
 ════════════════════════════════════════════════════ */
 .cost-studio {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) 340px;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.35fr) 350px;
+  gap: 18px;
   align-items: start;
 }
+.cost-prices-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 2.5px solid var(--ink-rule);
+  box-shadow: var(--shadow-focal);
+}
+.cost-prices-card > .card-header { background: var(--surface); }
+.cost-summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent);
+  box-shadow: var(--shadow-focal);
+}
+.cost-summary-card > .card-header { background: var(--surface); }
+.cost-presets-card { background: var(--surface2); border-color: var(--border); box-shadow: none; }
+.cost-presets-card > .card-header { background: transparent; }
+
 .cost-side {
   position: sticky;
   top: calc(var(--header-h) + 12px);
@@ -1655,6 +1983,14 @@ input.preset-header-search {
   font-size: var(--f-xs);
   white-space: nowrap;
 }
+.cost-table tbody tr { border-left: 3px solid var(--cat-other); }
+.cost-table tbody tr[data-cat="polyol"]  { border-left-color: var(--cat-polyol); }
+.cost-table tbody tr[data-cat="iso"]     { border-left-color: var(--cat-iso); }
+.cost-table tbody tr[data-cat="chain"]   { border-left-color: var(--cat-chain); }
+.cost-table tbody tr[data-cat="amine"]   { border-left-color: var(--cat-amine); }
+.cost-table tbody tr[data-cat="hydro"]   { border-left-color: var(--cat-hydro); }
+.cost-table tbody tr[data-cat="solvent"] { border-left-color: var(--cat-solvent); }
+.cost-table tbody tr[data-cat="other"]   { border-left-color: var(--cat-other); }
 .cost-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .cost-table tr:last-child td { border-bottom: none; }
 .cost-table input[type="number"] {
@@ -1663,9 +1999,18 @@ input.preset-header-search {
   height: 28px;
   padding: 0 7px;
   text-align: right;
+  background: var(--bg2);
+  border: 1px solid transparent;
+  border-bottom-color: var(--border2);
+  font-weight: 600;
 }
+.cost-table input[type="number"]:hover { background: var(--surface); border-color: var(--border2); }
+.cost-table input[type="number"]:focus { background: var(--surface); border-color: var(--accent); }
 .cost-subtotal { font-weight: 600; white-space: nowrap; text-align: right; }
 .price-tag { font-family: var(--mono); font-size: var(--f-xs); color: var(--text2); white-space: nowrap; }
+.cost-share-cell { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; min-width: 58px; }
+.cost-share-bar { width: 52px; height: 4px; background: var(--bg2); border-radius: 2px; overflow: hidden; }
+.cost-share-bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
 
 .cost-hero-grid {
   display: grid;
@@ -1673,17 +2018,20 @@ input.preset-header-search {
   border-bottom: 1px solid var(--border);
 }
 .cost-hero-cell {
-  padding: 12px;
+  padding: 14px 12px 12px;
   border-right: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%);
 }
 .cost-hero-cell:last-child { border-right: none; }
-.cost-stat-value { font-size: var(--f-xl); font-weight: 700; color: var(--accent); line-height: 1.2; }
-.cost-stat-value.sm { font-size: var(--f-md); color: var(--text); }
-.cost-stat-label { font-size: var(--f-xs); color: var(--text3); margin-top: 2px; }
+.cost-stat-value { font-size: var(--f-hero-sm); font-weight: 700; color: var(--accent); line-height: 1.15; letter-spacing: -0.02em; }
+.cost-stat-value.sm { font-size: var(--f-md); color: var(--text); letter-spacing: 0; }
+.cost-stat-label { font-size: var(--f-xs); color: var(--text3); margin-bottom: 3px; }
+.cost-sub-grid .cost-stat-label { margin-top: 2px; margin-bottom: 0; }
 
 .cost-sub-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  background: var(--surface2);
 }
 .cost-sub-cell {
   padding: 8px 12px;
@@ -1699,28 +2047,56 @@ input.preset-header-search {
 .cost-bar-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 10.5px; color: var(--text2); }
 
 /* ════════════════════════════════════════════════════
-   PARAMETER SWEEP STUDIO — 2-COLUMN SPLIT
+   PARAMETER SWEEP & AUTO PARAMETER FINDER — 3-TIER STAGE
 ════════════════════════════════════════════════════ */
 .sweep-studio {
   display: grid;
-  grid-template-columns: 350px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 344px minmax(0, 1fr);
+  gap: 18px;
   align-items: start;
 }
+.sweep-config-col {
+  background: var(--surface2);
+  border-color: var(--border);
+  box-shadow: none;
+}
+.sweep-config-col > .card-header { background: transparent; }
+
 .sweep-canvas-col {
   position: sticky;
   top: calc(var(--header-h) + 12px);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent);
+  box-shadow: var(--shadow-focal);
 }
+.sweep-canvas-col > .card-header { background: var(--surface); }
+
 .sweep-mode-selector {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin-bottom: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  margin-bottom: 12px;
 }
+.sweep-mode-selector .btn {
+  height: 28px;
+  padding: 0 6px;
+  border: none !important;
+  border-radius: var(--rs);
+  font-size: var(--f-xs);
+  font-weight: 600;
+}
+.sweep-mode-selector .btn-secondary { background: transparent; color: var(--text2); }
+.sweep-mode-selector .btn-secondary:hover { background: var(--bg3); color: var(--text); }
+
 .sweep-controls { display: flex; flex-direction: column; gap: 10px; }
 .sweep-reagent-block {
   padding: 10px;
-  background: var(--surface2);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--rs);
 }
@@ -1752,21 +2128,21 @@ input.preset-header-search {
 
 .sweep-results {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   border: 1px solid var(--border);
   border-radius: var(--rs);
   overflow: hidden;
-  margin-top: 10px;
+  margin-bottom: 12px;
 }
 .sweep-result-item {
-  padding: 7px 6px;
+  padding: 8px 6px;
   text-align: center;
   border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
   background: var(--surface2);
 }
-.sweep-result-item:nth-child(3n) { border-right: none; }
-.sweep-result-item:nth-last-child(-n+3) { border-bottom: none; }
+.sweep-result-item:last-child { border-right: none; }
+.sweep-result-item.primary-readout { background: var(--surface); }
+.sweep-result-item.primary-readout .sweep-result-value { font-size: var(--f-17); color: var(--accent); }
 .sweep-result-value { font-size: var(--f-sm); font-weight: 700; color: var(--text); }
 .sweep-result-label { font-size: 10px; color: var(--text3); margin-top: 1px; }
 
@@ -1797,12 +2173,115 @@ input.preset-header-search {
   position: relative;
   border-radius: var(--rs);
   overflow: hidden;
-  background: var(--bg2);
+  background: var(--surface);
   border: 1px solid var(--border);
+  padding: 10px 8px;
   display: flex;
   justify-content: center;
 }
 .heatmap-canvas { width: 100%; display: block; cursor: crosshair; }
+
+/* Automated Parameter Finder (Mode 3) */
+.auto-sub-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  padding: 2px; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--rs); margin-bottom: 10px;
+}
+.auto-sub-tab {
+  height: 26px; border: none; border-radius: 3px; background: transparent;
+  color: var(--text2); font-size: var(--f-xs); font-weight: 600; cursor: pointer;
+}
+.auto-sub-tab.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
+.auto-section-lbl {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: var(--f-xs); font-weight: 600; color: var(--text3); margin: 10px 0 6px;
+}
+.auto-target-row {
+  display: grid; grid-template-columns: 18px 46px 1fr auto; align-items: center;
+  gap: 6px; padding: 4px 0; font-size: var(--f-xs);
+}
+.auto-target-row.win-row { grid-template-columns: 18px 42px 1fr 10px 1fr 16px; }
+.auto-target-row input[type="number"] { height: 26px; padding: 0 6px; font-family: var(--mono); font-size: var(--f-xs); text-align: right; }
+.auto-target-row.disabled input[type="number"] { opacity: 0.45; }
+.auto-cur-hint { font-family: var(--mono); font-size: 10px; color: var(--text3); white-space: nowrap; }
+.auto-obj-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 6px; }
+.auto-reagent-list { display: flex; flex-direction: column; gap: 4px; max-height: 240px; overflow-y: auto; }
+.auto-reagent-item {
+  padding: 6px 8px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); font-size: var(--f-xs);
+}
+.auto-reagent-item.locked { background: var(--surface2); color: var(--text3); }
+.auto-reagent-top { display: flex; align-items: center; gap: 6px; }
+.auto-reagent-name { font-weight: 600; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.auto-reagent-item.locked .auto-reagent-name { font-weight: 500; color: var(--text2); }
+.auto-reagent-mass { font-family: var(--mono); font-size: 11px; color: var(--text3); white-space: nowrap; }
+.auto-tea-badge {
+  display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 3px;
+  font-size: 10px; font-weight: 600; background: var(--cyan-dim); color: var(--cyan); border: 1px solid var(--cyan-line);
+  white-space: nowrap;
+}
+.auto-reagent-bounds {
+  display: flex; align-items: center; gap: 5px; margin-top: 5px; padding-top: 5px;
+  border-top: 1px dashed var(--border); color: var(--text3);
+}
+.auto-reagent-bounds input[type="number"] { width: 64px; height: 22px; padding: 0 5px; font-family: var(--mono); font-size: 11px; text-align: center; }
+
+.auto-status-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 10px; font-size: var(--f-xs);
+}
+.auto-status-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px; border-radius: 3px; font-weight: 600;
+}
+.auto-status-pill.good,
+.auto-status-pill.exact  { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-line); }
+.auto-status-pill.accent,
+.auto-status-pill.feas   { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-line); }
+.auto-status-pill.warn   { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-line); }
+.auto-status-pill.bad    { background: var(--red-dim); color: var(--red); border: 1px solid var(--red-line); }
+.auto-timing { font-size: var(--f-xs); color: var(--text3); }
+
+.auto-cand-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+  margin-bottom: 12px; overflow: hidden;
+}
+.auto-cand-card:last-child { margin-bottom: 0; }
+.auto-cand-card.is-best  { border-color: var(--accent-line); border-left: 3px solid var(--accent); }
+.auto-cand-card.is-exact { border-color: var(--green-line); border-left: 3px solid var(--green); }
+.auto-cand-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--border);
+}
+.auto-cand-title { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.auto-rank-badge {
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-line);
+}
+.auto-rank-badge.exact { background: var(--green-dim); color: var(--green); border-color: var(--green-line); }
+.auto-obj-badge { font-family: var(--mono); font-size: var(--f-xs); font-weight: 600; color: var(--text2); }
+.auto-cand-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.auto-kpi-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+}
+.auto-kpi-cell { padding: 8px 6px; text-align: center; border-right: 1px solid var(--border); }
+.auto-kpi-cell:last-child { border-right: none; }
+.auto-kpi-val { font-family: var(--mono); font-size: var(--f-md); font-weight: 700; color: var(--text); }
+.auto-kpi-val.hero { font-size: var(--f-17); color: var(--accent); }
+.auto-kpi-val.ok { color: var(--green); }
+.auto-kpi-lbl { font-size: 10px; color: var(--text3); margin-top: 1px; }
+.auto-kpi-res { font-family: var(--mono); font-size: 10px; color: var(--amber); margin-top: 1px; }
+.auto-diff-table { width: 100%; border-collapse: collapse; font-size: var(--f-xs); }
+.auto-diff-table th {
+  padding: 5px 10px; text-align: left; font-weight: 600; color: var(--text3);
+  background: var(--surface2); border-bottom: 1px solid var(--border);
+}
+.auto-diff-table td { padding: 5px 10px; border-bottom: 1px solid var(--border); font-family: var(--mono); }
+.auto-diff-table tr:last-child td { border-bottom: none; }
+.auto-delta-pos { color: var(--accent); }
+.auto-delta-neg { color: var(--amber); }
 #heatmap-tooltip {
   position: absolute;
   display: none;
@@ -1837,6 +2316,10 @@ input.preset-header-search {
 /* ════════════════════════════════════════════════════
    SETTINGS GRID, COMPARE TABLE, EMPTY STATES
 ════════════════════════════════════════════════════ */
+#page-settings .page-header,
+.settings-grid {
+  max-width: 980px;
+}
 .settings-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1844,6 +2327,12 @@ input.preset-header-search {
 }
 .settings-grid .card { margin-bottom: 0; }
 .settings-span-full { grid-column: 1 / -1; }
+.builtin-well {
+  background: var(--surface2);
+  padding: 10px;
+  border-radius: var(--rs);
+  border: 1px solid var(--border);
+}
 
 .compare-table { width: 100%; border-collapse: collapse; font-size: var(--f-xs); font-family: var(--mono); }
 .compare-table th, .compare-table td { padding: 7px 9px; border: 1px solid var(--border); text-align: center; }
@@ -1984,6 +2473,12 @@ input.preset-header-search {
 }
 
 @media (max-width: 980px) {
+  .mobile-hud-strip {
+    display: grid;
+    position: sticky;
+    top: calc(var(--header-h) + var(--tabs-h));
+    z-index: 40;
+  }
   .formula-workbench { grid-template-columns: 1fr; }
   .workbench-hud { position: static; }
   .cost-studio { grid-template-columns: 1fr; }
@@ -2038,7 +2533,16 @@ input.preset-header-search {
   .timeline-rail { padding-left: 32px; }
   .timeline-rail::before { left: 11px; }
   .step-num { left: -32px; width: 24px; height: 24px; font-size: 10px; }
-  .step-param-strip { grid-template-columns: 1fr; }
+  .step-param-strip { grid-template-columns: 1fr; max-width: 100%; }
+
+  .sweep-results { grid-template-columns: repeat(3, 1fr); }
+  .sweep-result-item { border-bottom: 1px solid var(--border); }
+  .sweep-result-item:nth-child(3n) { border-right: none; }
+  .sweep-result-item:nth-last-child(-n+3) { border-bottom: none; }
+  .auto-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .auto-kpi-cell { border-bottom: 1px solid var(--border); }
+  .auto-kpi-cell:nth-child(3n) { border-right: none; }
+  .auto-kpi-cell:nth-last-child(-n+3) { border-bottom: none; }
 
   .db-table { min-width: 520px; }
   .db-table th:nth-child(5), .db-table td:nth-child(5),
@@ -2255,6 +2759,10 @@ input.preset-header-search {
       <circle cx="14.5" cy="15" r="2"/>
       <path d="M7.3 9l5.4-3M7.3 11l5.4 3"/>
     </symbol>
+    <symbol id="ic-lock" viewBox="0 0 20 20">
+      <rect x="4.5" y="9" width="11" height="7.5" rx="1.5"/>
+      <path d="M7 9V6.8a3 3 0 0 1 6 0V9"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -2269,9 +2777,9 @@ input.preset-header-search {
   <span class="save-status saved" id="save-status" title="自动保存到本地"><span class="save-dot"></span><span id="save-status-text">已保存</span></span>
   <div class="header-actions">
     <button type="button" class="btn btn-ghost btn-icon" id="theme-toggle-btn" title="切换主题" aria-label="切换主题" onclick="toggleTheme()"><svg class="ic"><use href="#ic-moon"/></svg></button>
-    <button type="button" class="btn btn-secondary btn-sm" onclick="newExperiment()" title="新建实验"><svg class="ic ic-sm"><use href="#ic-plus"/></svg><span class="btn-lbl-m">新建</span></button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="newExperiment()" title="新建实验"><svg class="ic ic-sm"><use href="#ic-plus"/></svg><span class="btn-lbl-m">新建</span></button>
     <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentToHistory()" title="存入历史 (Ctrl+S)"><svg class="ic ic-sm"><use href="#ic-save"/></svg><span class="btn-lbl-m">保存</span></button>
-    <button type="button" class="btn btn-secondary btn-sm" onclick="showExportMenu()" title="导出"><svg class="ic ic-sm"><use href="#ic-export"/></svg><span class="btn-lbl-m">导出</span></button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="showExportMenu()" title="导出"><svg class="ic ic-sm"><use href="#ic-export"/></svg><span class="btn-lbl-m">导出</span></button>
   </div>
 </header>
 
@@ -2311,6 +2819,12 @@ input.preset-header-search {
 
     <!-- ════ PAGE: 配方工作台 ════ -->
     <div class="page active" id="page-formula">
+      <div class="mobile-hud-strip" id="mobile-hud-strip" onclick="document.querySelector('.hud-card')?.scrollIntoView({behavior:'smooth'})">
+        <div class="mh-cell"><span class="mh-k">R</span><span class="mh-v num" id="m-r-val">—</span></div>
+        <div class="mh-cell"><span class="mh-k">HSC</span><span class="mh-v num" id="m-hsc">—</span></div>
+        <div class="mh-cell"><span class="mh-k">%NCO</span><span class="mh-v num" id="m-nco-pct">—</span></div>
+        <div class="mh-cell"><span class="mh-k">需加水</span><span class="mh-v num" id="m-water">—</span></div>
+      </div>
       <div class="formula-workbench">
         <!-- Left Main Column -->
         <div class="workbench-main">
@@ -2350,7 +2864,7 @@ input.preset-header-search {
               <div class="card-title">配方清单 <span class="ledger-count" id="reagent-count">0</span></div>
               <button type="button" class="btn btn-secondary btn-sm" id="scale-formula-btn" title="等比例缩放"><svg class="ic ic-sm"><use href="#ic-scale"/></svg> 缩放</button>
               <button type="button" class="btn btn-green btn-sm" id="fill-actual-btn" title="理论值填入未填实际用量"><svg class="ic ic-sm"><use href="#ic-check-all"/></svg> 理论→实际</button>
-              <button type="button" class="btn btn-danger btn-sm" id="clear-all-btn" title="清空原料"><svg class="ic ic-sm"><use href="#ic-trash"/></svg> 清空</button>
+              <button type="button" class="btn btn-danger-quiet btn-sm" id="clear-all-btn" title="清空原料"><svg class="ic ic-sm"><use href="#ic-trash"/></svg> 清空</button>
               <span class="card-chevron"><svg class="ic ic-sm"><use href="#ic-chevron-down"/></svg></span>
             </div>
             <div class="card-body card-body-flush">
@@ -2366,6 +2880,7 @@ input.preset-header-search {
               <div class="reagent-list" id="reagent-list">
                 <div class="empty-state"><svg class="ic ic-xl"><use href="#ic-flask"/></svg><div class="empty-text">暂无原料</div></div>
               </div>
+              <div class="ledger-foot" id="ledger-foot" style="display:none;"></div>
             </div>
           </div>
 
@@ -2418,7 +2933,7 @@ input.preset-header-search {
                   <input type="number" id="add-mass" placeholder="30.00" step="any">
                 </div>
                 <div class="form-group">
-                  <button type="button" class="btn btn-primary btn-full" id="add-reagent-btn"><svg class="ic ic-sm"><use href="#ic-plus"/></svg> 加入</button>
+                  <button type="button" class="btn btn-tonal btn-full" id="add-reagent-btn"><svg class="ic ic-sm"><use href="#ic-plus"/></svg> 加入</button>
                 </div>
               </div>
               <div class="divider"></div>
@@ -2514,7 +3029,11 @@ input.preset-header-search {
                 <div class="sc-out-cell"><div class="sc-out-lbl">乳液重</div><div class="sc-out-val" id="sc-total">—</div></div>
               </div>
               <div class="sc-actual-row">
-                <input type="number" id="sc-actual-water" placeholder="实际加水 (g)" step="any" aria-label="实际加水量">
+                <div class="sc-water-input-wrap">
+                  <span class="sc-in-prefix">实加水</span>
+                  <input type="number" id="sc-actual-water" placeholder="—" step="any" aria-label="实际加水量">
+                  <span class="sc-in-unit">g</span>
+                </div>
                 <span class="sc-actual-readout">实固 <span class="val" id="sc-actual-pct">—</span></span>
               </div>
             </div>
@@ -2559,6 +3078,14 @@ input.preset-header-search {
           <button type="button" class="btn btn-primary btn-sm" id="add-step-btn"><svg class="ic ic-sm"><use href="#ic-plus"/></svg> 添加步骤</button>
         </div>
       </div>
+      <div class="process-summary-bar" id="process-summary-bar">
+        <div class="psb-progress">
+          <span class="psb-lbl">工序进度</span>
+          <strong class="num" id="proc-progress-txt">0 / 6</strong>
+          <div class="psb-track"><div class="psb-fill" id="proc-progress-fill"></div></div>
+        </div>
+        <div class="psb-ref num" id="proc-formula-ref">固重 — · 需加水 — · R —</div>
+      </div>
       <div id="process-steps" class="timeline-rail"></div>
     </div>
 
@@ -2579,7 +3106,36 @@ input.preset-header-search {
         </div>
       </div>
 
-      <div class="card" data-card="data-import">
+      <div class="card db-focal-card">
+        <div class="db-toolbar">
+          <div class="search-wrap">
+            <span class="search-icon"><svg class="ic ic-sm"><use href="#ic-search"/></svg></span>
+            <input type="text" id="db-search" placeholder="筛选编号、操作人、体系、备注…" aria-label="筛选历史记录">
+          </div>
+          <select id="db-sort" style="width:124px;" aria-label="排序方式">
+            <option value="id-desc">编号 ↓</option>
+            <option value="id-asc">编号 ↑</option>
+            <option value="r-asc">R 值 ↑</option>
+            <option value="r-desc">R 值 ↓</option>
+            <option value="hsc-desc">HSC ↓</option>
+            <option value="date-desc">日期 ↓</option>
+          </select>
+          <button type="button" class="btn btn-cyan btn-sm" id="compare-selected-btn" disabled onclick="openCompareModal()"><svg class="ic ic-sm"><use href="#ic-compare"/></svg> 对比 (<span id="compare-count">0</span>)</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="db-table" aria-label="实验历史列表">
+            <thead><tr>
+              <th style="width:34px;text-align:center;"><input type="checkbox" id="db-select-all" aria-label="全选"></th>
+              <th>编号</th><th>日期</th><th>操作人</th><th>主体系</th>
+              <th>R</th><th>HSC%</th><th>固含%</th><th>备注</th>
+              <th style="text-align:right;">操作</th>
+            </tr></thead>
+            <tbody id="db-body"><tr><td colspan="10" class="db-empty">暂无记录</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card db-import-card" data-card="data-import">
         <div class="card-header">
           <div class="card-title">数据导入</div>
           <span class="card-chevron"><svg class="ic ic-sm"><use href="#ic-chevron-down"/></svg></span>
@@ -2598,34 +3154,6 @@ input.preset-header-search {
             <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('history-import-file').click()"><svg class="ic ic-sm"><use href="#ic-folder"/></svg> 批量</button>
           </div>
         </div>
-      </div>
-
-      <div class="db-toolbar">
-        <div class="search-wrap">
-          <span class="search-icon"><svg class="ic ic-sm"><use href="#ic-search"/></svg></span>
-          <input type="text" id="db-search" placeholder="筛选编号、操作人、体系、备注…" aria-label="筛选历史记录">
-        </div>
-        <select id="db-sort" style="width:124px;" aria-label="排序方式">
-          <option value="id-desc">编号 ↓</option>
-          <option value="id-asc">编号 ↑</option>
-          <option value="r-asc">R 值 ↑</option>
-          <option value="r-desc">R 值 ↓</option>
-          <option value="hsc-desc">HSC ↓</option>
-          <option value="date-desc">日期 ↓</option>
-        </select>
-        <button type="button" class="btn btn-cyan btn-sm" id="compare-selected-btn" disabled onclick="openCompareModal()"><svg class="ic ic-sm"><use href="#ic-compare"/></svg> 对比 (<span id="compare-count">0</span>)</button>
-      </div>
-
-      <div class="card" style="overflow-x:auto;">
-        <table class="db-table" aria-label="实验历史列表">
-          <thead><tr>
-            <th style="width:34px;text-align:center;"><input type="checkbox" id="db-select-all" aria-label="全选"></th>
-            <th>编号</th><th>日期</th><th>操作人</th><th>主体系</th>
-            <th>R</th><th>HSC%</th><th>固含%</th><th>备注</th>
-            <th style="text-align:right;">操作</th>
-          </tr></thead>
-          <tbody id="db-body"><tr><td colspan="10" class="db-empty">暂无记录</td></tr></tbody>
-        </table>
       </div>
     </div>
 
@@ -2669,7 +3197,7 @@ input.preset-header-search {
       </div>
 
       <div class="cost-studio">
-        <div class="card" data-card="cost-prices">
+        <div class="card cost-prices-card" data-card="cost-prices">
           <div class="card-header">
             <div class="card-title">原料单价</div>
             <span class="card-chevron"><svg class="ic ic-sm"><use href="#ic-chevron-down"/></svg></span>
@@ -2682,7 +3210,7 @@ input.preset-header-search {
         </div>
 
         <aside class="cost-side">
-          <div class="card">
+          <div class="card cost-summary-card">
             <div class="card-header static-header">
               <div class="card-title">成本汇总</div>
             </div>
@@ -2690,12 +3218,12 @@ input.preset-header-search {
               <div id="cost-summary" style="display:none;">
                 <div class="cost-hero-grid">
                   <div class="cost-hero-cell">
-                    <div class="cost-stat-value" id="cost-per-kg-emulsion">—</div>
                     <div class="cost-stat-label">成品 ¥/kg</div>
+                    <div class="cost-stat-value" id="cost-per-kg-emulsion">—</div>
                   </div>
                   <div class="cost-hero-cell">
-                    <div class="cost-stat-value" id="cost-per-kg-solid">—</div>
                     <div class="cost-stat-label">固含 ¥/kg</div>
+                    <div class="cost-stat-value" id="cost-per-kg-solid">—</div>
                   </div>
                 </div>
                 <div class="cost-sub-grid">
@@ -2713,7 +3241,7 @@ input.preset-header-search {
             </div>
           </div>
 
-          <div class="card" data-card="cost-presets">
+          <div class="card cost-presets-card" data-card="cost-presets">
             <div class="card-header">
               <div class="card-title">价格方案</div>
               <span class="card-chevron"><svg class="ic ic-sm"><use href="#ic-chevron-down"/></svg></span>
@@ -2743,7 +3271,7 @@ input.preset-header-search {
       </div>
 
       <div class="sweep-studio">
-        <div class="card" data-card="sweep-select">
+        <div class="card sweep-config-col" data-card="sweep-select">
           <div class="card-header">
             <div class="card-title">扫描配置</div>
             <span class="card-chevron"><svg class="ic ic-sm"><use href="#ic-chevron-down"/></svg></span>
@@ -2752,9 +3280,10 @@ input.preset-header-search {
             <div class="sweep-mode-selector">
               <button type="button" class="btn btn-sm btn-primary" id="mode-reagent">试剂扫描</button>
               <button type="button" class="btn btn-sm btn-secondary" id="mode-param">参数反演</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="mode-auto">自动寻参</button>
             </div>
 
-            <div class="sweep-controls">
+            <div class="sweep-controls" id="sweep-controls">
               <div class="sweep-reagent-block">
                 <div class="sweep-reagent-label">试剂 A</div>
                 <select id="sweep-reagent-a" aria-label="试剂 A"></select>
@@ -2835,54 +3364,162 @@ input.preset-header-search {
               </div>
             </div>
 
-            <div class="sweep-results" id="sweep-results">
-              <div class="sweep-result-item"><div class="sweep-result-value" id="sw-r">—</div><div class="sweep-result-label">R 值</div></div>
-              <div class="sweep-result-item"><div class="sweep-result-value" id="sw-hsc">—</div><div class="sweep-result-label">HSC</div></div>
-              <div class="sweep-result-item"><div class="sweep-result-value" id="sw-nco">—</div><div class="sweep-result-label">NCO Eq</div></div>
-              <div class="sweep-result-item"><div class="sweep-result-value" id="sw-oh">—</div><div class="sweep-result-label">OH Eq</div></div>
-              <div class="sweep-result-item"><div class="sweep-result-value" id="sw-hydro">—</div><div class="sweep-result-label">亲水%</div></div>
-              <div class="sweep-result-item"><div class="sweep-result-value" id="sw-mass">—</div><div class="sweep-result-label">总重</div></div>
+            <!-- Mode 3: Auto Parameter Finder Controls -->
+            <div id="auto-mode-controls" style="display:none;">
+              <div class="auto-sub-tabs">
+                <button type="button" class="auto-sub-tab active" id="auto-sub-exact">精确联立</button>
+                <button type="button" class="auto-sub-tab" id="auto-sub-window">窗口寻优</button>
+              </div>
+
+              <div id="auto-exact-targets">
+                <div class="auto-section-lbl"><span>求解目标</span><span class="auto-cur-hint" id="auto-cur-summary"></span></div>
+                <div class="auto-target-row" data-auto-row="r">
+                  <input type="checkbox" id="auto-t-r-on" checked>
+                  <label for="auto-t-r">R 值</label>
+                  <input type="number" id="auto-t-r" step="0.01" value="1.10" aria-label="目标 R 值">
+                  <span class="auto-cur-hint" id="auto-cur-r"></span>
+                </div>
+                <div class="auto-target-row" data-auto-row="hsc">
+                  <input type="checkbox" id="auto-t-hsc-on" checked>
+                  <label for="auto-t-hsc">HSC</label>
+                  <input type="number" id="auto-t-hsc" step="0.5" value="32.0" aria-label="目标 HSC">
+                  <span class="auto-cur-hint">%</span>
+                </div>
+                <div class="auto-target-row" data-auto-row="hydro">
+                  <input type="checkbox" id="auto-t-hydro-on" checked>
+                  <label for="auto-t-hydro">亲水</label>
+                  <input type="number" id="auto-t-hydro" step="0.1" value="4.5" aria-label="目标亲水占比">
+                  <span class="auto-cur-hint">%</span>
+                </div>
+                <div class="auto-target-row disabled" data-auto-row="mass">
+                  <input type="checkbox" id="auto-t-mass-on">
+                  <label for="auto-t-mass">固重</label>
+                  <input type="number" id="auto-t-mass" step="1" value="100" aria-label="目标固体质量">
+                  <span class="auto-cur-hint">g</span>
+                </div>
+              </div>
+
+              <div id="auto-window-targets" style="display:none;">
+                <div class="auto-section-lbl"><span>目标可行窗口</span></div>
+                <div class="auto-target-row win-row" data-win-row="r">
+                  <input type="checkbox" id="auto-w-r-on" checked>
+                  <label for="auto-w-r-lo">R 值</label>
+                  <input type="number" id="auto-w-r-lo" step="0.01" value="1.05" aria-label="R 下限">
+                  <span>~</span>
+                  <input type="number" id="auto-w-r-hi" step="0.01" value="1.15" aria-label="R 上限">
+                  <span></span>
+                </div>
+                <div class="auto-target-row win-row" data-win-row="hsc">
+                  <input type="checkbox" id="auto-w-hsc-on" checked>
+                  <label for="auto-w-hsc-lo">HSC</label>
+                  <input type="number" id="auto-w-hsc-lo" step="0.5" value="28" aria-label="HSC 下限">
+                  <span>~</span>
+                  <input type="number" id="auto-w-hsc-hi" step="0.5" value="36" aria-label="HSC 上限">
+                  <span>%</span>
+                </div>
+                <div class="auto-target-row win-row" data-win-row="hydro">
+                  <input type="checkbox" id="auto-w-hydro-on" checked>
+                  <label for="auto-w-hydro-lo">亲水</label>
+                  <input type="number" id="auto-w-hydro-lo" step="0.1" value="4.0" aria-label="亲水下限">
+                  <span>~</span>
+                  <input type="number" id="auto-w-hydro-hi" step="0.1" value="5.5" aria-label="亲水上限">
+                  <span>%</span>
+                </div>
+                <div class="auto-target-row win-row disabled" data-win-row="mass">
+                  <input type="checkbox" id="auto-w-mass-on">
+                  <label for="auto-w-mass-lo">固重</label>
+                  <input type="number" id="auto-w-mass-lo" step="1" value="80" aria-label="固重下限">
+                  <span>~</span>
+                  <input type="number" id="auto-w-mass-hi" step="1" value="120" aria-label="固重上限">
+                  <span>g</span>
+                </div>
+                <div class="auto-section-lbl" style="margin-top:8px;"><span>优化目标</span></div>
+                <div class="auto-obj-group" id="auto-objective">
+                  <button type="button" class="quick-chip active" data-auto-obj="center">贴近中心</button>
+                  <button type="button" class="quick-chip" data-auto-obj="cost">最低成本</button>
+                  <button type="button" class="quick-chip" data-auto-obj="delta">最小改动</button>
+                </div>
+              </div>
+
+              <div id="auto-reagent-section">
+                <div class="auto-section-lbl">
+                  <span>可变原料</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;">
+                    <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:400;" id="auto-tea-wrap">
+                      <input type="checkbox" id="auto-tea-link" checked> TEA 1:1 联动
+                    </label>
+                    <button type="button" class="btn btn-ghost btn-sm" id="auto-autoselect-btn" style="height:22px;padding:0 6px;">自动勾选</button>
+                  </span>
+                </div>
+                <div class="auto-reagent-list" id="auto-reagent-list"></div>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-full" id="auto-solve-btn" style="margin-top:12px;">
+                <svg class="ic ic-sm"><use href="#ic-target"/></svg> 精确求解
+              </button>
             </div>
           </div>
         </div>
 
         <div class="card sweep-canvas-col" data-card="sweep-heatmap">
           <div class="card-header">
-            <div class="card-title">热力图</div>
+            <div class="card-title" id="sweep-stage-title">热力图</div>
             <span class="card-chevron"><svg class="ic ic-sm"><use href="#ic-chevron-down"/></svg></span>
           </div>
           <div class="card-body">
-            <div class="heatmap-toolbar">
-              <div id="reagent-mode-controls">
-                <div class="heatmap-metric-tabs" id="heatmap-metric-tabs">
-                  <div class="heatmap-metric-tab active" data-metric="r">R 值</div>
-                  <div class="heatmap-metric-tab" data-metric="hsc">HSC</div>
-                  <div class="heatmap-metric-tab" data-metric="hydro">亲水%</div>
+            <div id="sweep-heatmap-stage">
+              <div class="sweep-results" id="sweep-results">
+                <div class="sweep-result-item primary-readout"><div class="sweep-result-value" id="sw-r">—</div><div class="sweep-result-label">R 值</div></div>
+                <div class="sweep-result-item primary-readout"><div class="sweep-result-value" id="sw-hsc">—</div><div class="sweep-result-label">HSC</div></div>
+                <div class="sweep-result-item"><div class="sweep-result-value" id="sw-nco">—</div><div class="sweep-result-label">NCO Eq</div></div>
+                <div class="sweep-result-item"><div class="sweep-result-value" id="sw-oh">—</div><div class="sweep-result-label">OH Eq</div></div>
+                <div class="sweep-result-item"><div class="sweep-result-value" id="sw-hydro">—</div><div class="sweep-result-label">亲水%</div></div>
+                <div class="sweep-result-item"><div class="sweep-result-value" id="sw-mass">—</div><div class="sweep-result-label">总重</div></div>
+              </div>
+
+              <div class="heatmap-toolbar">
+                <div id="reagent-mode-controls">
+                  <div class="heatmap-metric-tabs" id="heatmap-metric-tabs">
+                    <div class="heatmap-metric-tab active" data-metric="r">R 值</div>
+                    <div class="heatmap-metric-tab" data-metric="hsc">HSC</div>
+                    <div class="heatmap-metric-tab" data-metric="hydro">亲水%</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;">
+                  <span style="font-size:var(--f-xs);color:var(--text3);">等高线</span>
+                  <input type="range" id="sweep-contour-step" min="1" max="50" value="5" style="width:90px;" aria-label="等高线数量">
+                  <span id="sweep-contour-step-val" class="num" style="font-size:var(--f-xs);min-width:30px;">5 条</span>
+                  <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                    <input type="checkbox" id="sweep-contour-show" checked> 线
+                  </label>
+                  <label id="sweep-window-wrap" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                    <input type="checkbox" id="sweep-window-show" checked> R∈[1.00,1.15]
+                  </label>
                 </div>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;">
-                <span style="font-size:var(--f-xs);color:var(--text3);">等高线</span>
-                <input type="range" id="sweep-contour-step" min="1" max="50" value="5" style="width:90px;" aria-label="等高线数量">
-                <span id="sweep-contour-step-val" class="num" style="font-size:var(--f-xs);min-width:30px;">5 条</span>
-                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-                  <input type="checkbox" id="sweep-contour-show" checked> 线
-                </label>
-                <label id="sweep-window-wrap" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-                  <input type="checkbox" id="sweep-window-show" checked> R∈[1.00,1.15]
-                </label>
+
+              <div class="heatmap-wrap">
+                <canvas class="heatmap-canvas" id="heatmap-canvas" width="488" height="380"></canvas>
+                <div id="heatmap-tooltip"></div>
+              </div>
+
+              <div class="heatmap-legend">
+                <span id="heatmap-lo-label">—</span>
+                <div class="heatmap-legend-bar"></div>
+                <span id="heatmap-hi-label">—</span>
+                <span style="margin-left:auto;" id="heatmap-hover-info"></span>
               </div>
             </div>
 
-            <div class="heatmap-wrap">
-              <canvas class="heatmap-canvas" id="heatmap-canvas" width="400" height="400"></canvas>
-              <div id="heatmap-tooltip"></div>
-            </div>
-
-            <div class="heatmap-legend">
-              <span id="heatmap-lo-label">—</span>
-              <div class="heatmap-legend-bar"></div>
-              <span id="heatmap-hi-label">—</span>
-              <span style="margin-left:auto;" id="heatmap-hover-info"></span>
+            <div id="solver-stage-panel" style="display:none;">
+              <div class="auto-status-bar" id="auto-status-bar" style="display:none;"></div>
+              <div class="formula-alerts" id="auto-diag-box" style="padding:0 0 10px;"></div>
+              <div id="auto-candidates-list">
+                <div class="empty-state" style="padding:48px 16px;">
+                  <svg class="ic ic-xl"><use href="#ic-target"/></svg>
+                  <div class="empty-text">设置目标参数与可变原料后点击求解</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -2971,7 +3608,9 @@ input.preset-header-search {
             <div class="divider"></div>
             <div class="form-group">
               <label style="margin-bottom:4px;">内置预设</label>
-              <div class="preset-matrix" id="builtin-presets-display"></div>
+              <div class="builtin-well">
+                <div class="preset-matrix" id="builtin-presets-display"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -3794,6 +4433,81 @@ function bindStaticEvents() {
 
   document.getElementById('mode-reagent').addEventListener('click', () => setSweepMode('reagent'));
   document.getElementById('mode-param').addEventListener('click', () => setSweepMode('param'));
+  document.getElementById('mode-auto').addEventListener('click', () => setSweepMode('auto'));
+  document.getElementById('auto-sub-exact')?.addEventListener('click', () => setAutoSolverSubMode('exact'));
+  document.getElementById('auto-sub-window')?.addEventListener('click', () => setAutoSolverSubMode('window'));
+
+  ['r', 'hsc', 'hydro', 'mass'].forEach(key => {
+    document.getElementById(`auto-t-${key}-on`)?.addEventListener('change', e => {
+      e.target.closest('.auto-target-row')?.classList.toggle('disabled', !e.target.checked);
+      if (!autoSolverState.userTouchedFree && autoSolverState.subMode === 'exact') {
+        autoSolverState.freeIds = autoSelectFreeReagents(reagents, _getActiveAutoTargetKeys('exact'), 'exact', autoSolverState.autoTea);
+        renderAutoSolverReagents();
+      }
+    });
+    document.getElementById(`auto-w-${key}-on`)?.addEventListener('change', e => {
+      e.target.closest('.auto-target-row')?.classList.toggle('disabled', !e.target.checked);
+    });
+  });
+
+  document.getElementById('auto-objective')?.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-auto-obj]');
+    if (!btn) return;
+    autoSolverState.objective = btn.dataset.autoObj;
+    document.querySelectorAll('#auto-objective button[data-auto-obj]').forEach(b => {
+      b.classList.toggle('active', b === btn);
+    });
+  });
+
+  document.getElementById('auto-tea-link')?.addEventListener('change', e => {
+    autoSolverState.autoTea = e.target.checked;
+    if (!autoSolverState.userTouchedFree) {
+      autoSolverState.freeIds = autoSelectFreeReagents(reagents, _getActiveAutoTargetKeys(autoSolverState.subMode), autoSolverState.subMode, autoSolverState.autoTea);
+    }
+    renderAutoSolverReagents();
+  });
+
+  document.getElementById('auto-autoselect-btn')?.addEventListener('click', () => {
+    autoSolverState.userTouchedFree = false;
+    autoSolverState.freeIds = autoSelectFreeReagents(reagents, _getActiveAutoTargetKeys(autoSolverState.subMode), autoSolverState.subMode, autoSolverState.autoTea);
+    renderAutoSolverReagents();
+    toast('已按目标自动勾选可变原料', 'info');
+  });
+
+  const autoReagentListEl = document.getElementById('auto-reagent-list');
+  autoReagentListEl?.addEventListener('change', e => {
+    const chk = e.target.closest('input[data-auto-free]');
+    if (chk) {
+      const idStr = chk.dataset.autoFree;
+      autoSolverState.userTouchedFree = true;
+      if (chk.checked) autoSolverState.freeIds.add(idStr);
+      else autoSolverState.freeIds.delete(idStr);
+      renderAutoSolverReagents();
+      return;
+    }
+  });
+  autoReagentListEl?.addEventListener('input', e => {
+    const inp = e.target.closest('input[data-auto-bound]');
+    if (!inp) return;
+    const idStr = inp.dataset.autoId;
+    const which = inp.dataset.autoBound;
+    if (!autoSolverState.boundsById[idStr]) autoSolverState.boundsById[idStr] = {};
+    const v = parseFloat(inp.value);
+    autoSolverState.boundsById[idStr][which] = Number.isFinite(v) ? v : undefined;
+  });
+
+  document.getElementById('auto-solve-btn')?.addEventListener('click', runAutoSolver);
+
+  document.getElementById('auto-candidates-list')?.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-auto-act]');
+    if (!btn) return;
+    const idx = parseInt(btn.dataset.candIdx, 10);
+    const cand = autoSolverState.lastResult?.candidates?.[idx];
+    if (!cand) return;
+    if (btn.dataset.autoAct === 'apply')  applyAutoSolverCandidate(cand);
+    if (btn.dataset.autoAct === 'clone')  cloneAutoSolverCandidateToExp(cand);
+    if (btn.dataset.autoAct === 'locate') locateCandidateOnHeatmap(cand);
+  });
   document.getElementById('param-x-axis').addEventListener('change', onParamScanConfigChange);
   document.getElementById('param-y-axis').addEventListener('change', onParamScanConfigChange);
   document.getElementById('param-target-reagent').addEventListener('change', onParamScanConfigChange);
@@ -5095,8 +5809,51 @@ function updateSummary() {
   set('s-hydro-pct-a',  hasActual && ac.hydroPct > 0 ? `${fmt(ac.hydroPct, 2)}%` : '—');
   set('s-sh-ratio',     th.shRatio > 0 ? `${fmt(th.shRatio, 2)} : 1` : '—');
 
+  // Sync mobile sticky HUD strip
+  set('m-r-val',   th.rVal   > 0 ? fmt(th.rVal, 3)         : '—', rCls);
+  set('m-hsc',     th.hsc    > 0 ? `${fmt(th.hsc, 1)}%`    : '—');
+  set('m-nco-pct', th.ncoPct > 0 ? `${fmt(th.ncoPct, 2)}%` : '—', th.ncoPct > 0 ? 'cyan' : '');
+
+  // Update grounding ledger summary footer
+  const footEl = document.getElementById('ledger-foot');
+  if (footEl) {
+    if (reagents.length > 0) {
+      const totalAll = reagents.reduce((s, r) => s + parseNum(r.mass, 0), 0);
+      const actPart  = hasActual ? ` / 实 <strong>${fmt(ac.totalMass)} g</strong>` : '';
+      footEl.innerHTML =
+        `<span>非溶剂固重 <strong>${fmt(th.totalMass)} g</strong>${actPart}</span>` +
+        `<span>总投料重 <strong>${fmt(totalAll)} g</strong> · ΣNCO ${fmt(th.ncoEq, 3)} / ΣOH ${fmt(th.ohEq, 3)}</span>`;
+      footEl.style.display = 'flex';
+    } else {
+      footEl.style.display = 'none';
+      footEl.innerHTML = '';
+    }
+  }
+
   renderCompositionBar();
   renderFormulaDiagnostics(th);
+  updateProcessSummaryBar(th);
+}
+
+function updateProcessSummaryBar(thCached) {
+  const txtEl  = document.getElementById('proc-progress-txt');
+  const fillEl = document.getElementById('proc-progress-fill');
+  const refEl  = document.getElementById('proc-formula-ref');
+  if (!txtEl && !fillEl && !refEl) return;
+
+  const totalSteps = processSteps.length;
+  let doneCount = 0;
+  for (const s of processSteps) {
+    if (isStepDone(stepData[s.id] || {})) doneCount++;
+  }
+  if (txtEl)  txtEl.textContent = `${doneCount} / ${totalSteps}`;
+  if (fillEl) fillEl.style.width = totalSteps > 0 ? `${(doneCount / totalSteps * 100).toFixed(1)}%` : '0%';
+  if (refEl) {
+    const th = thCached || calcEquiv(reagents, false);
+    const sm = solidMassOf(reagents);
+    const water = sm > 0 ? sm * (100 - solidContent) / solidContent : 0;
+    refEl.textContent = `固重 ${sm > 0 ? fmt(sm) + ' g' : '—'} · 需加水 ${sm > 0 ? fmt(water) + ' g' : '—'} · R ${th.rVal > 0 ? fmt(th.rVal, 3) : '—'}`;
+  }
 }
 
 function renderCompositionBar() {
@@ -5180,15 +5937,19 @@ function updateSolidContent(val) {
   });
 
   const sm = solidMassOf(reagents);
+  const mWaterEl = document.getElementById('m-water');
   if (sm > 0) {
     const water = sm * (100 - solidContent) / solidContent;
     document.getElementById('sc-solid').textContent = `${sm.toFixed(2)} g`;
     document.getElementById('sc-water').textContent = `${water.toFixed(2)} g`;
     document.getElementById('sc-total').textContent = `${(sm + water).toFixed(2)} g`;
+    if (mWaterEl) mWaterEl.textContent = `${water.toFixed(1)} g`;
   } else {
     ['sc-solid', 'sc-water', 'sc-total'].forEach(id => { document.getElementById(id).textContent = '—'; });
+    if (mWaterEl) mWaterEl.textContent = '—';
   }
   onActualWaterInput();
+  updateProcessSummaryBar();
 }
 
 function onActualWaterInput() {
@@ -5545,6 +6306,7 @@ function renderProcessSteps() {
   };
   container.addEventListener('click', handler);
   container._handler = handler;
+  updateProcessSummaryBar();
 }
 
 function refreshStepDoneState(card, sid) {
@@ -5552,6 +6314,7 @@ function refreshStepDoneState(card, sid) {
   card.querySelector('.step-num')?.classList.toggle('done', isStepDone(d));
   const pillsEl = card.querySelector('[data-step-pills]');
   if (pillsEl) pillsEl.innerHTML = _buildStepMetaPillsHTML(d);
+  updateProcessSummaryBar();
 }
 
 function buildStepBodyHTML(step, data, stepIdx) {
@@ -6385,6 +7148,10 @@ function renderReport(entry) {
     </div>` : '';
 
   document.getElementById('report-content').innerHTML = `
+    <div class="rpt-banner">
+      <div class="rpt-banner-title">水性聚氨酯（WPU）实验记录单</div>
+      <div class="rpt-banner-stamp">${esc(entry.expId || '—')} · ${esc(entry.expDate || '—')}</div>
+    </div>
     <div class="rpt-section">
       <div class="rpt-section-title"><span class="rpt-idx">01</span>基本信息</div>
       <div class="rpt-info-grid">
@@ -7188,7 +7955,7 @@ function renderCostPage() {
     const price = priceMap[r.name] || 0;
     const m     = _costMassOf(r);
     const sub   = price > 0 ? (m * price / 1e6) : 0;
-    html += `<tr data-cost-row-id="${esc(String(r.id))}">
+    html += `<tr data-cost-row-id="${esc(String(r.id))}" data-cat="${t}">
       <td><strong>${esc(r.name)}</strong></td>
       <td><span class="type-badge ${TYPE_CLASS[t]}">${esc(TYPE_SHORT[t])}</span></td>
       <td class="price-tag">${fmt(m)} g</td>
@@ -7248,7 +8015,12 @@ function updateCostCalc() {
     }
     const shareEl = shareCells.get(idStr);
     if (shareEl) {
-      shareEl.textContent = (sub > 0 && totalCost > 0) ? `${(sub / totalCost * 100).toFixed(1)}%` : '—';
+      if (sub > 0 && totalCost > 0) {
+        const pct = (sub / totalCost) * 100;
+        shareEl.innerHTML = `<div class="cost-share-cell"><span class="num">${pct.toFixed(1)}%</span><div class="cost-share-bar"><i style="width:${Math.min(100, pct).toFixed(1)}%"></i></div></div>`;
+      } else {
+        shareEl.textContent = '—';
+      }
     }
   }
 
@@ -7420,16 +8192,17 @@ function _clearSweepDisplay(msg = '请先在配方页添加参与反应的原料
   const canvas = document.getElementById('heatmap-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  const CW = 360, CH = 240;
+  const CW = 488, CH = 380;
   canvas.width = CW * 2;
   canvas.height = CH * 2;
   canvas.style.width = '100%';
-  canvas.style.maxWidth = CW + 'px';
+  canvas.style.maxWidth = '580px';
   canvas.style.height = 'auto';
   ctx.setTransform(2, 0, 0, 2, 0, 0);
-  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg2').trim() || '#ecece8';
+  const cs = getComputedStyle(document.documentElement);
+  ctx.fillStyle = cs.getPropertyValue('--surface').trim() || '#ffffff';
   ctx.fillRect(0, 0, CW, CH);
-  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text3').trim() || '#7c808c';
+  ctx.fillStyle = cs.getPropertyValue('--text3').trim() || '#7c808c';
   ctx.font = '12px Noto Sans SC, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -7626,6 +8399,7 @@ function _getSafeBounds(loId, hiId, fallbackLo, fallbackHi) {
 }
 
 function drawHeatmap() {
+  if (sweepMode === 'auto') return;
   const canvas = document.getElementById('heatmap-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -7641,15 +8415,15 @@ function drawHeatmap() {
   const [loA, hiA] = _getSafeBounds('sweep-lo-a', 'sweep-hi-a', Math.max(0.01, rA.mass * 0.1), Math.max(1, rA.mass * 2));
   const [loB, hiB] = rB ? _getSafeBounds('sweep-lo-b', 'sweep-hi-b', Math.max(0.01, rB.mass * 0.1), Math.max(1, rB.mass * 2)) : [0, 1];
 
-  const ML = 54, MR = 64, MT = 12, MB = 42;
-  const GW = 240, GH = rB ? 240 : 60;
+  const ML = 58, MR = 70, MT = 16, MB = 44;
+  const GW = 360, GH = rB ? 320 : 84;
   const CW = ML + GW + MR;
   const CH = MT + GH + MB;
 
   canvas.width  = CW * 2;
   canvas.height = CH * 2;
   canvas.style.width    = '100%';
-  canvas.style.maxWidth = CW + 'px';
+  canvas.style.maxWidth = '580px';
   canvas.style.height   = 'auto';
 
   const baseCanvas = document.createElement('canvas');
@@ -7681,8 +8455,10 @@ function drawHeatmap() {
   }
 
   const cs = getComputedStyle(document.documentElement);
-  bctx.fillStyle = cs.getPropertyValue('--bg2').trim() || '#ecece8';
+  bctx.fillStyle = cs.getPropertyValue('--surface').trim() || '#ffffff';
   bctx.fillRect(0, 0, CW, CH);
+  bctx.fillStyle = cs.getPropertyValue('--bg2').trim() || '#ecece8';
+  bctx.fillRect(ML, MT, GW, GH);
 
   const offscreen = document.createElement('canvas');
   offscreen.width = GW; offscreen.height = GH;
@@ -7884,15 +8660,15 @@ function drawParamScanHeatmap(ctx, canvas) {
   const [loA, hiA] = _getSafeBounds('sweep-lo-a', 'sweep-hi-a', Math.max(0.01, rA.mass * 0.1), Math.max(1, rA.mass * 2));
   const [loB, hiB] = _getSafeBounds('sweep-lo-b', 'sweep-hi-b', Math.max(0.01, rB.mass * 0.1), Math.max(1, rB.mass * 2));
 
-  const ML = 54, MR = 65, MT = 12, MB = 42;
-  const GW = 220, GH = 220;
+  const ML = 58, MR = 72, MT = 16, MB = 44;
+  const GW = 340, GH = 320;
   const CW = ML + GW + MR;
   const CH = MT + GH + MB;
 
   canvas.width  = CW * 2;
   canvas.height = CH * 2;
   canvas.style.width    = '100%';
-  canvas.style.maxWidth = CW + 'px';
+  canvas.style.maxWidth = '560px';
   canvas.style.height   = 'auto';
 
   const baseCanvas = document.createElement('canvas');
@@ -7973,8 +8749,10 @@ function drawParamScanHeatmap(ctx, canvas) {
 
   const cs     = getComputedStyle(document.documentElement);
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  bctx.fillStyle = cs.getPropertyValue('--bg2').trim() || '#ecece8';
+  bctx.fillStyle = cs.getPropertyValue('--surface').trim() || '#ffffff';
   bctx.fillRect(0, 0, CW, CH);
+  bctx.fillStyle = cs.getPropertyValue('--bg2').trim() || '#ecece8';
+  bctx.fillRect(ML, MT, GW, GH);
 
   const offscreen = document.createElement('canvas');
   offscreen.width = GW; offscreen.height = GH;
@@ -8284,28 +9062,51 @@ function updateSweepRange(which) {
 }
 
 function setSweepMode(mode) {
-  sweepMode = mode === 'param' ? 'param' : 'reagent';
+  sweepMode = mode === 'param' ? 'param' : mode === 'auto' ? 'auto' : 'reagent';
   const reagentBtn      = document.getElementById('mode-reagent');
   const paramBtn        = document.getElementById('mode-param');
+  const autoBtn         = document.getElementById('mode-auto');
+  const sweepControls   = document.getElementById('sweep-controls');
   const reagentControls = document.getElementById('reagent-mode-controls');
   const paramControls   = document.getElementById('param-mode-controls');
+  const autoControls    = document.getElementById('auto-mode-controls');
+  const heatmapStage    = document.getElementById('sweep-heatmap-stage');
+  const solverStage     = document.getElementById('solver-stage-panel');
+  const stageTitle      = document.getElementById('sweep-stage-title');
+  const exportPngBtn    = document.getElementById('sweep-export-png-btn');
+  const applySweepBtn   = document.getElementById('sweep-apply-btn');
   const winWrap         = document.getElementById('sweep-window-wrap');
   const hoverInfo       = document.getElementById('heatmap-hover-info');
   const tooltip         = document.getElementById('heatmap-tooltip');
   if (hoverInfo) hoverInfo.textContent = '';
   if (tooltip) tooltip.style.display = 'none';
 
+  reagentBtn.className = sweepMode === 'reagent' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+  paramBtn.className   = sweepMode === 'param'   ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+  if (autoBtn) autoBtn.className = sweepMode === 'auto' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+
+  const isAuto = sweepMode === 'auto';
+  if (sweepControls) sweepControls.style.display = isAuto ? 'none' : '';
+  if (autoControls)  autoControls.style.display  = isAuto ? 'block' : 'none';
+  if (heatmapStage)  heatmapStage.style.display  = isAuto ? 'none' : 'block';
+  if (solverStage)   solverStage.style.display   = isAuto ? 'block' : 'none';
+  if (exportPngBtn)  exportPngBtn.style.display  = isAuto ? 'none' : '';
+  if (applySweepBtn) applySweepBtn.style.display = isAuto ? 'none' : '';
+  if (stageTitle)    stageTitle.textContent      = isAuto ? '寻参结果' : '热力图';
+
+  if (isAuto) {
+    if (paramControls) paramControls.style.display = 'none';
+    initAutoSolverControls();
+    return;
+  }
+
   if (sweepMode === 'reagent') {
-    reagentBtn.className = 'btn btn-sm btn-primary';
-    paramBtn.className   = 'btn btn-sm btn-secondary';
-    reagentControls.style.display = 'block';
-    paramControls.style.display   = 'none';
+    if (reagentControls) reagentControls.style.display = 'block';
+    if (paramControls)   paramControls.style.display   = 'none';
     if (winWrap) winWrap.style.display = 'inline-flex';
   } else {
-    reagentBtn.className = 'btn btn-sm btn-secondary';
-    paramBtn.className   = 'btn btn-sm btn-primary';
-    reagentControls.style.display = 'none';
-    paramControls.style.display   = 'block';
+    if (reagentControls) reagentControls.style.display = 'none';
+    if (paramControls)   paramControls.style.display   = 'block';
     if (winWrap) winWrap.style.display = 'none';
     populateParamScanReagents();
     if (paramScanConfig.autoRange) updateParamScanRanges();
@@ -8396,6 +9197,1343 @@ function getParamValue(c, param) {
   if (param === 'hsc') return c.hsc;
   if (param === 'hydro') return c.hydroPct;
   return 0;
+}
+
+/* ════════════════════════════════════════════════════
+   SECTION 28B — Automated Parameter Finder (自动寻参)
+════════════════════════════════════════════════════ */
+const AUTO_SOLVER_TOL = Object.freeze({ r: 0.05, hsc: 1.0, hydro: 0.25, mass: 5.0 });
+
+function _halton(index, base) {
+  let result = 0, f = 1 / base, i = index;
+  while (i > 0) {
+    result += f * (i % base);
+    i = Math.floor(i / base);
+    f /= base;
+  }
+  return result;
+}
+
+function _findAutoTeaReagent(reagentList) {
+  return (reagentList || []).find(r => r && String(r.name || '').trim().toUpperCase() === 'TEA') || null;
+}
+
+function _buildAutoSolverModel(reagentList, freeIdSet, autoTea, priceMapObj, scVal) {
+  const sc = (Number.isFinite(scVal) && scVal > 0) ? scVal : 30;
+  const pMap = priceMapObj || {};
+  const teaReagent = autoTea ? _findAutoTeaReagent(reagentList) : null;
+  const teaIdStr = teaReagent ? String(teaReagent.id) : null;
+  const teaMw = teaReagent ? (parseFloat(teaReagent.mw) > 0 ? parseFloat(teaReagent.mw) : 101.19) : 101.19;
+  const teaCoefs = teaReagent ? _reagentLinearCoefs(teaReagent) : null;
+  const teaPricePerG = teaReagent ? ((pMap[teaReagent.name] || 0) / 1e6) : 0;
+
+  const base = { nco: 0, oh: 0, hard: 0, poly: 0, hydro: 0, solid: 0, cost: 0 };
+  const vars = [];
+  let fixedTeaMass = 0;
+
+  for (const r of (reagentList || [])) {
+    if (!r) continue;
+    const idStr = String(r.id);
+    if (teaIdStr && idStr === teaIdStr) continue;
+
+    const c = _reagentLinearCoefs(r);
+    const pricePerG = (pMap[r.name] || 0) / 1e6;
+    const isHydroWithMw = r.type === 'hydro' && parseFloat(r.mw) > 0;
+    const teaRatio = (teaReagent && isHydroWithMw) ? (teaMw / parseFloat(r.mw)) : 0;
+
+    if (freeIdSet.has(idStr) && r.type !== 'solvent') {
+      vars.push({
+        id: r.id, idStr, name: r.name, type: r.type,
+        mw: parseFloat(r.mw) || 0, f: parseFloat(r.f) || 0,
+        unit: r.unit || 'g', density: r.density || null,
+        curMass: Math.max(0, parseFloat(r.mass) || 0),
+        dNco:   c.dNco   + (teaCoefs ? teaRatio * teaCoefs.dNco   : 0),
+        dOh:    c.dOh    + (teaCoefs ? teaRatio * teaCoefs.dOh    : 0),
+        dHard:  c.dHard  + (teaCoefs ? teaRatio * teaCoefs.dHard  : 0),
+        dPoly:  c.dPoly  + (teaCoefs ? teaRatio * teaCoefs.dPoly  : 0),
+        dHydro: c.dHydro + (teaCoefs ? teaRatio * teaCoefs.dHydro : 0),
+        dSolid: c.dSolid + (teaCoefs ? teaRatio * teaCoefs.dSolid : 0),
+        unitCost: pricePerG + teaRatio * teaPricePerG,
+        hasPrice: (pMap[r.name] || 0) > 0,
+        teaRatio,
+      });
+    } else {
+      const m = Math.max(0, parseFloat(r.mass) || 0);
+      base.nco   += c.dNco   * m;
+      base.oh    += c.dOh    * m;
+      base.hard  += c.dHard  * m;
+      base.poly  += c.dPoly  * m;
+      base.hydro += c.dHydro * m;
+      base.solid += c.dSolid * m;
+      base.cost  += pricePerG * m;
+      if (teaRatio > 0) {
+        const tm = teaRatio * m;
+        fixedTeaMass += tm;
+        base.nco   += teaCoefs.dNco   * tm;
+        base.oh    += teaCoefs.dOh    * tm;
+        base.hard  += teaCoefs.dHard  * tm;
+        base.poly  += teaCoefs.dPoly  * tm;
+        base.hydro += teaCoefs.dHydro * tm;
+        base.solid += teaCoefs.dSolid * tm;
+        base.cost  += teaPricePerG * tm;
+      }
+    }
+  }
+
+  return {
+    base, vars, sc,
+    teaLink: teaReagent ? {
+      id: teaReagent.id, idStr: teaIdStr, name: teaReagent.name,
+      mw: teaMw, unit: teaReagent.unit || 'g', density: teaReagent.density || null,
+      curMass: Math.max(0, parseFloat(teaReagent.mass) || 0),
+      fixedTeaMass, hasPrice: (pMap[teaReagent.name] || 0) > 0,
+    } : null,
+  };
+}
+
+function _evalAutoModel(model, x) {
+  const { base, vars, sc } = model;
+  let nco = base.nco, oh = base.oh, hard = base.hard, poly = base.poly,
+      hydro = base.hydro, solid = base.solid, cost = base.cost;
+  for (let j = 0; j < vars.length; j++) {
+    const v = vars[j], m = x[j];
+    nco   += v.dNco   * m;
+    oh    += v.dOh    * m;
+    hard  += v.dHard  * m;
+    poly  += v.dPoly  * m;
+    hydro += v.dHydro * m;
+    solid += v.dSolid * m;
+    cost  += v.unitCost * m;
+  }
+  const rVal     = oh > 0 ? nco / oh : 0;
+  const hsc      = poly > 0 ? (hard / poly) * 100 : 0;
+  const hydroPct = solid > 0 ? (hydro / solid) * 100 : 0;
+  const ncoPct   = (nco > oh && poly > 0) ? ((nco - oh) * 42.02 / poly) * 100 : 0;
+  const shRatio  = (hard > 0 && poly > hard) ? ((poly - hard) / hard) : 0;
+  const emulMass = solid > 0 ? solid * 100 / sc : 0;
+  const costPerKgEmul  = (cost > 0 && emulMass > 0) ? (cost / emulMass * 1000) : 0;
+  const costPerKgSolid = (cost > 0 && solid > 0) ? (cost / solid * 1000) : 0;
+  return { nco, oh, hard, poly, hydro, solid, cost, rVal, hsc, hydroPct, ncoPct, shRatio, emulMass, costPerKgEmul, costPerKgSolid };
+}
+
+function _buildCandidateMassMap(model, x) {
+  const map = {};
+  for (let j = 0; j < model.vars.length; j++) {
+    map[model.vars[j].idStr] = x[j];
+  }
+  if (model.teaLink) {
+    let tm = model.teaLink.fixedTeaMass;
+    for (let j = 0; j < model.vars.length; j++) tm += model.vars[j].teaRatio * x[j];
+    map[model.teaLink.idStr] = Math.max(0, tm);
+  }
+  return map;
+}
+
+function autoSelectFreeReagents(reagentList, activeTargetKeys, subMode, autoTea) {
+  const teaR = autoTea ? _findAutoTeaReagent(reagentList) : null;
+  const teaIdStr = teaR ? String(teaR.id) : null;
+  const reactive = (reagentList || []).filter(r =>
+    r && r.type !== 'solvent' && r.type !== 'other' &&
+    String(r.id) !== teaIdStr && parseFloat(r.f) > 0 && parseFloat(r.mw) > 0
+  );
+
+  if (subMode === 'window') {
+    const sorted = [...reactive].sort((a, b) => (parseFloat(b.mass) || 0) - (parseFloat(a.mass) || 0));
+    return new Set(sorted.slice(0, 8).map(r => String(r.id)));
+  }
+
+  const k = Math.max(1, (activeTargetKeys || []).length);
+  const byType = {};
+  for (const r of reactive) {
+    const t = r.type;
+    if (!byType[t] || (parseFloat(r.mass) || 0) > (parseFloat(byType[t].mass) || 0)) byType[t] = r;
+  }
+  const picked = new Set();
+  const add = r => { if (r) picked.add(String(r.id)); };
+  const tSet = new Set(activeTargetKeys || []);
+
+  if (tSet.has('hydro')) add(byType.hydro);
+  if (tSet.has('r'))     add(byType.iso);
+  if (tSet.has('hsc'))   add(byType.chain || byType.polyol || byType.iso);
+  if (tSet.has('mass'))  add(byType.polyol || byType.iso);
+
+  for (const r of [byType.iso, byType.chain, byType.hydro, byType.polyol, byType.amine]) {
+    if (picked.size >= k) break;
+    add(r);
+  }
+  const rest = [...reactive].sort((a, b) => (parseFloat(b.mass) || 0) - (parseFloat(a.mass) || 0));
+  for (const r of rest) {
+    if (picked.size >= k) break;
+    add(r);
+  }
+  return picked;
+}
+
+function _buildLinearSystem(model, targets) {
+  const { base, vars } = model;
+  const n = vars.length;
+  const rows = [], rhs = [], kinds = [];
+
+  if (Number.isFinite(targets.r)) {
+    const R = targets.r, row = new Float64Array(n);
+    for (let j = 0; j < n; j++) row[j] = vars[j].dNco - R * vars[j].dOh;
+    rows.push(row); rhs.push(R * base.oh - base.nco); kinds.push('r');
+  }
+  if (Number.isFinite(targets.hsc)) {
+    const h = targets.hsc / 100, row = new Float64Array(n);
+    for (let j = 0; j < n; j++) row[j] = vars[j].dHard - h * vars[j].dPoly;
+    rows.push(row); rhs.push(h * base.poly - base.hard); kinds.push('hsc');
+  }
+  if (Number.isFinite(targets.hydro)) {
+    const y = targets.hydro / 100, row = new Float64Array(n);
+    for (let j = 0; j < n; j++) row[j] = vars[j].dHydro - y * vars[j].dSolid;
+    rows.push(row); rhs.push(y * base.solid - base.hydro); kinds.push('hydro');
+  }
+  if (Number.isFinite(targets.mass)) {
+    const M = targets.mass, row = new Float64Array(n);
+    for (let j = 0; j < n; j++) row[j] = vars[j].dSolid;
+    rows.push(row); rhs.push(M - base.solid); kinds.push('mass');
+  }
+  return { rows, rhs, kinds };
+}
+
+function _qrPivoted(M_rows, m, n) {
+  const cols = Array.from({ length: m }, (_, j) => Float64Array.from(M_rows[j]));
+  const piv = Array.from({ length: m }, (_, j) => j);
+  const Q = [];
+  const R = Array.from({ length: m }, () => new Float64Array(m));
+  let rank = 0, maxDiag = 0;
+
+  for (let k = 0; k < m; k++) {
+    let bestJ = k, bestNorm2 = -1;
+    for (let j = k; j < m; j++) {
+      let s = 0;
+      for (let i = 0; i < n; i++) s += cols[j][i] * cols[j][i];
+      if (s > bestNorm2) { bestNorm2 = s; bestJ = j; }
+    }
+    const norm = Math.sqrt(Math.max(0, bestNorm2));
+    if (k === 0) maxDiag = norm;
+    if (norm <= 1e-10 * Math.max(maxDiag, 1)) break;
+
+    if (bestJ !== k) {
+      [cols[k], cols[bestJ]] = [cols[bestJ], cols[k]];
+      [piv[k], piv[bestJ]] = [piv[bestJ], piv[k]];
+      for (let r = 0; r < rank; r++) {
+        const tmp = R[r][k]; R[r][k] = R[r][bestJ]; R[r][bestJ] = tmp;
+      }
+    }
+
+    const q = new Float64Array(n);
+    for (let i = 0; i < n; i++) q[i] = cols[k][i] / norm;
+    R[rank][k] = norm;
+    Q.push(q);
+
+    for (let j = k + 1; j < m; j++) {
+      let dot1 = 0, dot2 = 0;
+      for (let i = 0; i < n; i++) dot1 += q[i] * cols[j][i];
+      for (let i = 0; i < n; i++) cols[j][i] -= dot1 * q[i];
+      for (let i = 0; i < n; i++) dot2 += q[i] * cols[j][i];
+      for (let i = 0; i < n; i++) cols[j][i] -= dot2 * q[i];
+      R[rank][j] = dot1 + dot2;
+    }
+    rank++;
+  }
+  return { Q, R, piv, rank };
+}
+
+function _solveMinNormFromQR(qr, r0, m, n) {
+  const { Q, R, piv, rank } = qr;
+  if (rank === 0) {
+    let ok = true;
+    for (let i = 0; i < m; i++) if (Math.abs(r0[i]) > 1e-9) ok = false;
+    return { v: new Float64Array(n), consistent: ok };
+  }
+  const y = new Float64Array(rank);
+  for (let i = 0; i < rank; i++) {
+    let s = r0[piv[i]];
+    for (let k = 0; k < i; k++) s -= R[k][i] * y[k];
+    y[i] = s / R[i][i];
+  }
+  const v = new Float64Array(n);
+  for (let k = 0; k < rank; k++) {
+    const yk = y[k], qk = Q[k];
+    for (let i = 0; i < n; i++) v[i] += yk * qk[i];
+  }
+  let consistent = true;
+  for (let j = rank; j < m; j++) {
+    let pred = 0;
+    for (let k = 0; k < rank; k++) pred += R[k][j] * y[k];
+    if (Math.abs(pred - r0[piv[j]]) > 1e-7) consistent = false;
+  }
+  return { v, consistent };
+}
+
+function _solveLinearExactOrBox(rows, rhs, lo, hi, x0) {
+  const m = rows.length, n = x0.length;
+  const scaleS = new Float64Array(n);
+  for (let j = 0; j < n; j++) scaleS[j] = Math.max(x0[j], 1.0);
+
+  const Ahat = [], bhat = [];
+  for (let i = 0; i < m; i++) {
+    let norm2 = 0;
+    for (let j = 0; j < n; j++) norm2 += rows[i][j] * rows[i][j];
+    const norm = Math.sqrt(norm2);
+    if (norm < 1e-14) {
+      if (Math.abs(rhs[i]) > 1e-9) return { exact: false, reason: 'zero_row', rank: 0, xUnc: null };
+      continue;
+    }
+    const r = new Float64Array(n);
+    for (let j = 0; j < n; j++) r[j] = rows[i][j] / norm;
+    Ahat.push(r); bhat.push(rhs[i] / norm);
+  }
+  const mEff = Ahat.length;
+  if (mEff === 0) {
+    const x = Float64Array.from(x0, (v, j) => Math.max(lo[j], Math.min(hi[j], v)));
+    return { exact: true, rank: 0, x, xUnc: x };
+  }
+
+  const M = Ahat.map(row => Float64Array.from(row, (v, j) => v * scaleS[j]));
+  const r0 = new Float64Array(mEff);
+  for (let i = 0; i < mEff; i++) {
+    let ax0 = 0;
+    for (let j = 0; j < n; j++) ax0 += Ahat[i][j] * x0[j];
+    r0[i] = bhat[i] - ax0;
+  }
+
+  const qr = _qrPivoted(M, mEff, n);
+  const { v: zUnc, consistent } = _solveMinNormFromQR(qr, r0, mEff, n);
+  const xUnc = Float64Array.from(x0, (v, j) => v + scaleS[j] * zUnc[j]);
+
+  if (!consistent) {
+    return { exact: false, reason: qr.rank < mEff ? 'rank_deficient' : 'overdetermined', rank: qr.rank, xUnc };
+  }
+
+  let inBox = true;
+  for (let j = 0; j < n; j++) {
+    if (xUnc[j] < lo[j] - 1e-8 || xUnc[j] > hi[j] + 1e-8) { inBox = false; break; }
+  }
+  if (inBox) {
+    const x = Float64Array.from(xUnc, (v, j) => Math.max(lo[j], Math.min(hi[j], v)));
+    return { exact: true, rank: qr.rank, x, xUnc, qr, scaleS };
+  }
+  if (qr.rank >= n) {
+    return { exact: false, reason: 'bounds', rank: qr.rank, xUnc };
+  }
+
+  const zLo = Float64Array.from(lo, (l, j) => (l - x0[j]) / scaleS[j]);
+  const zHi = Float64Array.from(hi, (h, j) => (h - x0[j]) / scaleS[j]);
+  const rho = 1.5, alpha = rho / (1 + rho);
+  const z = Float64Array.from(zUnc, (v, j) => Math.max(zLo[j], Math.min(zHi[j], v)));
+  const u = new Float64Array(n), v = new Float64Array(n), v0 = new Float64Array(n);
+
+  const rk = qr.rank;
+  const M_ind = Array.from({ length: rk }, (_, i) => M[qr.piv[i]]);
+  const r0_ind = Float64Array.from({ length: rk }, (_, i) => r0[qr.piv[i]]);
+  const resVec = new Float64Array(rk), yVec = new Float64Array(rk);
+
+  let converged = false;
+  for (let iter = 0; iter < 800; iter++) {
+    for (let j = 0; j < n; j++) v0[j] = alpha * (z[j] - u[j]);
+    for (let i = 0; i < rk; i++) {
+      let s = 0; const row = M_ind[i];
+      for (let j = 0; j < n; j++) s += row[j] * v0[j];
+      resVec[i] = r0_ind[i] - s;
+    }
+    for (let i = 0; i < rk; i++) {
+      let s = resVec[i];
+      for (let k = 0; k < i; k++) s -= qr.R[k][i] * yVec[k];
+      yVec[i] = s / qr.R[i][i];
+    }
+    for (let j = 0; j < n; j++) v[j] = v0[j];
+    for (let k = 0; k < rk; k++) {
+      const yk = yVec[k], qk = qr.Q[k];
+      for (let j = 0; j < n; j++) v[j] += yk * qk[j];
+    }
+    let maxDiff = 0, maxDual = 0;
+    for (let j = 0; j < n; j++) {
+      const zNew = Math.max(zLo[j], Math.min(zHi[j], v[j] + u[j]));
+      const dDual = Math.abs(zNew - z[j]);
+      if (dDual > maxDual) maxDual = dDual;
+      z[j] = zNew;
+      const diff = v[j] - z[j];
+      u[j] += diff;
+      if (Math.abs(diff) > maxDiff) maxDiff = Math.abs(diff);
+    }
+    if (maxDiff < 1e-10 && maxDual < 1e-10) { converged = true; break; }
+  }
+
+  const xAdmm = Float64Array.from(z, (val, j) => Math.max(lo[j], Math.min(hi[j], x0[j] + scaleS[j] * val)));
+  let maxLinRes = 0;
+  for (let i = 0; i < mEff; i++) {
+    let s = 0;
+    for (let j = 0; j < n; j++) s += Ahat[i][j] * xAdmm[j];
+    maxLinRes = Math.max(maxLinRes, Math.abs(s - bhat[i]));
+  }
+  if (converged || maxLinRes < 1e-7) {
+    return { exact: true, rank: qr.rank, x: xAdmm, xUnc, qr, scaleS };
+  }
+  return { exact: false, reason: 'bounds', rank: qr.rank, xUnc };
+}
+
+function _boundedCoordinateSearch(fn, xStart, lo, hi, maxEvals = 350) {
+  const n = xStart.length;
+  const x = Float64Array.from(xStart, (v, j) => Math.max(lo[j], Math.min(hi[j], v)));
+  let fx = fn(x), evals = 1;
+  const step = Float64Array.from(x, (v, j) => Math.min((hi[j] - lo[j]) * 0.25, Math.max(Math.abs(v) * 0.25, 0.5)));
+
+  while (evals < maxEvals) {
+    let improved = false, maxStep = 0;
+    for (let j = 0; j < n; j++) {
+      if (step[j] < 1e-7) continue;
+      if (step[j] > maxStep) maxStep = step[j];
+      const orig = x[j];
+      const p = Math.min(hi[j], orig + step[j]);
+      if (p !== orig) {
+        x[j] = p; const fp = fn(x); evals++;
+        if (fp < fx - 1e-12) { fx = fp; improved = true; step[j] = Math.min(hi[j] - lo[j], step[j] * 1.25); continue; }
+      }
+      const m = Math.max(lo[j], orig - step[j]);
+      if (m !== orig) {
+        x[j] = m; const fm = fn(x); evals++;
+        if (fm < fx - 1e-12) { fx = fm; improved = true; step[j] = Math.min(hi[j] - lo[j], step[j] * 1.25); continue; }
+      }
+      x[j] = orig;
+      step[j] *= 0.5;
+    }
+    if (!improved && maxStep < 1e-6) break;
+  }
+  return { x, fx };
+}
+
+function _nelderMeadBounded(fn, xStart, lo, hi, maxEvals = 320) {
+  const n = xStart.length;
+  const clamp = v => Float64Array.from(v, (val, j) => Math.max(lo[j], Math.min(hi[j], val)));
+  const simplex = [clamp(xStart)];
+  for (let j = 0; j < n; j++) {
+    const pt = Float64Array.from(simplex[0]);
+    const span = hi[j] - lo[j];
+    const delta = Math.min(span * 0.15, Math.max(Math.abs(pt[j]) * 0.15, 0.25));
+    pt[j] = (pt[j] + delta <= hi[j]) ? (pt[j] + delta) : Math.max(lo[j], pt[j] - delta);
+    simplex.push(pt);
+  }
+  const fvals = simplex.map(p => fn(p));
+  let evals = n + 1;
+  const order = Array.from({ length: n + 1 }, (_, i) => i);
+  const centroid = new Float64Array(n), trial = new Float64Array(n);
+
+  while (evals < maxEvals) {
+    order.sort((a, b) => fvals[a] - fvals[b]);
+    const best = order[0], worst = order[n], secWorst = order[n - 1];
+    if (fvals[worst] - fvals[best] < 1e-10) break;
+
+    centroid.fill(0);
+    for (let k = 0; k < n; k++) {
+      const p = simplex[order[k]];
+      for (let j = 0; j < n; j++) centroid[j] += p[j];
+    }
+    for (let j = 0; j < n; j++) centroid[j] /= n;
+
+    const pw = simplex[worst];
+    for (let j = 0; j < n; j++) trial[j] = Math.max(lo[j], Math.min(hi[j], centroid[j] + (centroid[j] - pw[j])));
+    const fr = fn(trial); evals++;
+
+    if (fr < fvals[best]) {
+      const expPt = Float64Array.from(trial, (tv, j) => Math.max(lo[j], Math.min(hi[j], centroid[j] + 2 * (tv - centroid[j]))));
+      const fe = fn(expPt); evals++;
+      if (fe < fr) { simplex[worst] = expPt; fvals[worst] = fe; }
+      else { simplex[worst] = Float64Array.from(trial); fvals[worst] = fr; }
+    } else if (fr < fvals[secWorst]) {
+      simplex[worst] = Float64Array.from(trial); fvals[worst] = fr;
+    } else {
+      const useR = fr < fvals[worst];
+      const conPt = Float64Array.from(centroid, (cv, j) =>
+        Math.max(lo[j], Math.min(hi[j], cv + 0.5 * ((useR ? trial[j] : pw[j]) - cv)))
+      );
+      const fc = fn(conPt); evals++;
+      if (fc < Math.min(fr, fvals[worst])) {
+        simplex[worst] = conPt; fvals[worst] = fc;
+      } else {
+        const pb = simplex[best];
+        for (let k = 1; k <= n; k++) {
+          const idx = order[k], pk = simplex[idx];
+          for (let j = 0; j < n; j++) pk[j] = Math.max(lo[j], Math.min(hi[j], pb[j] + 0.5 * (pk[j] - pb[j])));
+          fvals[idx] = fn(pk); evals++;
+          if (evals >= maxEvals) break;
+        }
+      }
+    }
+  }
+  order.sort((a, b) => fvals[a] - fvals[b]);
+  return { x: simplex[order[0]], fx: fvals[order[0]] };
+}
+
+function _targetLoss(model, targets, x, x0) {
+  const c = _evalAutoModel(model, x);
+  if (c.solid <= 1e-9 || (Number.isFinite(targets.r) && (c.oh <= 1e-9 || c.nco < 0)) || (Number.isFinite(targets.hsc) && c.poly <= 1e-9)) {
+    return 1e12;
+  }
+  let loss = 0;
+  if (Number.isFinite(targets.r))     { const d = (c.rVal - targets.r) / AUTO_SOLVER_TOL.r; loss += d * d; }
+  if (Number.isFinite(targets.hsc))   { const d = (c.hsc - targets.hsc) / AUTO_SOLVER_TOL.hsc; loss += d * d; }
+  if (Number.isFinite(targets.hydro)) { const d = (c.hydroPct - targets.hydro) / AUTO_SOLVER_TOL.hydro; loss += d * d; }
+  if (Number.isFinite(targets.mass))  { const d = (c.solid - targets.mass) / Math.max(0.05 * targets.mass, 1.0); loss += d * d; }
+  let reg = 0;
+  for (let j = 0; j < x.length; j++) {
+    const d = (x[j] - x0[j]) / Math.max(x0[j], 1.0);
+    reg += d * d;
+  }
+  return loss + 1e-6 * reg / Math.max(1, x.length);
+}
+
+function _diagnosePreChecks(reagentList, model, targets, activeKeys) {
+  const diag = [];
+  const allCoefs = (reagentList || []).map(r => _reagentLinearCoefs(r));
+  if (Number.isFinite(targets.r)) {
+    const hasIso = allCoefs.some(c => c.dNco > 0);
+    const hasOh  = allCoefs.some(c => c.dOh > 0);
+    if (!hasIso || !hasOh) diag.push('当前配方缺少异氰酸酯或羟基原料，无法计算 R 值');
+  }
+  if (Number.isFinite(targets.hsc)) {
+    const hasSoft = allCoefs.some(c => c.dPoly > 0 && c.dHard === 0);
+    const hasHard = allCoefs.some(c => c.dHard > 0);
+    if (!hasSoft || !hasHard) diag.push('当前配方缺少多元醇(软段)或硬段原料，HSC 无法调节至目标值');
+  }
+  if (Number.isFinite(targets.hydro) && targets.hydro > 0) {
+    const hasHydro = allCoefs.some(c => c.dHydro > 0);
+    if (!hasHydro) diag.push('配方中未包含亲水扩链剂（如 DMPA / DMBA），请先在配方页添加');
+  }
+  if (Number.isFinite(targets.mass) && model.base.solid >= targets.mass) {
+    diag.push(`锁定原料固重 (${model.base.solid.toFixed(2)} g) 已达到或超过目标固重 (${targets.mass} g)`);
+  }
+  return diag;
+}
+
+function _buildInfeasibleDiagnostics(preDiag, model, targets, activeKeys, isHomogeneous, res, lo, hi) {
+  const diag = [...preDiag];
+  const n = model.vars.length;
+  if (isHomogeneous && activeKeys.length >= n) {
+    diag.push(`R、HSC%、亲水% 均为比例指标，${n} 种可变原料最多独立满足 ${Math.max(0, n - 1)} 个比例目标；请增加 1 种可变原料（如扩链剂）或锁定其中 1 种`);
+  }
+  if (res.reason === 'rank_deficient') {
+    diag.push(`所选可变原料在当量方程中线性相关（有效自由度 ${res.rank} < 目标数 ${activeKeys.length}），请替换或增加不同类型的原料`);
+  } else if (res.reason === 'overdetermined') {
+    diag.push(`目标数 (${activeKeys.length}) 多于可变原料数 (${n})，方程组超定，以下为最接近目标的折中解`);
+  } else if (res.reason === 'bounds' && res.xUnc) {
+    let added = 0;
+    for (let j = 0; j < n && added < 2; j++) {
+      const val = res.xUnc[j];
+      if (val < lo[j] - 1e-8) {
+        diag.push(`精确解要求 ${model.vars[j].name} = ${val.toFixed(2)} g（低于下限 ${lo[j]} g），以下为范围内最近可行解`);
+        added++;
+      } else if (val > hi[j] + 1e-8) {
+        diag.push(`精确解要求 ${model.vars[j].name} = ${val.toFixed(2)} g（超过上限 ${hi[j]} g），以下为范围内最近可行解`);
+        added++;
+      }
+    }
+  }
+  if (!diag.length) {
+    diag.push('给定目标与当前用量范围无精确交集，以下为最接近目标的折中解');
+  }
+  return diag;
+}
+
+function solveAutoExact(reagentList, freeIdSet, boundsById, targets, autoTea, priceMapObj, scVal) {
+  const t0 = performance.now();
+  const model = _buildAutoSolverModel(reagentList, freeIdSet, autoTea, priceMapObj, scVal);
+  const n = model.vars.length;
+  const activeKeys = ['r', 'hsc', 'hydro', 'mass'].filter(k => Number.isFinite(targets[k]));
+  if (n === 0) return { ok: false, exact: false, diagnostics: ['请至少勾选 1 种可变原料'], candidates: [], elapsedMs: performance.now() - t0, model };
+  if (!activeKeys.length) return { ok: false, exact: false, diagnostics: ['请至少勾选 1 项求解目标'], candidates: [], elapsedMs: performance.now() - t0, model };
+
+  const x0 = new Float64Array(n), lo = new Float64Array(n), hi = new Float64Array(n);
+  for (let j = 0; j < n; j++) {
+    const v = model.vars[j];
+    const b = (boundsById && boundsById[v.idStr]) || {};
+    x0[j] = v.curMass;
+    lo[j] = Math.max(0, Number.isFinite(b.min) ? b.min : 0);
+    hi[j] = Number.isFinite(b.max) ? b.max : Math.max(1000, v.curMass * 10, 200);
+    if (hi[j] < lo[j]) {
+      return { ok: false, exact: false, diagnostics: [`${v.name} 用量下限 (${lo[j]} g) 不能大于上限 (${hi[j]} g)`], candidates: [], elapsedMs: performance.now() - t0, model };
+    }
+  }
+
+  const preDiag = _diagnosePreChecks(reagentList, model, targets, activeKeys);
+  const isHomogeneous = !Number.isFinite(targets.mass) && model.base.solid < 1e-12;
+  let tryTargets = { ...targets };
+  let minSolid = 0, maxSolid = 0, curSolid = 0;
+  for (let j = 0; j < n; j++) {
+    minSolid += model.vars[j].dSolid * lo[j];
+    maxSolid += model.vars[j].dSolid * hi[j];
+    curSolid += model.vars[j].dSolid * x0[j];
+  }
+  if (isHomogeneous) {
+    const mRef = curSolid > 1e-6 ? curSolid : 100;
+    tryTargets.mass = Math.max(minSolid + 1e-3, Math.min(maxSolid - 1e-3, mRef));
+  }
+
+  const sys = _buildLinearSystem(model, tryTargets);
+  let res = _solveLinearExactOrBox(sys.rows, sys.rhs, lo, hi, x0);
+
+  if (!res.exact && isHomogeneous && res.reason === 'bounds') {
+    const loS = Math.max(1.0, minSolid);
+    for (const frac of [0.25, 0.5, 0.75, 0.1, 0.9]) {
+      const mTry = loS + (maxSolid - loS) * frac;
+      const sys2 = _buildLinearSystem(model, { ...targets, mass: mTry });
+      const res2 = _solveLinearExactOrBox(sys2.rows, sys2.rhs, lo, hi, x0);
+      if (res2.exact) { res = res2; break; }
+    }
+  }
+
+  const computeMaxErr = c => {
+    let e = 0;
+    if (Number.isFinite(targets.r))     e = Math.max(e, Math.abs(c.rVal - targets.r));
+    if (Number.isFinite(targets.hsc))   e = Math.max(e, Math.abs(c.hsc - targets.hsc));
+    if (Number.isFinite(targets.hydro)) e = Math.max(e, Math.abs(c.hydroPct - targets.hydro));
+    if (Number.isFinite(targets.mass))  e = Math.max(e, Math.abs(c.solid - targets.mass));
+    return e;
+  };
+
+  if (res.exact) {
+    const c = _evalAutoModel(model, res.x);
+    const maxErr = computeMaxErr(c);
+    const denomOk = c.solid > 1e-9 && (!Number.isFinite(targets.r) || (c.oh > 1e-9 && c.nco >= 0)) && (!Number.isFinite(targets.hsc) || c.poly > 1e-9);
+    if (denomOk && maxErr < 1e-6) {
+      return {
+        ok: true, exact: true, maxErr, diagnostics: preDiag,
+        candidates: [{
+          x: res.x, massesById: _buildCandidateMassMap(model, res.x),
+          metrics: c, feasible: true, exact: true, maxErr,
+          deltaPct: _relDeltaScore(res.x, x0) * 100,
+        }],
+        elapsedMs: performance.now() - t0, model,
+      };
+    }
+  }
+
+  const lossFn = x => _targetLoss(model, targets, x, x0);
+  const seeds = [x0, Float64Array.from(lo, (l, j) => 0.5 * (l + hi[j]))];
+  if (res.xUnc) seeds.push(Float64Array.from(res.xUnc, (v, j) => Math.max(lo[j], Math.min(hi[j], v))));
+  let best = null;
+  for (const s of seeds) {
+    const c1 = _boundedCoordinateSearch(lossFn, s, lo, hi, 260);
+    const c2 = _nelderMeadBounded(lossFn, c1.x, lo, hi, 240);
+    const pick = c2.fx < c1.fx ? c2 : c1;
+    if (!best || pick.fx < best.fx) best = pick;
+  }
+
+  const cBest = _evalAutoModel(model, best.x);
+  const maxErr = computeMaxErr(cBest);
+  const diag = _buildInfeasibleDiagnostics(preDiag, model, targets, activeKeys, isHomogeneous, res, lo, hi);
+
+  return {
+    ok: true, exact: false, maxErr, diagnostics: diag,
+    reason: res.reason || 'infeasible', rank: res.rank, xUnc: res.xUnc,
+    candidates: [{
+      x: best.x, massesById: _buildCandidateMassMap(model, best.x),
+      metrics: cBest, feasible: false, exact: false, maxErr,
+      deltaPct: _relDeltaScore(best.x, x0) * 100,
+    }],
+    elapsedMs: performance.now() - t0, model,
+  };
+}
+
+function _relDeltaScore(x, x0) {
+  let s = 0;
+  for (let j = 0; j < x.length; j++) {
+    const d = (x[j] - x0[j]) / Math.max(x0[j], 1.0);
+    s += d * d;
+  }
+  return Math.sqrt(s / Math.max(1, x.length));
+}
+
+function _windowViolation(c, win) {
+  if (c.solid <= 1e-9) return 1e6;
+  let v = 0;
+  if (win.r) {
+    const [lo, hi] = win.r, span = Math.max(hi - lo, AUTO_SOLVER_TOL.r);
+    if (c.oh <= 1e-9 || c.nco < 0) return 1e6;
+    if (c.rVal < lo) { const d = (lo - c.rVal) / span; v += d * d; }
+    else if (c.rVal > hi) { const d = (c.rVal - hi) / span; v += d * d; }
+  }
+  if (win.hsc) {
+    const [lo, hi] = win.hsc, span = Math.max(hi - lo, AUTO_SOLVER_TOL.hsc);
+    if (c.poly <= 1e-9) return 1e6;
+    if (c.hsc < lo) { const d = (lo - c.hsc) / span; v += d * d; }
+    else if (c.hsc > hi) { const d = (c.hsc - hi) / span; v += d * d; }
+  }
+  if (win.hydro) {
+    const [lo, hi] = win.hydro, span = Math.max(hi - lo, AUTO_SOLVER_TOL.hydro);
+    if (c.hydroPct < lo) { const d = (lo - c.hydroPct) / span; v += d * d; }
+    else if (c.hydroPct > hi) { const d = (c.hydroPct - hi) / span; v += d * d; }
+  }
+  if (win.mass) {
+    const [lo, hi] = win.mass, span = Math.max(hi - lo, Math.max(0.05 * hi, 1.0));
+    if (c.solid < lo) { const d = (lo - c.solid) / span; v += d * d; }
+    else if (c.solid > hi) { const d = (c.solid - hi) / span; v += d * d; }
+  }
+  return v;
+}
+
+function _centerScore(c, win) {
+  let s = 0, cnt = 0;
+  for (const [key, field, minSpan] of [
+    ['r', 'rVal', AUTO_SOLVER_TOL.r],
+    ['hsc', 'hsc', AUTO_SOLVER_TOL.hsc],
+    ['hydro', 'hydroPct', AUTO_SOLVER_TOL.hydro],
+    ['mass', 'solid', 1.0],
+  ]) {
+    if (!win[key]) continue;
+    const [lo, hi] = win[key];
+    const mid = 0.5 * (lo + hi), half = Math.max(0.5 * (hi - lo), minSpan);
+    const d = (c[field] - mid) / half;
+    s += d * d; cnt++;
+  }
+  return cnt > 0 ? Math.sqrt(s / cnt) : 0;
+}
+
+function _windowObj(model, x, x0, win, objective) {
+  const c = _evalAutoModel(model, x);
+  const viol = _windowViolation(c, win);
+  let primary = 0;
+  if (objective === 'cost') primary = c.costPerKgEmul > 0 ? c.costPerKgEmul : 1e6;
+  else if (objective === 'delta') primary = _relDeltaScore(x, x0) * 100;
+  else primary = _centerScore(c, win);
+  return { c, viol, primary, score: primary + (viol > 0 ? (1e5 + 1e6 * viol) : 0) };
+}
+
+function _candDistance(a, b, win) {
+  let mSum = 0;
+  for (let j = 0; j < a.x.length; j++) {
+    const d = (a.x[j] - b.x[j]) / Math.max(a.x[j], b.x[j], 1.0);
+    mSum += d * d;
+  }
+  const mDist = Math.sqrt(mSum / Math.max(1, a.x.length));
+  let pSum = 0, pCnt = 0;
+  for (const [key, field, minSpan] of [['r','rVal',0.05],['hsc','hsc',1],['hydro','hydroPct',0.25],['mass','solid',5]]) {
+    if (!win[key]) continue;
+    const d = (a.c[field] - b.c[field]) / Math.max(win[key][1] - win[key][0], minSpan);
+    pSum += d * d; pCnt++;
+  }
+  return Math.max(mDist, (pCnt > 0 ? Math.sqrt(pSum / pCnt) : 0) * 0.6);
+}
+
+function _manifoldCostWalk(model, sys, xStart, lo, hi, steps = 8) {
+  const n = xStart.length;
+  let x = Float64Array.from(xStart), bestX = Float64Array.from(x);
+  let bestCost = _evalAutoModel(model, x).costPerKgEmul || Infinity;
+  const grad = new Float64Array(n);
+  for (let it = 0; it < steps; it++) {
+    const c = _evalAutoModel(model, x);
+    if (c.solid <= 1e-9) break;
+    let maxGrad = 0;
+    for (let j = 0; j < n; j++) {
+      grad[j] = (model.vars[j].unitCost * c.solid - c.cost * model.vars[j].dSolid) / (c.solid * c.solid);
+      maxGrad = Math.max(maxGrad, Math.abs(grad[j]));
+    }
+    if (maxGrad < 1e-15) break;
+    const xAnchor = Float64Array.from(x, (v, j) =>
+      Math.max(lo[j], Math.min(hi[j], v - (grad[j] / maxGrad) * Math.max(v, 5.0) * 0.5))
+    );
+    const res = _solveLinearExactOrBox(sys.rows, sys.rhs, lo, hi, xAnchor);
+    if (!res.exact) break;
+    const newCost = _evalAutoModel(model, res.x).costPerKgEmul || Infinity;
+    if (newCost < bestCost - 1e-7) { bestCost = newCost; bestX = Float64Array.from(res.x); x = res.x; }
+    else break;
+  }
+  return bestX;
+}
+
+function solveAutoWindow(reagentList, freeIdSet, boundsById, win, objective, autoTea, priceMapObj, scVal) {
+  const t0 = performance.now();
+  const model = _buildAutoSolverModel(reagentList, freeIdSet, autoTea, priceMapObj, scVal);
+  const n = model.vars.length;
+  const activeKeys = ['r', 'hsc', 'hydro', 'mass'].filter(k => Array.isArray(win[k]));
+  if (n === 0) return { ok: false, feasibleCount: 0, diagnostics: ['请至少勾选 1 种可变原料'], candidates: [], elapsedMs: performance.now() - t0, model };
+  if (!activeKeys.length) return { ok: false, feasibleCount: 0, diagnostics: ['请至少勾选 1 项参数窗口'], candidates: [], elapsedMs: performance.now() - t0, model };
+
+  const diagnostics = [];
+  let effObjective = objective;
+  if (objective === 'cost') {
+    const unpriced = model.vars.filter(v => !v.hasPrice).map(v => v.name);
+    if (unpriced.length === n) {
+      diagnostics.push('当前可变原料均未设置单价，已临时按「贴近目标中心」排序；请前往「成本核算」录入或载入参考单价。');
+      effObjective = 'center';
+    } else if (unpriced.length > 0) {
+      diagnostics.push(`注意：${unpriced.join('、')} 尚未设置单价（按 ¥0 计），建议补全单价以免寻优结果偏置。`);
+    }
+  }
+
+  const x0 = new Float64Array(n), lo = new Float64Array(n), hi = new Float64Array(n);
+  for (let j = 0; j < n; j++) {
+    const v = model.vars[j], b = (boundsById && boundsById[v.idStr]) || {};
+    x0[j] = v.curMass;
+    lo[j] = Math.max(0, Number.isFinite(b.min) ? b.min : 0);
+    hi[j] = Number.isFinite(b.max) ? b.max : Math.max(500, v.curMass * 4, 200);
+    if (hi[j] < lo[j]) {
+      return { ok: false, feasibleCount: 0, diagnostics: [`${v.name} 下限 (${lo[j]} g) 不能大于上限 (${hi[j]} g)`], candidates: [], elapsedMs: performance.now() - t0, model };
+    }
+  }
+
+  const kDim = activeKeys.length, primes = [2, 3, 5, 7];
+  const makeTarget = uArr => {
+    const t = {};
+    for (let d = 0; d < kDim; d++) {
+      const [wLo, wHi] = win[activeKeys[d]];
+      t[activeKeys[d]] = wLo + (wHi - wLo) * uArr[d];
+    }
+    return t;
+  };
+  const targetSamples = [makeTarget(new Array(kDim).fill(0.5))];
+  const nCorners = 1 << kDim;
+  for (let mask = 0; mask < nCorners; mask++) {
+    targetSamples.push(makeTarget(Array.from({ length: kDim }, (_, d) => (mask & (1 << d)) ? 0.98 : 0.02)));
+  }
+  for (let s = 1; s <= 48; s++) {
+    targetSamples.push(makeTarget(Array.from({ length: kDim }, (_, d) => _halton(s, primes[d]))));
+  }
+
+  const pool = [];
+  const evalAndPush = (xVec, tag) => {
+    const xC = Float64Array.from(xVec, (val, j) => Math.max(lo[j], Math.min(hi[j], val)));
+    const ev = _windowObj(model, xC, x0, win, effObjective);
+    pool.push({
+      x: xC, c: ev.c, viol: ev.viol, primary: ev.primary, score: ev.score,
+      feasible: ev.viol <= 1e-8, tag,
+    });
+  };
+
+  evalAndPush(x0, 'current');
+
+  const isHomogeneous = !win.mass && model.base.solid < 1e-12;
+  let curSolid = 0;
+  for (let j = 0; j < n; j++) curSolid += model.vars[j].dSolid * x0[j];
+  const mRef = curSolid > 1e-6 ? curSolid : 100;
+
+  for (let s = 0; s < targetSamples.length; s++) {
+    const t = targetSamples[s];
+    const tryT = isHomogeneous ? { ...t, mass: mRef } : t;
+    const sys = _buildLinearSystem(model, tryT);
+    const res = _solveLinearExactOrBox(sys.rows, sys.rhs, lo, hi, x0);
+    if (res.exact) {
+      evalAndPush(res.x, s === 0 ? 'center' : 'sample');
+      if (effObjective === 'cost' && res.rank < n && s <= nCorners) {
+        evalAndPush(_manifoldCostWalk(model, sys, res.x, lo, hi, 8), 'manifold-cost');
+      }
+    } else if (res.xUnc) {
+      evalAndPush(res.xUnc, 'clamped');
+    }
+  }
+
+  pool.sort((a, b) => a.score - b.score);
+  const seeds = [];
+  for (const item of pool) {
+    if (seeds.length >= 6) break;
+    if (seeds.every(s => _candDistance(item, s, win) > 0.05)) seeds.push(item);
+  }
+  const scoreFn = x => _windowObj(model, x, x0, win, effObjective).score;
+  for (const seed of seeds) {
+    const opt = _nelderMeadBounded(scoreFn, seed.x, lo, hi, 320);
+    evalAndPush(opt.x, 'refined');
+  }
+
+  const feas = pool.filter(p => p.feasible).sort((a, b) => a.primary - b.primary);
+  const src = feas.length ? feas : pool.sort((a, b) => a.viol - b.viol || a.primary - b.primary);
+  const top = [];
+  for (const thresh of [0.08, 0.03, 0.008]) {
+    for (const item of src) {
+      if (top.length >= 5) break;
+      if (top.every(t => _candDistance(item, t, win) >= thresh)) top.push(item);
+    }
+    if (top.length >= 5) break;
+  }
+
+  if (!feas.length) {
+    diagnostics.unshift('给定用量范围与参数窗口无严格交集，以下为最接近窗口边界的候选方案，建议放宽窗口或增加可变原料。');
+  }
+
+  return {
+    ok: true,
+    feasibleCount: feas.length,
+    effectiveObjective: effObjective,
+    diagnostics,
+    candidates: top.map(item => ({
+      x: item.x,
+      massesById: _buildCandidateMassMap(model, item.x),
+      metrics: item.c,
+      feasible: item.feasible,
+      primary: item.primary,
+      viol: item.viol,
+      deltaPct: _relDeltaScore(item.x, x0) * 100,
+      centerDist: _centerScore(item.c, win),
+    })),
+    elapsedMs: performance.now() - t0,
+    model,
+  };
+}
+
+const _roundSolverMass = v => v >= 0.01 ? Number(v.toFixed(3)) : Number(v.toFixed(4));
+
+function _applyMassMapToReagentList(rList, massesById) {
+  for (const r of rList) {
+    const key = String(r.id);
+    if (!Object.prototype.hasOwnProperty.call(massesById, key)) continue;
+    const m = Math.max(0, massesById[key]);
+    if (r.unit === 'mL' && r.density > 0) {
+      r.vol = _roundSolverMass(m / r.density);
+      r.mass = _roundSolverMass(r.vol * r.density);
+    } else {
+      r.mass = _roundSolverMass(m);
+    }
+    r.eq = calcEqSingle(r.mass, r.mw, r.f);
+  }
+}
+
+/* ── Auto Parameter Finder Ephemeral UI State & Controllers ── */
+const autoSolverState = {
+  subMode: 'exact',
+  objective: 'center',
+  freeIds: new Set(),
+  boundsById: {},
+  autoTea: true,
+  lastExpKey: null,
+  lastResult: null,
+  userTouchedFree: false,
+};
+
+function _getActiveAutoTargetKeys(subMode) {
+  const prefix = subMode === 'window' ? 'auto-w' : 'auto-t';
+  return ['r', 'hsc', 'hydro', 'mass'].filter(k => document.getElementById(`${prefix}-${k}-on`)?.checked);
+}
+
+function initAutoSolverControls(forceReset = false) {
+  const expKey = `${currentExpId || ''}:${reagents.map(r => r.id).join(',')}`;
+  const th = calcEquiv(reagents, false);
+  const sm = solidMassOf(reagents);
+
+  const curREl = document.getElementById('auto-cur-r');
+  if (curREl) curREl.textContent = th.rVal > 0 ? `现 ${th.rVal.toFixed(2)}` : '';
+  const curSumEl = document.getElementById('auto-cur-summary');
+  if (curSumEl) {
+    curSumEl.textContent = th.totalMass > 0
+      ? `现 R ${th.rVal.toFixed(2)} · HSC ${th.hsc.toFixed(1)}% · 亲水 ${th.hydroPct.toFixed(1)}%`
+      : '';
+  }
+
+  const teaR = _findAutoTeaReagent(reagents);
+  const hasHydro = reagents.some(r => r.type === 'hydro' && parseFloat(r.mw) > 0);
+  const teaChk = document.getElementById('auto-tea-link');
+  const teaWrap = document.getElementById('auto-tea-wrap');
+  if (teaChk) {
+    if (!teaR) {
+      teaChk.checked = false;
+      teaChk.disabled = true;
+      autoSolverState.autoTea = false;
+      if (teaWrap) teaWrap.title = '配方未含 TEA';
+    } else {
+      teaChk.disabled = false;
+      if (expKey !== autoSolverState.lastExpKey || forceReset) {
+        autoSolverState.autoTea = hasHydro;
+        teaChk.checked = hasHydro;
+      }
+      if (teaWrap) teaWrap.title = hasHydro ? '按 1:1 摩尔比随亲水剂自动同步 TEA 用量' : '配方未含亲水剂';
+    }
+  }
+
+  if (expKey !== autoSolverState.lastExpKey || forceReset) {
+    autoSolverState.lastExpKey = expKey;
+    autoSolverState.boundsById = {};
+    autoSolverState.userTouchedFree = false;
+    autoSolverState.lastResult = null;
+
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    setVal('auto-t-r',     th.rVal > 0 ? th.rVal.toFixed(2) : '1.10');
+    setVal('auto-t-hsc',   th.hsc > 0 ? th.hsc.toFixed(1) : '32.0');
+    setVal('auto-t-hydro', th.hydroPct > 0 ? th.hydroPct.toFixed(1) : '4.5');
+    setVal('auto-t-mass',  sm > 0 ? sm.toFixed(1) : '100');
+
+    const mBase = sm > 0 ? sm : 100;
+    setVal('auto-w-mass-lo', (mBase * 0.8).toFixed(0));
+    setVal('auto-w-mass-hi', (mBase * 1.2).toFixed(0));
+
+    autoSolverState.freeIds = autoSelectFreeReagents(
+      reagents, _getActiveAutoTargetKeys(autoSolverState.subMode), autoSolverState.subMode, autoSolverState.autoTea
+    );
+
+    const statusBar = document.getElementById('auto-status-bar');
+    const diagBox   = document.getElementById('auto-diag-box');
+    const candList  = document.getElementById('auto-candidates-list');
+    if (statusBar) statusBar.style.display = 'none';
+    if (diagBox)   diagBox.innerHTML = '';
+    if (candList) {
+      candList.innerHTML = `<div class="empty-state" style="padding:48px 16px;">${svgIcon('target', 'ic-xl')}<div class="empty-text">设置目标参数与可变原料后点击求解</div></div>`;
+    }
+  }
+
+  renderAutoSolverReagents();
+}
+
+function setAutoSolverSubMode(sub) {
+  autoSolverState.subMode = sub === 'window' ? 'window' : 'exact';
+  document.getElementById('auto-sub-exact')?.classList.toggle('active', autoSolverState.subMode === 'exact');
+  document.getElementById('auto-sub-window')?.classList.toggle('active', autoSolverState.subMode === 'window');
+  const exactEl = document.getElementById('auto-exact-targets');
+  const winEl   = document.getElementById('auto-window-targets');
+  if (exactEl) exactEl.style.display = autoSolverState.subMode === 'exact' ? 'block' : 'none';
+  if (winEl)   winEl.style.display   = autoSolverState.subMode === 'window' ? 'block' : 'none';
+
+  const btn = document.getElementById('auto-solve-btn');
+  if (btn) {
+    btn.innerHTML = autoSolverState.subMode === 'window'
+      ? `${svgIcon('search', 'ic-sm')} 自动寻优 (Top 5)`
+      : `${svgIcon('target', 'ic-sm')} 精确求解`;
+  }
+
+  if (!autoSolverState.userTouchedFree) {
+    autoSolverState.freeIds = autoSelectFreeReagents(
+      reagents, _getActiveAutoTargetKeys(autoSolverState.subMode), autoSolverState.subMode, autoSolverState.autoTea
+    );
+    renderAutoSolverReagents();
+  }
+}
+
+function renderAutoSolverReagents() {
+  const listEl = document.getElementById('auto-reagent-list');
+  if (!listEl) return;
+
+  const nonSolvent = reagents.filter(r => r && r.type !== 'solvent');
+  if (!nonSolvent.length) {
+    listEl.innerHTML = '<div style="padding:12px;text-align:center;color:var(--text3);font-size:var(--f-xs);">请先在配方页添加非溶剂原料</div>';
+    return;
+  }
+
+  const teaR = autoSolverState.autoTea ? _findAutoTeaReagent(reagents) : null;
+  const teaIdStr = teaR ? String(teaR.id) : null;
+
+  listEl.innerHTML = nonSolvent.map(r => {
+    const idStr = String(r.id);
+    const t = safeType(r.type);
+    const isTeaSlave = !!(teaIdStr && idStr === teaIdStr);
+    const isFree = !isTeaSlave && autoSolverState.freeIds.has(idStr);
+    const massTxt = r.unit === 'mL' && r.density > 0
+      ? `${fmt(r.mass)}g (${fmt(r.mass / r.density)}mL)`
+      : `${fmt(r.mass)}g`;
+    const fZeroTag = (!isTeaSlave && !(parseFloat(r.f) > 0)) ? '<span class="auto-cur-hint">f=0</span>' : '';
+
+    if (isTeaSlave) {
+      return `<div class="auto-reagent-item locked">
+        <div class="auto-reagent-top">
+          <span class="type-badge ${TYPE_CLASS[t]}">${esc(TYPE_SHORT[t])}</span>
+          <span class="auto-reagent-name">${esc(r.name)}</span>
+          <span class="auto-tea-badge">1:1 联动</span>
+          <span class="auto-reagent-mass">${esc(massTxt)}</span>
+        </div>
+      </div>`;
+    }
+
+    const defaultMax = autoSolverState.subMode === 'window'
+      ? Math.max(500, Math.ceil((parseFloat(r.mass) || 0) * 4), 200)
+      : Math.max(1000, Math.ceil((parseFloat(r.mass) || 0) * 10), 200);
+    const b = autoSolverState.boundsById[idStr] || {};
+    const minVal = Number.isFinite(b.min) ? b.min : 0;
+    const maxVal = Number.isFinite(b.max) ? b.max : defaultMax;
+
+    const boundsHtml = isFree ? `<div class="auto-reagent-bounds">
+      <span>范围</span>
+      <input type="number" data-auto-id="${esc(idStr)}" data-auto-bound="min" value="${minVal}" min="0" step="0.5" aria-label="${esc(r.name)} 下限">
+      <span>~</span>
+      <input type="number" data-auto-id="${esc(idStr)}" data-auto-bound="max" value="${maxVal}" min="0" step="1" aria-label="${esc(r.name)} 上限">
+      <span>g</span>
+    </div>` : '';
+
+    return `<div class="auto-reagent-item${isFree ? '' : ' locked'}">
+      <div class="auto-reagent-top">
+        <input type="checkbox" data-auto-free="${esc(idStr)}"${isFree ? ' checked' : ''} aria-label="允许调整 ${esc(r.name)}">
+        <span class="type-badge ${TYPE_CLASS[t]}">${esc(TYPE_SHORT[t])}</span>
+        <span class="auto-reagent-name">${esc(r.name)}</span>
+        ${fZeroTag}
+        <span class="auto-reagent-mass">${esc(massTxt)}</span>
+        ${isFree ? '' : svgIcon('lock', 'ic-sm')}
+      </div>
+      ${boundsHtml}
+    </div>`;
+  }).join('');
+}
+
+function runAutoSolver() {
+  const sub = autoSolverState.subMode;
+  if (sub === 'exact') {
+    const targets = {};
+    const readT = (key, check) => {
+      if (!document.getElementById(`auto-t-${key}-on`)?.checked) return null;
+      const v = parseFloat(document.getElementById(`auto-t-${key}`)?.value);
+      if (!Number.isFinite(v) || !check(v)) return 'INVALID';
+      targets[key] = v;
+      return v;
+    };
+    if (readT('r',     v => v > 0) === 'INVALID')             { toast('目标 R 值必须大于 0', 'error'); return; }
+    if (readT('hsc',   v => v > 0 && v < 100) === 'INVALID')  { toast('目标 HSC 必须在 (0, 100)% 之间', 'error'); return; }
+    if (readT('hydro', v => v >= 0 && v < 100) === 'INVALID') { toast('目标亲水占比必须在 [0, 100)% 之间', 'error'); return; }
+    if (readT('mass',  v => v > 0) === 'INVALID')             { toast('目标固重必须大于 0 g', 'error'); return; }
+
+    const res = solveAutoExact(reagents, autoSolverState.freeIds, autoSolverState.boundsById, targets, autoSolverState.autoTea, priceMap, solidContent);
+    autoSolverState.lastResult = res;
+    renderAutoSolverResults(res, 'exact', targets);
+  } else {
+    const win = {};
+    const readW = (key, checkLo, checkHi, label) => {
+      if (!document.getElementById(`auto-w-${key}-on`)?.checked) return true;
+      const lo = parseFloat(document.getElementById(`auto-w-${key}-lo`)?.value);
+      const hi = parseFloat(document.getElementById(`auto-w-${key}-hi`)?.value);
+      if (!Number.isFinite(lo) || !Number.isFinite(hi) || !checkLo(lo) || !checkHi(hi) || lo > hi) {
+        toast(`${label} 窗口范围无效（需满足下限 ≤ 上限且在合理区间内）`, 'error');
+        return false;
+      }
+      win[key] = [lo, hi];
+      return true;
+    };
+    if (!readW('r',     v => v > 0, v => v > 0, 'R 值')) return;
+    if (!readW('hsc',   v => v > 0 && v < 100, v => v > 0 && v < 100, 'HSC')) return;
+    if (!readW('hydro', v => v >= 0 && v < 100, v => v >= 0 && v < 100, '亲水%')) return;
+    if (!readW('mass',  v => v > 0, v => v > 0, '固重')) return;
+
+    const res = solveAutoWindow(reagents, autoSolverState.freeIds, autoSolverState.boundsById, win, autoSolverState.objective, autoSolverState.autoTea, priceMap, solidContent);
+    autoSolverState.lastResult = res;
+    renderAutoSolverResults(res, 'window', win);
+  }
+}
+
+function renderAutoSolverResults(res, subMode, targetsOrWin) {
+  const statusBar = document.getElementById('auto-status-bar');
+  const diagBox   = document.getElementById('auto-diag-box');
+  const candList  = document.getElementById('auto-candidates-list');
+  if (!statusBar || !diagBox || !candList) return;
+
+  let pillCls = 'warn', pillTxt = '无可行解';
+  if (!res.ok) {
+    pillCls = 'bad'; pillTxt = '求解未执行';
+  } else if (subMode === 'exact') {
+    if (res.exact) { pillCls = 'good'; pillTxt = '精确解 · 残差 < 1e-6'; }
+    else { pillCls = 'warn'; pillTxt = '无精确解 · 最近可行方案'; }
+  } else {
+    if (res.feasibleCount > 0) { pillCls = 'accent'; pillTxt = `${res.candidates.length} 个可行方案（共采样 ${res.feasibleCount} 个可行点）`; }
+    else { pillCls = 'warn'; pillTxt = '窗口内无严格解 · 最近边界方案'; }
+  }
+
+  const teaTxt = res.model?.teaLink ? ' · TEA 1:1 联动' : '';
+  statusBar.innerHTML = `<span class="auto-status-pill ${pillCls}">${esc(pillTxt)}</span><span class="auto-timing num">${res.elapsedMs.toFixed(1)} ms${esc(teaTxt)}</span>`;
+  statusBar.style.display = 'flex';
+
+  diagBox.innerHTML = (res.diagnostics || []).map(msg =>
+    `<div class="formula-alert ${res.ok ? 'warn' : 'bad'}">${svgIcon(res.ok ? 'alert' : 'info', 'ic-sm')}<span>${esc(msg)}</span></div>`
+  ).join('');
+
+  if (!res.candidates || !res.candidates.length) {
+    candList.innerHTML = `<div class="empty-state" style="padding:36px 16px;">${svgIcon('alert', 'ic-xl')}<div class="empty-text">暂无候选方案，请调整目标或可变原料</div></div>`;
+    return;
+  }
+
+  const fmtAmt = (r, m) => r.unit === 'mL' && r.density > 0
+    ? `${fmt(m, 2)} g (${fmt(m / r.density, 2)} mL)`
+    : `${fmt(m, 2)} g`;
+
+  const resTagExact = (val, target, dec, unit) => {
+    if (!Number.isFinite(target)) return '';
+    const d = val - target;
+    if (Math.abs(d) < 1e-5) return '';
+    return `<div class="auto-kpi-res">Δ ${d >= 0 ? '+' : ''}${d.toFixed(dec)}${unit}</div>`;
+  };
+  const resTagWin = (val, range, dec, unit) => {
+    if (!Array.isArray(range)) return '';
+    if (val < range[0] - 1e-5) return `<div class="auto-kpi-res">低 ${(val - range[0]).toFixed(dec)}${unit}</div>`;
+    if (val > range[1] + 1e-5) return `<div class="auto-kpi-res">高 +${(val - range[1]).toFixed(dec)}${unit}</div>`;
+    return '';
+  };
+
+  const effObj = res.effectiveObjective || autoSolverState.objective;
+
+  candList.innerHTML = res.candidates.map((cand, idx) => {
+    const c = cand.metrics;
+    const isExactCard = subMode === 'exact' && cand.exact;
+    const cardCls = isExactCard ? 'auto-cand-card is-exact' : (idx === 0 ? 'auto-cand-card is-best' : 'auto-cand-card');
+    let rankTxt = subMode === 'exact'
+      ? (cand.exact ? '精确解' : '最近可行解')
+      : (idx === 0 ? '#1 最优' : `#${idx + 1}`);
+    let objBadge = '';
+    if (subMode === 'window') {
+      if (effObj === 'cost' && c.costPerKgEmul > 0) objBadge = `成品 ¥${c.costPerKgEmul.toFixed(2)}/kg`;
+      else if (effObj === 'delta') objBadge = `平均改动 ${cand.deltaPct.toFixed(1)}%`;
+      else objBadge = `中心偏离 ${(cand.centerDist || 0).toFixed(2)}`;
+    } else {
+      objBadge = `平均改动 ${cand.deltaPct.toFixed(1)}%`;
+    }
+
+    const rRes     = subMode === 'exact' ? resTagExact(c.rVal, targetsOrWin.r, 3, '') : resTagWin(c.rVal, targetsOrWin.r, 3, '');
+    const hscRes   = subMode === 'exact' ? resTagExact(c.hsc, targetsOrWin.hsc, 1, '%') : resTagWin(c.hsc, targetsOrWin.hsc, 1, '%');
+    const hydroRes = subMode === 'exact' ? resTagExact(c.hydroPct, targetsOrWin.hydro, 2, '%') : resTagWin(c.hydroPct, targetsOrWin.hydro, 2, '%');
+    const massRes  = subMode === 'exact' ? resTagExact(c.solid, targetsOrWin.mass, 1, 'g') : resTagWin(c.solid, targetsOrWin.mass, 1, 'g');
+
+    const diffRows = [];
+    for (const v of res.model.vars) {
+      const mNew = cand.massesById[v.idStr];
+      const d = mNew - v.curMass;
+      const pct = v.curMass > 1e-6 ? (d / v.curMass * 100) : null;
+      const dCls = Math.abs(d) < 0.005 ? '' : (d > 0 ? 'auto-delta-pos' : 'auto-delta-neg');
+      const dTxt = Math.abs(d) < 0.005 ? '0.00 g' : `${d > 0 ? '+' : ''}${d.toFixed(2)} g${pct !== null ? ` (${d > 0 ? '+' : ''}${pct.toFixed(1)}%)` : ''}`;
+      diffRows.push(`<tr>
+        <td><span class="type-badge ${TYPE_CLASS[safeType(v.type)]}">${esc(TYPE_SHORT[safeType(v.type)])}</span> <strong>${esc(v.name)}</strong></td>
+        <td>${esc(fmtAmt(v, v.curMass))}</td>
+        <td><strong>${esc(fmtAmt(v, mNew))}</strong></td>
+        <td class="${dCls}">${esc(dTxt)}</td>
+      </tr>`);
+    }
+    if (res.model.teaLink) {
+      const tl = res.model.teaLink;
+      const mNew = cand.massesById[tl.idStr];
+      const d = mNew - tl.curMass;
+      const dCls = Math.abs(d) < 0.005 ? '' : (d > 0 ? 'auto-delta-pos' : 'auto-delta-neg');
+      const dTxt = Math.abs(d) < 0.005 ? '0.00 g' : `${d > 0 ? '+' : ''}${d.toFixed(2)} g`;
+      diffRows.push(`<tr>
+        <td><strong>${esc(tl.name)}</strong> <span class="auto-tea-badge">1:1 联动</span></td>
+        <td>${esc(fmtAmt(tl, tl.curMass))}</td>
+        <td><strong>${esc(fmtAmt(tl, mNew))}</strong></td>
+        <td class="${dCls}">${esc(dTxt)}</td>
+      </tr>`);
+    }
+
+    return `<div class="${cardCls}">
+      <div class="auto-cand-head">
+        <div class="auto-cand-title">
+          <span class="auto-rank-badge${isExactCard ? ' exact' : ''}">${esc(rankTxt)}</span>
+          <span class="auto-obj-badge">${esc(objBadge)}</span>
+        </div>
+        <div class="auto-cand-actions">
+          <button type="button" class="btn btn-green btn-sm" data-auto-act="apply" data-cand-idx="${idx}">${svgIcon('check', 'ic-sm')} 应用到配方</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-auto-act="clone" data-cand-idx="${idx}">${svgIcon('copy', 'ic-sm')} 复制为新实验</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-auto-act="locate" data-cand-idx="${idx}">${svgIcon('target', 'ic-sm')} 热力图定位</button>
+        </div>
+      </div>
+      <div class="auto-kpi-grid">
+        <div class="auto-kpi-cell"><div class="auto-kpi-val hero">${c.rVal > 0 ? c.rVal.toFixed(3) : '—'}</div><div class="auto-kpi-lbl">R 值</div>${rRes}</div>
+        <div class="auto-kpi-cell"><div class="auto-kpi-val hero">${c.hsc > 0 ? c.hsc.toFixed(1) + '%' : '—'}</div><div class="auto-kpi-lbl">HSC</div>${hscRes}</div>
+        <div class="auto-kpi-cell"><div class="auto-kpi-val">${c.hydroPct > 0 ? c.hydroPct.toFixed(2) + '%' : '—'}</div><div class="auto-kpi-lbl">亲水%</div>${hydroRes}</div>
+        <div class="auto-kpi-cell"><div class="auto-kpi-val">${c.ncoPct > 0 ? c.ncoPct.toFixed(2) + '%' : '—'}</div><div class="auto-kpi-lbl">%NCO</div></div>
+        <div class="auto-kpi-cell"><div class="auto-kpi-val">${c.solid > 0 ? c.solid.toFixed(2) + ' g' : '—'}</div><div class="auto-kpi-lbl">非溶剂固重</div>${massRes}</div>
+        <div class="auto-kpi-cell"><div class="auto-kpi-val">${c.costPerKgEmul > 0 ? '¥' + c.costPerKgEmul.toFixed(2) : '—'}</div><div class="auto-kpi-lbl">成品 ¥/kg</div></div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="auto-diff-table">
+          <thead><tr><th>原料</th><th>原用量</th><th>建议用量</th><th>变化 Δ</th></tr></thead>
+          <tbody>${diffRows.join('')}</tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function applyAutoSolverCandidate(cand) {
+  if (!cand || !cand.massesById) return;
+  _applyMassMapToReagentList(reagents, cand.massesById);
+  renderReagents();
+  updateSummary();
+  updateSolidContent(solidContent);
+  updateGoalSeekReagents();
+  refreshAllReagentTags();
+  checkCardCompletion();
+  autoSave();
+  const th = calcEquiv(reagents, false);
+  const curREl = document.getElementById('auto-cur-r');
+  if (curREl) curREl.textContent = th.rVal > 0 ? `现 ${th.rVal.toFixed(2)}` : '';
+  const curSumEl = document.getElementById('auto-cur-summary');
+  if (curSumEl) {
+    curSumEl.textContent = th.totalMass > 0
+      ? `现 R ${th.rVal.toFixed(2)} · HSC ${th.hsc.toFixed(1)}% · 亲水 ${th.hydroPct.toFixed(1)}%`
+      : '';
+  }
+  renderAutoSolverReagents();
+  toast('已将寻参方案应用到当前配方', 'success');
+}
+
+function cloneAutoSolverCandidateToExp(cand) {
+  if (!cand || !cand.massesById) return;
+  _cancelAutoSave();
+  saveCurrentExperiment();
+  const src = experiments.find(e => e.id === currentExpId);
+  const fresh = makeDefaultExp();
+  const idMap = new Map();
+  if (src) {
+    fresh.expOperator = src.expOperator || '';
+    const c = cand.metrics;
+    const tag = `自动寻参 (R=${c.rVal.toFixed(2)}, HSC=${c.hsc.toFixed(1)}%, 亲水=${c.hydroPct.toFixed(1)}%)`;
+    fresh.expNote = src.expNote ? `${src.expNote} · ${tag}` : tag;
+    fresh.reagents = migrateReagents(src.reagents || []).map(r => {
+      const nid = nextUid();
+      idMap.set(String(r.id), String(nid));
+      return { ...r, id: nid, actual: '', actualVol: '' };
+    });
+    const remapped = {};
+    for (const [oldId, mass] of Object.entries(cand.massesById)) {
+      if (idMap.has(oldId)) remapped[idMap.get(oldId)] = mass;
+    }
+    _applyMassMapToReagentList(fresh.reagents, remapped);
+    fresh.solidContent = src.solidContent ?? 30;
+    fresh.processSteps = (src.processSteps || defaultStepsTemplate).map(s => ({ ...s }));
+  }
+  experiments.push(fresh);
+  currentExpId = fresh.id;
+  persistExperiments();
+  loadCurrentExperimentData();
+  renderExpTabs();
+  switchPage('formula');
+  toast(`已复制寻参方案到新实验 ${fresh.expId}`, 'success');
+}
+
+function locateCandidateOnHeatmap(cand) {
+  if (!cand || !cand.massesById) return;
+  const changed = reagents
+    .filter(r => r.type !== 'solvent' && r.type !== 'other' && Object.prototype.hasOwnProperty.call(cand.massesById, String(r.id)))
+    .map(r => ({
+      r,
+      target: cand.massesById[String(r.id)],
+      relDiff: Math.abs(cand.massesById[String(r.id)] - r.mass) / Math.max(r.mass, 1),
+    }))
+    .sort((a, b) => b.relDiff - a.relDiff);
+
+  if (!changed.length) { toast('无可定位的反应试剂', 'error'); return; }
+  const pickA = changed[0];
+  const pickB = changed[1] || null;
+  const extraChanged = Object.entries(cand.massesById).filter(([idStr, m]) => {
+    if (idStr === String(pickA.r.id) || (pickB && idStr === String(pickB.r.id))) return false;
+    const orig = reagents.find(r => String(r.id) === idStr);
+    return orig && Math.abs(m - orig.mass) > 0.01;
+  }).length;
+
+  const selA = document.getElementById('sweep-reagent-a');
+  const selB = document.getElementById('sweep-reagent-b');
+  selA.value = String(pickA.r.id);
+  selB.value = pickB ? String(pickB.r.id) : '';
+
+  const setAxis = (which, cur, target) => {
+    const lo = Math.max(0.01, Math.min(cur, target) * 0.5);
+    const hi = Math.max(lo + 1, Math.max(cur, target) * 1.5);
+    document.getElementById(`sweep-lo-${which}`).value = lo.toFixed(1);
+    document.getElementById(`sweep-hi-${which}`).value = hi.toFixed(1);
+    const sl = document.getElementById(`sweep-slider-${which}`);
+    sl.min = lo; sl.max = hi; sl.value = target;
+    document.getElementById(`sweep-val-${which}`).textContent = fmt(target) + ' g';
+  };
+  setAxis('a', pickA.r.mass, pickA.target);
+  if (pickB) setAxis('b', pickB.r.mass, pickB.target);
+  else document.getElementById('sweep-val-b').textContent = '—';
+
+  setSweepMode('reagent');
+  updateSweepResults();
+  drawHeatmap();
+
+  if (extraChanged > 0) {
+    toast(`已定位 ${pickA.r.name}${pickB ? ' × ' + pickB.r.name : ''}（另有 ${extraChanged} 项变动，点击「应用」后切片完全一致）`, 'info');
+  } else {
+    toast(`已在热力图定位 ${pickA.r.name}${pickB ? ' × ' + pickB.r.name : ''}`, 'success');
+  }
 }
 
 /* ════════════════════════════════════════════════════
