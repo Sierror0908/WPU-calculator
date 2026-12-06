@@ -2569,6 +2569,12 @@ input.preset-header-search {
   .meta-grid { grid-template-columns: 1fr 1fr; }
   .meta-grid .span-m-full { grid-column: 1 / -1; }
 
+  .card-header { flex-wrap: wrap; row-gap: 8px; gap: 6px 8px; }
+  .ledger-card > .card-header .card-title { flex: 1 0 calc(100% - 36px); order: 0; }
+  .ledger-card > .card-header .incomplete-dot { order: 0; }
+  .ledger-card > .card-header .card-chevron { order: 1; }
+  .ledger-card > .card-header .btn { order: 2; padding: 0 9px; font-size: var(--f-xs); }
+
   .ledger-head { display: none; }
   .reagent-row {
     display: grid;
@@ -5223,6 +5229,7 @@ function switchPage(name) {
     document.getElementById('sidebar').classList.remove('open');
     document.getElementById('sidebar-overlay').classList.remove('show');
   }
+  window.scrollTo?.(0, 0);
 }
 
 function toggleSidebar() {
