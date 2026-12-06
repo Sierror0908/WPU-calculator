@@ -86,26 +86,26 @@
   --shadow-md:    0 12px 32px rgba(22, 23, 26, 0.14);
   --header-bg:    rgba(244, 244, 241, 0.94);
 
-  /* Instrument Geometry */
-  --r:            6px;
-  --rs:           4px;
-  --nav-w:        184px;
-  --header-h:     44px;
-  --tabs-h:       34px;
+  /* Instrument Geometry — Generous Precision Instrument */
+  --r:            7px;
+  --rs:           5px;
+  --nav-w:        204px;
+  --header-h:     52px;
+  --tabs-h:       40px;
 
-  /* Dynamic Font Scale */
+  /* Dynamic Font Scale (85% - 130%, default 100%) */
   --font-scale: 1;
-  --f-xs:      calc(10.5px * var(--font-scale));
-  --f-sm:      calc(11.5px * var(--font-scale));
-  --f-base:    calc(12.5px * var(--font-scale));
-  --f-md:      calc(13px   * var(--font-scale));
-  --f-lg:      calc(14px   * var(--font-scale));
-  --f-xl:      calc(15px   * var(--font-scale));
-  --f-2xl:     calc(18px   * var(--font-scale));
-  --f-3xl:     calc(22px   * var(--font-scale));
-  --f-hero-sm: calc(24px   * var(--font-scale));
-  --f-hero:    calc(28px   * var(--font-scale));
-  --f-17:      calc(17px   * var(--font-scale));
+  --f-xs:      calc(12px   * var(--font-scale));
+  --f-sm:      calc(13px   * var(--font-scale));
+  --f-base:    calc(14px   * var(--font-scale));
+  --f-md:      calc(15px   * var(--font-scale));
+  --f-lg:      calc(16.5px * var(--font-scale));
+  --f-xl:      calc(18px   * var(--font-scale));
+  --f-2xl:     calc(21px   * var(--font-scale));
+  --f-3xl:     calc(24px   * var(--font-scale));
+  --f-hero-sm: calc(28px   * var(--font-scale));
+  --f-hero:    calc(32px   * var(--font-scale));
+  --f-17:      calc(19px   * var(--font-scale));
   --f-20:      calc(20px   * var(--font-scale));
   --f-36:      calc(32px   * var(--font-scale));
   --f-40:      calc(36px   * var(--font-scale));
@@ -190,20 +190,20 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
 
 .ic {
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
   flex-shrink: 0;
   display: inline-block;
   vertical-align: middle;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 1.65;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.ic-sm { width: 13px; height: 13px; }
-.ic-lg { width: 18px; height: 18px; }
-.ic-xl { width: 22px; height: 22px; }
+.ic-sm { width: 15px; height: 15px; }
+.ic-lg { width: 20px; height: 20px; }
+.ic-xl { width: 26px; height: 26px; }
 
 .num,
 input[type=number],
@@ -243,9 +243,9 @@ input[type=time],
 .header-mark {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-family: var(--mono);
-  font-size: var(--f-sm);
+  font-size: var(--f-base);
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--text2);
@@ -340,27 +340,27 @@ input[type=time],
 
 .nav-section { margin-bottom: 4px; }
 .nav-label {
-  font-size: 10px;
+  font-size: var(--f-xs);
   font-weight: 600;
   color: var(--text3);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 10px 8px 4px;
+  letter-spacing: 0.08em;
+  padding: 12px 11px 5px;
 }
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 9px;
+  gap: 10px;
+  height: 38px;
+  padding: 0 11px;
   border-radius: var(--rs);
   cursor: pointer;
-  font-size: var(--f-sm);
+  font-size: var(--f-base);
   color: var(--text2);
   transition: background 0.12s, color 0.12s;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  margin-bottom: 1px;
+  margin-bottom: 2px;
 }
 .nav-item:hover { background: var(--bg3); color: var(--text); }
 .nav-item.active {
@@ -420,8 +420,8 @@ input[type=time],
 .exp-tab {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 10px;
+  gap: 8px;
+  padding: 0 12px;
   background: transparent;
   border: none;
   border-right: 1px solid var(--border);
@@ -430,10 +430,10 @@ input[type=time],
   color: var(--text2);
   user-select: none;
   white-space: nowrap;
-  min-width: 96px;
-  max-width: 170px;
+  min-width: 112px;
+  max-width: 196px;
   font-family: var(--mono);
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   transition: background 0.12s, color 0.12s;
 }
 .exp-tab:first-child { border-left: 1px solid var(--border); }
@@ -451,14 +451,14 @@ input[type=time],
 }
 .exp-tab-name.unsaved { font-style: italic; opacity: 0.75; }
 .exp-tab-close {
-  width: 16px;
-  height: 16px;
-  border-radius: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--text3);
-  opacity: 0.6;
+  opacity: 0.7;
   flex-shrink: 0;
   transition: background 0.12s, color 0.12s, opacity 0.12s;
 }
@@ -468,7 +468,7 @@ input[type=time],
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
+  width: 38px;
   color: var(--text2);
   cursor: pointer;
   flex-shrink: 0;
@@ -503,7 +503,7 @@ input[type=time],
   min-width: 0;
 }
 .page-title {
-  font-size: var(--f-xl);
+  font-size: var(--f-2xl);
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.01em;
@@ -539,8 +539,8 @@ input[type=time],
 .card:last-child { margin-bottom: 0; }
 
 .card-header {
-  min-height: 34px;
-  padding: 6px 12px;
+  min-height: 40px;
+  padding: 8px 14px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -556,13 +556,13 @@ input[type=time],
 .card-header.static-header:hover { background: var(--surface2); }
 
 .card-title {
-  font-size: var(--f-sm);
+  font-size: var(--f-base);
   font-weight: 600;
   color: var(--text);
   letter-spacing: 0.01em;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   flex: 1;
   min-width: 0;
   white-space: nowrap;
@@ -598,12 +598,12 @@ input[type=time],
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 11px;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
   border-radius: var(--rs);
   font-family: var(--sans);
-  font-size: var(--f-sm);
+  font-size: var(--f-base);
   font-weight: 500;
   cursor: pointer;
   border: 1px solid transparent;
@@ -642,13 +642,14 @@ input[type=time],
 .btn-ghost { background: transparent; color: var(--text2); border-color: transparent; }
 .btn-ghost:hover:not(:disabled) { background: var(--bg3); color: var(--text); }
 
-.btn-sm { height: 26px; padding: 0 8px; font-size: var(--f-xs); }
+.btn-sm { height: 32px; padding: 0 11px; gap: 5px; font-size: var(--f-sm); }
 .btn-full { width: 100%; }
-.btn-icon { width: 28px; height: 28px; padding: 0; }
-.btn-icon.btn-sm { width: 24px; height: 24px; }
+.btn-icon { width: 36px; height: 36px; padding: 0; }
+.btn-icon.btn-sm { width: 32px; height: 32px; padding: 0; }
+.btn-icon .ic-sm { width: 16px; height: 16px; }
 
 label {
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   color: var(--text2);
   font-weight: 500;
   display: block;
@@ -659,14 +660,14 @@ input[type=number],
 input[type=time],
 textarea,
 select {
-  height: 30px;
-  padding: 0 8px;
+  height: 36px;
+  padding: 0 10px;
   background: var(--surface);
   border: 1px solid var(--border2);
   border-radius: var(--rs);
   color: var(--text);
   font-family: var(--sans);
-  font-size: var(--f-sm);
+  font-size: var(--f-base);
   width: 100%;
   outline: none;
   transition: border-color 0.12s, box-shadow 0.12s;
@@ -680,20 +681,20 @@ input:focus, textarea:focus, select:focus {
 select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%237c808c' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 8px center;
-  padding-right: 24px;
+  background-position: right 10px center;
+  padding-right: 28px;
   cursor: pointer;
 }
 textarea {
   height: auto;
-  padding: 7px 9px;
+  padding: 8px 10px;
   resize: vertical;
-  min-height: 62px;
+  min-height: 68px;
   line-height: 1.5;
 }
 input[type=checkbox] {
-  width: 14px;
-  height: 14px;
+  width: 17px;
+  height: 17px;
   accent-color: var(--accent);
   cursor: pointer;
   flex-shrink: 0;
@@ -701,17 +702,17 @@ input[type=checkbox] {
 input[type=range] {
   -webkit-appearance: none;
   width: 100%;
-  height: 4px;
+  height: 6px;
   background: var(--border2);
-  border-radius: 2px;
+  border-radius: 3px;
   outline: none;
   cursor: pointer;
 }
 input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
   background: var(--accent);
   border: 2px solid var(--surface);
   cursor: pointer;
@@ -741,10 +742,10 @@ input.inRequired, textarea.inRequired, select.inRequired {
 /* Segmented chips */
 .chip-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .quick-chip {
-  height: 24px;
-  padding: 0 8px;
+  height: 30px;
+  padding: 0 10px;
   border-radius: var(--rs);
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   font-family: var(--mono);
   background: var(--bg2);
   color: var(--text2);
@@ -777,7 +778,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
   cursor: pointer;
 }
 .mh-cell { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.mh-k { font-size: 9.5px; color: var(--text3); font-weight: 600; }
+.mh-k { font-size: var(--f-xs); color: var(--text3); font-weight: 600; }
 .mh-v { font-size: var(--f-md); font-weight: 700; color: var(--text); line-height: 1.25; }
 .mh-v.good { color: var(--green); }
 .mh-v.warn { color: var(--amber); }
@@ -786,8 +787,8 @@ input.inRequired, textarea.inRequired, select.inRequired {
 
 .formula-workbench {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 368px;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  gap: 20px;
   align-items: start;
 }
 .workbench-main { min-width: 0; }
@@ -818,30 +819,30 @@ input.inRequired, textarea.inRequired, select.inRequired {
 }
 .meta-card > .card-header:hover { background: transparent; }
 .meta-card > .card-header .card-title {
-  font-size: 10.5px;
+  font-size: var(--f-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--text3);
 }
-.meta-card > .card-body { padding: 2px 0 10px; }
+.meta-card > .card-body { padding: 4px 0 12px; }
 .meta-card.collapsed { margin-bottom: 10px; }
 
 .meta-grid {
   display: grid;
-  grid-template-columns: 136px 118px 96px minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 152px 136px 116px minmax(0, 1fr);
+  gap: 14px;
   align-items: end;
 }
-.meta-card label { font-size: 10px; color: var(--text3); margin-bottom: 1px; }
+.meta-card label { font-size: var(--f-xs); color: var(--text3); margin-bottom: 2px; }
 .meta-card input[type=text] {
-  height: 26px;
-  padding: 0 4px;
+  height: 30px;
+  padding: 0 6px;
   background: transparent;
   border: 1px solid transparent;
   border-bottom-color: var(--border);
   border-radius: 0;
   color: var(--text2);
-  font-size: var(--f-sm);
+  font-size: var(--f-base);
 }
 .meta-card input#exp-id {
   font-size: var(--f-lg);
@@ -874,7 +875,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
 .ledger-card > .card-header .card-title { font-size: var(--f-md); font-weight: 700; }
 
 .ledger-foot {
-  padding: 8px 14px;
+  padding: 10px 14px;
   background: var(--surface2);
   border-top: 1px solid var(--border);
   display: flex;
@@ -883,7 +884,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
   gap: 10px;
   flex-wrap: wrap;
   font-family: var(--mono);
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   color: var(--text2);
 }
 .ledger-foot strong { color: var(--text); font-weight: 700; }
@@ -894,17 +895,17 @@ input.inRequired, textarea.inRequired, select.inRequired {
   color: var(--text3);
   background: var(--bg2);
   border: 1px solid var(--border);
-  padding: 1px 6px;
-  border-radius: 3px;
+  padding: 2px 7px;
+  border-radius: 4px;
 }
 .ledger-head {
   display: grid;
-  grid-template-columns: minmax(140px, 1.45fr) 104px 104px 76px 50px 64px 28px;
-  gap: 6px;
-  padding: 6px 10px 6px 13px;
+  grid-template-columns: minmax(156px, 1.5fr) 114px 114px 82px 54px 72px 34px;
+  gap: 8px;
+  padding: 8px 14px 8px 17px;
   background: var(--bg2);
   border-bottom: 1px solid var(--border);
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   color: var(--text3);
   font-weight: 600;
 }
@@ -914,10 +915,10 @@ input.inRequired, textarea.inRequired, select.inRequired {
 
 .reagent-row {
   display: grid;
-  grid-template-columns: minmax(140px, 1.45fr) 104px 104px 76px 50px 64px 28px;
-  gap: 6px;
+  grid-template-columns: minmax(156px, 1.5fr) 114px 114px 82px 54px 72px 34px;
+  gap: 8px;
   align-items: center;
-  padding: 8px 12px;
+  padding: 9px 14px;
   border-bottom: 1px solid var(--border);
   border-left: 3px solid var(--cat-other);
   background: var(--surface);
@@ -950,7 +951,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
   background: transparent;
   border: 1px solid transparent;
   color: var(--text3);
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
 }
 .reagent-row:hover input[data-field="mw"],
 .reagent-row:hover input[data-field="f"],
@@ -971,7 +972,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
   box-shadow: 0 0 0 2px var(--accent-dim);
 }
 @media (hover: hover) {
-  .reagent-row .row-del { opacity: 0.22; transition: opacity 0.12s; }
+  .reagent-row .row-del { opacity: 0.45; transition: opacity 0.12s; }
   .reagent-row:hover .row-del,
   .reagent-row:focus-within .row-del { opacity: 1; }
 }
@@ -986,13 +987,16 @@ input.inRequired, textarea.inRequired, select.inRequired {
 .reagent-id-col { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .reagent-id-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .reagent-name {
-  font-size: var(--f-sm);
+  font-size: var(--f-base);
   font-weight: 600;
   color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  cursor: pointer;
 }
+.reagent-name:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.reagent-id-top .type-tag { cursor: pointer; }
 .reagent-sub-row {
   display: flex;
   align-items: center;
@@ -1006,19 +1010,19 @@ input.inRequired, textarea.inRequired, select.inRequired {
 .reagent-density-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 .reagent-density-wrap input {
-  width: 52px;
-  height: 20px;
-  padding: 0 4px;
+  width: 60px;
+  height: 26px;
+  padding: 0 5px;
   font-size: var(--f-xs);
 }
 .reagent-amt-pill {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  font-size: 10px;
+  font-size: var(--f-xs);
   color: var(--text3);
 }
 .reagent-amt-pill.has-actual { color: var(--green); }
@@ -1027,25 +1031,45 @@ input.inRequired, textarea.inRequired, select.inRequired {
 .reagent-dev.warn { color: var(--amber); }
 
 .cell-wrap { position: relative; min-width: 0; }
-.cell-lbl { display: none; font-size: 10px; color: var(--text3); margin-bottom: 2px; }
+.cell-lbl { display: none; font-size: var(--f-xs); color: var(--text3); margin-bottom: 3px; }
 .num-cell { position: relative; display: flex; align-items: center; }
 .num-cell input {
-  height: 28px;
-  padding: 0 26px 0 7px;
-  font-size: var(--f-sm);
+  height: 34px;
+  padding: 0 34px 0 8px;
+  font-size: var(--f-base);
   text-align: right;
 }
 .num-cell .unit-tag {
   position: absolute;
   right: 6px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--f-xs);
   color: var(--text3);
   pointer-events: none;
 }
+.num-cell .unit-toggle-btn {
+  position: absolute;
+  right: 4px;
+  height: 24px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: var(--f-xs);
+  color: var(--text3);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.num-cell .unit-toggle-btn:hover {
+  background: var(--surface);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
 .plain-num-cell input {
-  height: 28px;
-  padding: 0 6px;
+  height: 34px;
+  padding: 0 8px;
   font-size: var(--f-sm);
   text-align: right;
 }
@@ -1066,9 +1090,9 @@ input.inRequired, textarea.inRequired, select.inRequired {
 .type-badge,
 .type-tag {
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: var(--f-xs);
   font-weight: 600;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 3px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -1084,27 +1108,38 @@ input.inRequired, textarea.inRequired, select.inRequired {
 
 /* Tier-2 Quick-Add bar & Borderless Categorized Preset Matrix */
 .add-card { background: var(--surface2); border-color: var(--border); box-shadow: none; }
-.add-card > .card-header { background: transparent; min-height: 32px; }
-.add-card > .card-header .card-title { color: var(--text2); font-size: var(--f-xs); }
+.add-card > .card-header { background: transparent; min-height: 40px; }
+.add-card > .card-header .card-title { color: var(--text2); font-size: var(--f-base); }
 .add-inline-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.add-row-1 {
   display: grid;
-  grid-template-columns: minmax(110px, 1.4fr) 104px 78px 50px 58px auto 86px 72px;
-  gap: 6px;
+  grid-template-columns: minmax(160px, 1.6fr) 136px 108px 80px;
+  gap: 10px;
   align-items: end;
 }
-.add-inline-grid .form-group { gap: 3px; }
+.add-row-2 {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.add-inline-grid .form-group { gap: 4px; }
 input.preset-header-search {
-  width: 190px;
-  flex: 0 0 190px;
-  height: 24px;
-  font-size: var(--f-xs);
-  padding: 0 8px;
+  width: 210px;
+  flex: 0 0 210px;
+  height: 30px;
+  font-size: var(--f-sm);
+  padding: 0 10px;
 }
 
-.preset-matrix { display: flex; flex-direction: column; gap: 6px; }
+.preset-matrix { display: flex; flex-direction: column; gap: 7px; }
 .preset-group-row {
   display: grid;
-  grid-template-columns: 58px minmax(0, 1fr);
+  grid-template-columns: 70px minmax(0, 1fr);
   gap: 8px;
   align-items: baseline;
 }
@@ -1113,21 +1148,22 @@ input.preset-header-search {
   font-weight: 600;
   color: var(--text3);
   white-space: nowrap;
-  padding-top: 2px;
+  padding-top: 4px;
 }
-.preset-group-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.preset-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+.preset-group-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset-grid { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .preset-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
+  min-height: 30px;
   font-family: var(--mono);
-  font-size: 11px;
-  padding: 2.5px 8px;
-  border-radius: 3px;
+  font-size: var(--f-sm);
+  padding: 4px 10px;
+  border-radius: 4px;
   border: 1px solid transparent;
-  border-left: 2.5px solid var(--border2);
+  border-left: 3px solid var(--border2);
   background: var(--bg2);
   color: var(--text2);
   cursor: pointer;
@@ -1138,6 +1174,12 @@ input.preset-header-search {
   border-color: var(--accent-line);
   color: var(--accent);
   background: var(--surface);
+}
+.preset-pill.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
 }
 .preset-pill[data-cat="polyol"]  { border-left-color: var(--cat-polyol); }
 .preset-pill[data-cat="iso"]     { border-left-color: var(--cat-iso); }
@@ -1155,14 +1197,14 @@ input.preset-header-search {
   background: var(--accent-dim);
   font-family: var(--sans);
 }
-.preset-pill-custom { border-color: var(--accent-line); padding-right: 4px; }
+.preset-pill-custom { border-color: var(--accent-line); padding-right: 5px; }
 .preset-pill-del {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
   color: var(--text3);
   margin-left: 2px;
 }
@@ -1178,6 +1220,11 @@ input.preset-header-search {
   box-shadow: var(--shadow-focal);
 }
 .hud-card > .card-header { background: var(--surface); }
+.hud-card > .card-header .card-title,
+.cost-prices-card > .card-header .card-title,
+.cost-summary-card > .card-header .card-title,
+.sweep-canvas-col > .card-header .card-title,
+.db-focal-card > .card-header .card-title { font-size: var(--f-md); font-weight: 700; }
 .sc-card, .gs-card {
   background: var(--surface2);
   border: 1px solid var(--border);
@@ -1269,7 +1316,7 @@ input.preset-header-search {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 6px;
-  font-size: 10.5px;
+  font-size: var(--f-xs);
   color: var(--text2);
 }
 .comp-legend-item { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); }
@@ -1309,9 +1356,9 @@ input.preset-header-search {
   display: flex;
   justify-content: space-between;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--f-xs);
   color: var(--text3);
-  margin: 3px 0 10px;
+  margin: 4px 0 10px;
 }
 .sc-out-grid {
   display: grid;
@@ -1322,20 +1369,20 @@ input.preset-header-search {
   overflow: hidden;
 }
 .sc-out-cell {
-  padding: 7px 6px;
+  padding: 8px 6px;
   text-align: center;
   border-right: 1px solid var(--border);
 }
 .sc-out-cell:last-child { border-right: none; }
-.sc-out-lbl { font-size: 10px; color: var(--text3); }
-.sc-out-val { font-family: var(--mono); font-size: var(--f-sm); font-weight: 600; color: var(--text); margin-top: 2px; }
+.sc-out-lbl { font-size: var(--f-xs); color: var(--text3); }
+.sc-out-val { font-family: var(--mono); font-size: var(--f-base); font-weight: 600; color: var(--text); margin-top: 2px; }
 .sc-out-val.good { color: var(--green); }
 .sc-actual-row {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 8px;
   align-items: center;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 .sc-water-input-wrap {
   position: relative;
@@ -1344,21 +1391,21 @@ input.preset-header-search {
 }
 .sc-in-prefix {
   position: absolute;
-  left: 8px;
+  left: 10px;
   font-size: var(--f-xs);
   color: var(--text3);
   pointer-events: none;
 }
 .sc-water-input-wrap input {
-  padding-left: 52px;
-  padding-right: 22px;
+  padding-left: 60px;
+  padding-right: 26px;
   text-align: right;
 }
 .sc-in-unit {
   position: absolute;
-  right: 7px;
+  right: 8px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--f-xs);
   color: var(--text3);
   pointer-events: none;
 }
@@ -1457,7 +1504,7 @@ input.preset-header-search {
 .step-card.collapsed .step-chevron { transform: rotate(-90deg); }
 .step-card.collapsed .step-header { border-bottom: none; }
 @media (hover: hover) {
-  .step-card.collapsed .step-header button { opacity: 0; transition: opacity 0.12s; }
+  .step-card.collapsed .step-header button { opacity: 0.45; transition: opacity 0.12s; }
   .step-card.collapsed .step-header:hover button,
   .step-card.collapsed .step-header:focus-within button { opacity: 1; }
 }
@@ -1500,17 +1547,17 @@ input.preset-header-search {
 .step-card.collapsed .step-header { border-radius: var(--r); }
 .step-header:hover { background: var(--bg2); }
 .step-title-wrap { flex: 1; min-width: 0; }
-.step-title { font-size: var(--f-sm); font-weight: 600; color: var(--text); }
+.step-title { font-size: var(--f-base); font-weight: 600; color: var(--text); }
 .step-sub { font-size: var(--f-xs); color: var(--text3); }
-.step-meta-pills { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.step-meta-pills { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .step-meta-pill {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--f-xs);
   color: var(--text2);
   background: var(--bg2);
   border: 1px solid var(--border);
-  padding: 1px 6px;
-  border-radius: 3px;
+  padding: 2px 7px;
+  border-radius: 4px;
   white-space: nowrap;
 }
 .step-chevron {
@@ -1520,21 +1567,21 @@ input.preset-header-search {
   transition: transform 0.16s;
   pointer-events: none;
 }
-.step-body { padding: 12px; }
+.step-body { padding: 14px; }
 
 .step-param-strip {
   display: grid;
-  grid-template-columns: 140px 140px 220px;
-  max-width: 540px;
-  gap: 10px;
-  margin-bottom: 10px;
+  grid-template-columns: 156px 156px 248px;
+  max-width: 590px;
+  gap: 12px;
+  margin-bottom: 12px;
 }
-.time-input-wrap { display: flex; gap: 4px; align-items: center; }
+.time-input-wrap { display: flex; gap: 5px; align-items: center; }
 .time-input-wrap input { flex: 1; min-width: 0; }
 .btn-now {
-  height: 30px;
-  padding: 0 8px;
-  font-size: var(--f-xs);
+  height: 36px;
+  padding: 0 10px;
+  font-size: var(--f-sm);
   flex-shrink: 0;
   background: var(--bg2);
   color: var(--text2);
@@ -1548,8 +1595,8 @@ input.preset-header-search {
 .reagent-tags-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 8px;
+  gap: 7px;
+  padding: 10px;
   background: var(--surface2);
   border-radius: var(--rs);
   border: 1px solid var(--border);
@@ -1557,21 +1604,22 @@ input.preset-header-search {
 .reagent-tag {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 11px;
   background: var(--surface);
   border: 1px solid var(--border2);
   border-radius: var(--rs);
   cursor: pointer;
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   user-select: none;
   transition: border-color 0.12s, background 0.12s;
 }
 .reagent-tag:hover { border-color: var(--accent); background: var(--accent-dim); }
 .reagent-tag.checked { border-color: var(--green); background: var(--green-dim); color: var(--green); }
 .reagent-tag.checked .tag-name { color: var(--green); font-weight: 600; }
-.reagent-tag.used-before { opacity: 0.42; cursor: not-allowed; pointer-events: none; }
-.tag-amount { font-family: var(--mono); color: var(--text3); font-size: 10.5px; }
+.reagent-tag.used-before:not(.checked) { border-style: dashed; opacity: 0.75; }
+.tag-amount { font-family: var(--mono); color: var(--text3); font-size: var(--f-xs); }
 .tag-check { display: inline-flex; align-items: center; color: var(--green); }
 
 .selected-reagents-display {
@@ -1616,8 +1664,8 @@ input.preset-header-search {
 .photo-thumbs { display: contents; }
 .photo-thumb {
   position: relative;
-  width: 72px;
-  height: 72px;
+  width: 82px;
+  height: 82px;
   border-radius: var(--rs);
   overflow: hidden;
   background: var(--bg2);
@@ -1630,8 +1678,8 @@ input.preset-header-search {
   position: absolute;
   top: 3px;
   right: 3px;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   background: rgba(22, 23, 26, 0.78);
   color: #fff;
   border-radius: 3px;
@@ -1647,18 +1695,18 @@ input.preset-header-search {
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(22, 23, 26, 0.76);
-  font-size: 9px;
+  background: rgba(22, 23, 26, 0.78);
+  font-size: 11px;
   color: #fff;
-  padding: 2px 4px;
+  padding: 2px 5px;
   line-height: 1.25;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .photo-area {
-  width: 72px;
-  height: 72px;
+  width: 82px;
+  height: 82px;
   border: 1px dashed var(--border2);
   border-radius: var(--rs);
   background: var(--surface2);
@@ -1752,13 +1800,13 @@ input.preset-header-search {
   pointer-events: none;
 }
 
-.db-table { width: 100%; border-collapse: collapse; font-size: var(--f-sm); }
+.db-table { width: 100%; border-collapse: collapse; font-size: var(--f-base); }
 .db-table thead th {
-  height: 32px;
+  height: 36px;
   padding: 0 10px;
   background: var(--bg2);
   color: var(--text3);
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   font-weight: 600;
   text-align: left;
   border-bottom: 1px solid var(--border);
@@ -1772,11 +1820,11 @@ input.preset-header-search {
 .db-table tbody tr:last-child { border-bottom: none; }
 .db-table tbody tr:hover { background: var(--surface2); }
 @media (hover: hover) {
-  .db-table tbody tr button[data-action] { opacity: 0.3; transition: opacity 0.12s; }
+  .db-table tbody tr button[data-action] { opacity: 0.8; transition: opacity 0.12s; }
   .db-table tbody tr:hover button[data-action],
   .db-table tbody tr:focus-within button[data-action] { opacity: 1; }
 }
-.db-table tbody td { height: 38px; padding: 0 10px; color: var(--text2); }
+.db-table tbody td { height: 44px; padding: 0 10px; color: var(--text2); }
 .db-table tbody td:nth-child(2) { color: var(--accent); font-weight: 600; }
 .cell-r-good { color: var(--green) !important; font-weight: 600; }
 .cell-r-warn { color: var(--amber) !important; font-weight: 600; }
@@ -1857,17 +1905,17 @@ input.preset-header-search {
 }
 .rpt-info-cell.span-full { grid-column: 1 / -1; border-right: none; }
 .rpt-info-cell.span-2 { grid-column: span 2; }
-.rpt-info-label { font-size: 10px; color: var(--text3); font-weight: 600; margin-bottom: 2px; }
-.rpt-info-value { font-size: var(--f-sm); font-weight: 600; color: var(--text); word-break: break-word; }
+.rpt-info-label { font-size: var(--f-xs); color: var(--text3); font-weight: 600; margin-bottom: 2px; }
+.rpt-info-value { font-size: var(--f-base); font-weight: 600; color: var(--text); word-break: break-word; }
 .rpt-info-value.highlight { color: var(--accent); font-family: var(--mono); }
 
-.rpt-table { width: 100%; border-collapse: collapse; font-size: var(--f-sm); }
+.rpt-table { width: 100%; border-collapse: collapse; font-size: var(--f-base); }
 .rpt-table th {
   background: var(--bg2);
   color: var(--text3);
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   font-weight: 600;
-  padding: 7px 9px;
+  padding: 8px 10px;
   text-align: left;
   border: 1px solid var(--border);
   white-space: nowrap;
@@ -1942,8 +1990,8 @@ input.preset-header-search {
 ════════════════════════════════════════════════════ */
 .cost-studio {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) 350px;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.35fr) 376px;
+  gap: 20px;
   align-items: start;
 }
 .cost-prices-card {
@@ -1972,15 +2020,15 @@ input.preset-header-search {
 }
 .cost-side .card { margin-bottom: 0; }
 
-.cost-table { width: 100%; border-collapse: collapse; font-size: var(--f-sm); }
+.cost-table { width: 100%; border-collapse: collapse; font-size: var(--f-base); }
 .cost-table th {
   text-align: left;
-  padding: 7px 10px;
+  padding: 8px 10px;
   font-weight: 600;
   color: var(--text3);
   background: var(--bg2);
   border-bottom: 1px solid var(--border);
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   white-space: nowrap;
 }
 .cost-table tbody tr { border-left: 3px solid var(--cat-other); }
@@ -1995,9 +2043,9 @@ input.preset-header-search {
 .cost-table tr:last-child td { border-bottom: none; }
 .cost-table input[type="number"] {
   width: 100%;
-  max-width: 110px;
-  height: 28px;
-  padding: 0 7px;
+  max-width: 118px;
+  height: 34px;
+  padding: 0 8px;
   text-align: right;
   background: var(--bg2);
   border: 1px solid transparent;
@@ -2007,7 +2055,7 @@ input.preset-header-search {
 .cost-table input[type="number"]:hover { background: var(--surface); border-color: var(--border2); }
 .cost-table input[type="number"]:focus { background: var(--surface); border-color: var(--accent); }
 .cost-subtotal { font-weight: 600; white-space: nowrap; text-align: right; }
-.price-tag { font-family: var(--mono); font-size: var(--f-xs); color: var(--text2); white-space: nowrap; }
+.price-tag { font-family: var(--mono); font-size: var(--f-sm); color: var(--text2); white-space: nowrap; }
 .cost-share-cell { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; min-width: 58px; }
 .cost-share-bar { width: 52px; height: 4px; background: var(--bg2); border-radius: 2px; overflow: hidden; }
 .cost-share-bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
@@ -2044,15 +2092,15 @@ input.preset-header-search {
 .cost-bar-wrap { padding: 10px 12px; border-top: 1px solid var(--border); }
 .cost-bar { display: flex; height: 8px; border-radius: 2px; overflow: hidden; background: var(--bg3); }
 .cost-bar-seg { height: 100%; }
-.cost-bar-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 10.5px; color: var(--text2); }
+.cost-bar-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: var(--f-xs); color: var(--text2); }
 
 /* ════════════════════════════════════════════════════
    PARAMETER SWEEP & AUTO PARAMETER FINDER — 3-TIER STAGE
 ════════════════════════════════════════════════════ */
 .sweep-studio {
   display: grid;
-  grid-template-columns: 344px minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: 384px minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
 }
 .sweep-config-col {
@@ -2083,11 +2131,11 @@ input.preset-header-search {
   margin-bottom: 12px;
 }
 .sweep-mode-selector .btn {
-  height: 28px;
-  padding: 0 6px;
+  height: 32px;
+  padding: 0 8px;
   border: none !important;
   border-radius: var(--rs);
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   font-weight: 600;
 }
 .sweep-mode-selector .btn-secondary { background: transparent; color: var(--text2); }
@@ -2119,10 +2167,10 @@ input.preset-header-search {
   color: var(--text3);
 }
 .sweep-range-row input[type="number"] {
-  width: 68px;
-  height: 24px;
+  width: 76px;
+  height: 30px;
   padding: 0 6px;
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   text-align: center;
 }
 
@@ -2135,7 +2183,7 @@ input.preset-header-search {
   margin-bottom: 12px;
 }
 .sweep-result-item {
-  padding: 8px 6px;
+  padding: 9px 6px;
   text-align: center;
   border-right: 1px solid var(--border);
   background: var(--surface2);
@@ -2143,8 +2191,8 @@ input.preset-header-search {
 .sweep-result-item:last-child { border-right: none; }
 .sweep-result-item.primary-readout { background: var(--surface); }
 .sweep-result-item.primary-readout .sweep-result-value { font-size: var(--f-17); color: var(--accent); }
-.sweep-result-value { font-size: var(--f-sm); font-weight: 700; color: var(--text); }
-.sweep-result-label { font-size: 10px; color: var(--text3); margin-top: 1px; }
+.sweep-result-value { font-size: var(--f-base); font-weight: 700; color: var(--text); }
+.sweep-result-label { font-size: var(--f-xs); color: var(--text3); margin-top: 2px; }
 
 .heatmap-toolbar {
   display: flex;
@@ -2155,13 +2203,13 @@ input.preset-header-search {
 }
 .heatmap-metric-tabs { display: inline-flex; gap: 4px; }
 .heatmap-metric-tab {
-  height: 26px;
-  padding: 0 10px;
+  height: 32px;
+  padding: 0 12px;
   display: inline-flex;
   align-items: center;
   border-radius: var(--rs);
   cursor: pointer;
-  font-size: var(--f-xs);
+  font-size: var(--f-sm);
   font-weight: 500;
   border: 1px solid var(--border2);
   background: var(--surface);
@@ -2184,55 +2232,56 @@ input.preset-header-search {
 /* Automated Parameter Finder (Mode 3) */
 .auto-sub-tabs {
   display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-  padding: 2px; background: var(--bg2); border: 1px solid var(--border);
-  border-radius: var(--rs); margin-bottom: 10px;
+  padding: 3px; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--rs); margin-bottom: 12px;
 }
 .auto-sub-tab {
-  height: 26px; border: none; border-radius: 3px; background: transparent;
-  color: var(--text2); font-size: var(--f-xs); font-weight: 600; cursor: pointer;
+  height: 32px; border: none; border-radius: 4px; background: transparent;
+  color: var(--text2); font-size: var(--f-sm); font-weight: 600; cursor: pointer;
 }
 .auto-sub-tab.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
 .auto-section-lbl {
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  font-size: var(--f-xs); font-weight: 600; color: var(--text3); margin: 10px 0 6px;
+  font-size: var(--f-sm); font-weight: 600; color: var(--text3); margin: 12px 0 6px;
 }
 .auto-target-row {
-  display: grid; grid-template-columns: 18px 46px 1fr auto; align-items: center;
-  gap: 6px; padding: 4px 0; font-size: var(--f-xs);
+  display: grid; grid-template-columns: 20px 48px 1fr auto; align-items: center;
+  gap: 7px; padding: 4px 0; font-size: var(--f-sm);
 }
-.auto-target-row.win-row { grid-template-columns: 18px 42px 1fr 10px 1fr 16px; }
-.auto-target-row input[type="number"] { height: 26px; padding: 0 6px; font-family: var(--mono); font-size: var(--f-xs); text-align: right; }
+.auto-target-row.win-row { grid-template-columns: 20px 44px 1fr 12px 1fr 18px; }
+.auto-target-row input[type="number"] { height: 32px; padding: 0 7px; font-family: var(--mono); font-size: var(--f-sm); text-align: right; }
 .auto-target-row.disabled input[type="number"] { opacity: 0.45; }
-.auto-cur-hint { font-family: var(--mono); font-size: 10px; color: var(--text3); white-space: nowrap; }
-.auto-obj-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 6px; }
-.auto-reagent-list { display: flex; flex-direction: column; gap: 4px; max-height: 240px; overflow-y: auto; }
+.auto-cur-hint { font-family: var(--mono); font-size: var(--f-xs); color: var(--text3); white-space: nowrap; }
+.auto-win-hint { font-size: var(--f-xs); color: var(--text3); margin: 2px 0 6px 26px; }
+.auto-obj-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
+.auto-reagent-list { display: flex; flex-direction: column; gap: 5px; max-height: 280px; overflow-y: auto; }
 .auto-reagent-item {
-  padding: 6px 8px; background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--rs); font-size: var(--f-xs);
+  padding: 7px 9px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); font-size: var(--f-sm);
 }
 .auto-reagent-item.locked { background: var(--surface2); color: var(--text3); }
-.auto-reagent-top { display: flex; align-items: center; gap: 6px; }
+.auto-reagent-top { display: flex; align-items: center; gap: 7px; }
 .auto-reagent-name { font-weight: 600; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .auto-reagent-item.locked .auto-reagent-name { font-weight: 500; color: var(--text2); }
-.auto-reagent-mass { font-family: var(--mono); font-size: 11px; color: var(--text3); white-space: nowrap; }
+.auto-reagent-mass { font-family: var(--mono); font-size: var(--f-xs); color: var(--text3); white-space: nowrap; }
 .auto-tea-badge {
-  display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 3px;
-  font-size: 10px; font-weight: 600; background: var(--cyan-dim); color: var(--cyan); border: 1px solid var(--cyan-line);
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 3px;
+  font-size: var(--f-xs); font-weight: 600; background: var(--cyan-dim); color: var(--cyan); border: 1px solid var(--cyan-line);
   white-space: nowrap;
 }
 .auto-reagent-bounds {
-  display: flex; align-items: center; gap: 5px; margin-top: 5px; padding-top: 5px;
-  border-top: 1px dashed var(--border); color: var(--text3);
+  display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 6px;
+  border-top: 1px dashed var(--border); color: var(--text3); font-size: var(--f-xs);
 }
-.auto-reagent-bounds input[type="number"] { width: 64px; height: 22px; padding: 0 5px; font-family: var(--mono); font-size: 11px; text-align: center; }
+.auto-reagent-bounds input[type="number"] { width: 72px; height: 28px; padding: 0 6px; font-family: var(--mono); font-size: var(--f-xs); text-align: center; }
 
 .auto-status-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  flex-wrap: wrap; margin-bottom: 10px; font-size: var(--f-xs);
+  flex-wrap: wrap; margin-bottom: 10px; font-size: var(--f-sm);
 }
 .auto-status-pill {
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 2px 8px; border-radius: 3px; font-weight: 600;
+  padding: 3px 10px; border-radius: 4px; font-weight: 600;
 }
 .auto-status-pill.good,
 .auto-status-pill.exact  { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-line); }
@@ -2251,34 +2300,34 @@ input.preset-header-search {
 .auto-cand-card.is-exact { border-color: var(--green-line); border-left: 3px solid var(--green); }
 .auto-cand-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--border);
+  padding: 9px 12px; background: var(--surface2); border-bottom: 1px solid var(--border);
 }
 .auto-cand-title { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .auto-rank-badge {
-  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 3px;
-  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px;
+  font-family: var(--mono); font-size: var(--f-xs); font-weight: 700;
   background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-line);
 }
 .auto-rank-badge.exact { background: var(--green-dim); color: var(--green); border-color: var(--green-line); }
-.auto-obj-badge { font-family: var(--mono); font-size: var(--f-xs); font-weight: 600; color: var(--text2); }
-.auto-cand-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.auto-obj-badge { font-family: var(--mono); font-size: var(--f-sm); font-weight: 600; color: var(--text2); }
+.auto-cand-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .auto-kpi-grid {
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   border-bottom: 1px solid var(--border);
 }
-.auto-kpi-cell { padding: 8px 6px; text-align: center; border-right: 1px solid var(--border); }
+.auto-kpi-cell { padding: 9px 6px; text-align: center; border-right: 1px solid var(--border); }
 .auto-kpi-cell:last-child { border-right: none; }
 .auto-kpi-val { font-family: var(--mono); font-size: var(--f-md); font-weight: 700; color: var(--text); }
 .auto-kpi-val.hero { font-size: var(--f-17); color: var(--accent); }
 .auto-kpi-val.ok { color: var(--green); }
-.auto-kpi-lbl { font-size: 10px; color: var(--text3); margin-top: 1px; }
-.auto-kpi-res { font-family: var(--mono); font-size: 10px; color: var(--amber); margin-top: 1px; }
-.auto-diff-table { width: 100%; border-collapse: collapse; font-size: var(--f-xs); }
+.auto-kpi-lbl { font-size: var(--f-xs); color: var(--text3); margin-top: 2px; }
+.auto-kpi-res { font-family: var(--mono); font-size: var(--f-xs); color: var(--amber); margin-top: 2px; }
+.auto-diff-table { width: 100%; border-collapse: collapse; font-size: var(--f-sm); }
 .auto-diff-table th {
-  padding: 5px 10px; text-align: left; font-weight: 600; color: var(--text3);
+  padding: 6px 10px; text-align: left; font-weight: 600; color: var(--text3);
   background: var(--surface2); border-bottom: 1px solid var(--border);
 }
-.auto-diff-table td { padding: 5px 10px; border-bottom: 1px solid var(--border); font-family: var(--mono); }
+.auto-diff-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); font-family: var(--mono); }
 .auto-diff-table tr:last-child td { border-bottom: none; }
 .auto-delta-pos { color: var(--accent); }
 .auto-delta-neg { color: var(--amber); }
@@ -2416,7 +2465,9 @@ input.preset-header-search {
   color: var(--text);
 }
 .export-tile:hover { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
-.export-tile-sub { font-size: 10.5px; color: var(--text3); font-weight: 400; }
+.export-tile-sub { font-size: var(--f-xs); color: var(--text3); font-weight: 400; }
+.conflict-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.confirm-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 16px; }
 
 .lightbox-overlay {
   position: fixed;
@@ -2463,8 +2514,9 @@ input.preset-header-search {
 ════════════════════════════════════════════════════ */
 .mobile-menu-btn { display: none; }
 
-@media (max-width: 1200px) {
-  .formula-workbench { grid-template-columns: minmax(0, 1fr) 316px; gap: 12px; }
+@media (max-width: 1280px) {
+  .formula-workbench { grid-template-columns: minmax(0, 1fr) 352px; gap: 16px; }
+  .ledger-head, .reagent-row { grid-template-columns: minmax(136px, 1.4fr) 104px 104px 76px 50px 66px 32px; gap: 6px; }
 }
 
 @media (max-width: 1024px) {
@@ -2487,12 +2539,16 @@ input.preset-header-search {
 
 @media (max-width: 860px) {
   .settings-grid { grid-template-columns: 1fr; }
-  .add-inline-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .add-row-1 { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 768px) {
   :root { --nav-w: 0px; }
   .mobile-menu-btn { display: inline-flex !important; }
+  .btn             { height: 40px; }
+  .btn-sm          { height: 36px; }
+  .btn-icon        { width: 40px; height: 40px; }
+  .btn-icon.btn-sm { width: 36px; height: 36px; }
   .header { padding: 0 10px; gap: 6px; }
   .header-mark span { display: none; }
   .header-sep, .save-status { display: none; }
@@ -2500,8 +2556,8 @@ input.preset-header-search {
   .header-actions .btn span.btn-lbl-m { display: none; }
 
   .sidebar {
-    width: 210px;
-    transform: translateX(-216px);
+    width: 224px;
+    transform: translateX(-230px);
     transition: transform 0.22s ease;
   }
   .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-md); }
@@ -2516,23 +2572,22 @@ input.preset-header-search {
   .ledger-head { display: none; }
   .reagent-row {
     display: grid;
-    grid-template-columns: 1fr 1fr 72px 48px;
-    gap: 6px;
-    padding: 9px 10px;
+    grid-template-columns: 1fr 1fr 78px 52px;
+    gap: 8px;
+    padding: 10px 12px;
   }
   .reagent-id-col { grid-column: 1 / 3; grid-row: 1; }
   .reagent-eq-col { grid-column: 3 / 4; grid-row: 1; text-align: right; }
   .reagent-row > .row-del { grid-column: 4 / 5; grid-row: 1; justify-self: end; }
   .cell-lbl { display: block; }
 
-  .add-inline-grid { grid-template-columns: 1fr 1fr; }
-  .add-inline-grid .add-span-2 { grid-column: 1 / -1; }
+  .add-row-1 { grid-template-columns: 1fr 1fr; }
   .preset-group-row { grid-template-columns: 1fr; gap: 4px; }
-  input.preset-header-search { width: 130px; flex: 0 0 130px; }
+  input.preset-header-search { width: 144px; flex: 0 0 144px; }
 
-  .timeline-rail { padding-left: 32px; }
-  .timeline-rail::before { left: 11px; }
-  .step-num { left: -32px; width: 24px; height: 24px; font-size: 10px; }
+  .timeline-rail { padding-left: 34px; }
+  .timeline-rail::before { left: 12px; }
+  .step-num { left: -34px; width: 26px; height: 26px; font-size: var(--f-xs); }
   .step-param-strip { grid-template-columns: 1fr; max-width: 100%; }
 
   .sweep-results { grid-template-columns: repeat(3, 1fr); }
@@ -2833,7 +2888,7 @@ input.preset-header-search {
             <div class="card-header">
               <div class="card-title">实验信息</div>
               <button type="button" class="btn btn-ghost btn-sm" onclick="duplicateCurrentExperiment()" title="复制当前配方到新标签"><svg class="ic ic-sm"><use href="#ic-copy"/></svg> 复制</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleAllFormulaCards()" title="全部展开或折叠"><svg class="ic ic-sm"><use href="#ic-fold"/></svg> 折叠</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleAllFormulaCards()" title="收起或展开辅助面板"><svg class="ic ic-sm"><use href="#ic-fold"/></svg> <span id="fold-aux-lbl">收起辅助栏</span></button>
               <span class="card-chevron"><svg class="ic ic-sm"><use href="#ic-chevron-down"/></svg></span>
             </div>
             <div class="card-body">
@@ -2862,8 +2917,9 @@ input.preset-header-search {
           <div class="card ledger-card" data-card="current-formula" data-required="reagent-list">
             <div class="card-header">
               <div class="card-title">配方清单 <span class="ledger-count" id="reagent-count">0</span></div>
+              <button type="button" class="btn btn-tonal btn-sm" onclick="focusQuickAddReagent()" title="跳转到下方添加原料"><svg class="ic ic-sm"><use href="#ic-plus"/></svg> 添加原料</button>
               <button type="button" class="btn btn-secondary btn-sm" id="scale-formula-btn" title="等比例缩放"><svg class="ic ic-sm"><use href="#ic-scale"/></svg> 缩放</button>
-              <button type="button" class="btn btn-green btn-sm" id="fill-actual-btn" title="理论值填入未填实际用量"><svg class="ic ic-sm"><use href="#ic-check-all"/></svg> 理论→实际</button>
+              <button type="button" class="btn btn-green btn-sm" id="fill-actual-btn" title="理论值填入实际用量"><svg class="ic ic-sm"><use href="#ic-check-all"/></svg> 理论→实际</button>
               <button type="button" class="btn btn-danger-quiet btn-sm" id="clear-all-btn" title="清空原料"><svg class="ic ic-sm"><use href="#ic-trash"/></svg> 清空</button>
               <span class="card-chevron"><svg class="ic ic-sm"><use href="#ic-chevron-down"/></svg></span>
             </div>
@@ -2892,52 +2948,54 @@ input.preset-header-search {
               <span class="card-chevron"><svg class="ic ic-sm"><use href="#ic-chevron-down"/></svg></span>
             </div>
             <div class="card-body">
+              <div class="preset-matrix" id="preset-btns"></div>
+              <div class="divider"></div>
               <div class="add-inline-grid">
-                <div class="form-group add-span-2">
-                  <label for="add-name">原料名</label>
-                  <input type="text" id="add-name" placeholder="IPDI / PCD-2000">
+                <div class="add-row-1">
+                  <div class="form-group">
+                    <label for="add-name">原料名</label>
+                    <input type="text" id="add-name" placeholder="IPDI / PCD-2000">
+                  </div>
+                  <div class="form-group">
+                    <label for="add-type">类型</label>
+                    <select id="add-type">
+                      <option value="polyol">多元醇</option>
+                      <option value="iso">异氰酸酯</option>
+                      <option value="chain">醇扩链</option>
+                      <option value="amine">胺扩链</option>
+                      <option value="hydro">亲水剂</option>
+                      <option value="solvent">溶剂</option>
+                      <option value="other">其他</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="add-mw">MW</label>
+                    <input type="number" id="add-mw" placeholder="222.28" step="any">
+                  </div>
+                  <div class="form-group">
+                    <label for="add-f">f</label>
+                    <input type="number" id="add-f" placeholder="2" value="2" step="1" min="0">
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label for="add-type">类型</label>
-                  <select id="add-type">
-                    <option value="polyol">多元醇</option>
-                    <option value="iso">异氰酸酯</option>
-                    <option value="chain">醇扩链</option>
-                    <option value="amine">胺扩链</option>
-                    <option value="hydro">亲水剂</option>
-                    <option value="solvent">溶剂</option>
-                    <option value="other">其他</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="add-mw">MW</label>
-                  <input type="number" id="add-mw" placeholder="222.28" step="any">
-                </div>
-                <div class="form-group">
-                  <label for="add-f">f</label>
-                  <input type="number" id="add-f" placeholder="2" value="2" step="1" min="0">
-                </div>
-                <div class="form-group">
-                  <label for="add-unit">单位</label>
-                  <select id="add-unit">
-                    <option value="g">g</option>
-                    <option value="mL">mL</option>
-                  </select>
-                </div>
-                <div class="form-group" id="add-density-group" style="display:none;">
-                  <label for="add-density">ρ (g/mL)</label>
-                  <input type="number" id="add-density" placeholder="1.06" step="any" style="width:74px;">
-                </div>
-                <div class="form-group">
-                  <label for="add-mass">用量 (<span id="add-unit-label">g</span>)</label>
-                  <input type="number" id="add-mass" placeholder="30.00" step="any">
-                </div>
-                <div class="form-group">
-                  <button type="button" class="btn btn-tonal btn-full" id="add-reagent-btn"><svg class="ic ic-sm"><use href="#ic-plus"/></svg> 加入</button>
+                <div class="add-row-2">
+                  <div class="form-group" style="width:96px;">
+                    <label for="add-unit">单位</label>
+                    <select id="add-unit">
+                      <option value="g">g</option>
+                      <option value="mL">mL</option>
+                    </select>
+                  </div>
+                  <div class="form-group" id="add-density-group" style="display:none;width:110px;">
+                    <label for="add-density">ρ (g/mL)</label>
+                    <input type="number" id="add-density" placeholder="1.06" step="any">
+                  </div>
+                  <div class="form-group" style="flex:1;min-width:120px;">
+                    <label for="add-mass">用量 (<span id="add-unit-label">g</span>)</label>
+                    <input type="number" id="add-mass" placeholder="30.00" step="any">
+                  </div>
+                  <button type="button" class="btn btn-tonal" id="add-reagent-btn" style="width:124px;flex-shrink:0;"><svg class="ic ic-sm"><use href="#ic-plus"/></svg> 加入</button>
                 </div>
               </div>
-              <div class="divider"></div>
-              <div class="preset-matrix" id="preset-btns"></div>
             </div>
           </div>
         </div>
@@ -2948,7 +3006,7 @@ input.preset-header-search {
           <div class="card hud-card">
             <div class="card-header static-header">
               <div class="card-title">实时当量</div>
-              <span style="font-size:10px;color:var(--text3);font-family:var(--mono);">理论 / 实际</span>
+              <span style="font-size:var(--f-xs);color:var(--text3);font-family:var(--mono);">理论 / 实际</span>
             </div>
             <div class="card-body card-body-flush">
               <div class="hud-hero-grid">
@@ -3019,7 +3077,7 @@ input.preset-header-search {
                   <button type="button" class="quick-chip" data-sc-preset="40">40%</button>
                   <button type="button" class="quick-chip" data-sc-preset="45">45%</button>
                 </div>
-                <input type="number" id="sc-input" min="5" max="80" step="0.5" value="30" aria-label="固含量百分比" style="width:60px;height:24px;text-align:center;font-size:var(--f-xs);">
+                <input type="number" id="sc-input" min="5" max="80" step="0.5" value="30" aria-label="固含量百分比" style="width:68px;height:30px;text-align:center;font-size:var(--f-sm);">
               </div>
               <input type="range" id="sc-slider" min="15" max="60" value="30" step="0.5" aria-label="固含量滑块">
               <div class="sc-ticks"><span>15%</span><span>30%</span><span>45%</span><span>60%</span></div>
@@ -3203,6 +3261,7 @@ input.preset-header-search {
             <span class="card-chevron"><svg class="ic ic-sm"><use href="#ic-chevron-down"/></svg></span>
           </div>
           <div class="card-body card-body-flush">
+            <div id="cost-mode-banner" class="formula-alerts" style="padding:10px 12px 0;"></div>
             <div id="cost-table-wrap">
               <div class="empty-state"><svg class="ic ic-xl"><use href="#ic-cost"/></svg><div class="empty-text">暂无配方原料</div></div>
             </div>
@@ -3344,17 +3403,17 @@ input.preset-header-search {
                 <div class="form-group">
                   <label>横轴范围</label>
                   <div style="display:flex;gap:4px;align-items:center;">
-                    <input type="number" id="param-x-lo" step="0.01" style="height:26px;font-size:var(--f-xs);">
+                    <input type="number" id="param-x-lo" step="0.01" style="height:32px;font-size:var(--f-sm);">
                     <span>~</span>
-                    <input type="number" id="param-x-hi" step="0.01" style="height:26px;font-size:var(--f-xs);">
+                    <input type="number" id="param-x-hi" step="0.01" style="height:32px;font-size:var(--f-sm);">
                   </div>
                 </div>
                 <div class="form-group">
                   <label>纵轴范围</label>
                   <div style="display:flex;gap:4px;align-items:center;">
-                    <input type="number" id="param-y-lo" step="0.01" style="height:26px;font-size:var(--f-xs);">
+                    <input type="number" id="param-y-lo" step="0.01" style="height:32px;font-size:var(--f-sm);">
                     <span>~</span>
-                    <input type="number" id="param-y-hi" step="0.01" style="height:26px;font-size:var(--f-xs);">
+                    <input type="number" id="param-y-hi" step="0.01" style="height:32px;font-size:var(--f-sm);">
                   </div>
                 </div>
               </div>
@@ -3433,6 +3492,7 @@ input.preset-header-search {
                   <input type="number" id="auto-w-mass-hi" step="1" value="120" aria-label="固重上限">
                   <span>g</span>
                 </div>
+                <div class="auto-win-hint" id="auto-w-mass-hint">未勾选时维持当前固重 ±15%</div>
                 <div class="auto-section-lbl" style="margin-top:8px;"><span>优化目标</span></div>
                 <div class="auto-obj-group" id="auto-objective">
                   <button type="button" class="quick-chip active" data-auto-obj="center">贴近中心</button>
@@ -3448,7 +3508,7 @@ input.preset-header-search {
                     <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:400;" id="auto-tea-wrap">
                       <input type="checkbox" id="auto-tea-link" checked> TEA 1:1 联动
                     </label>
-                    <button type="button" class="btn btn-ghost btn-sm" id="auto-autoselect-btn" style="height:22px;padding:0 6px;">自动勾选</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="auto-autoselect-btn">自动勾选</button>
                   </span>
                 </div>
                 <div class="auto-reagent-list" id="auto-reagent-list"></div>
@@ -3499,7 +3559,7 @@ input.preset-header-search {
               </div>
 
               <div class="heatmap-wrap">
-                <canvas class="heatmap-canvas" id="heatmap-canvas" width="488" height="380"></canvas>
+                <canvas class="heatmap-canvas" id="heatmap-canvas" width="502" height="388"></canvas>
                 <div id="heatmap-tooltip"></div>
               </div>
 
@@ -3548,8 +3608,14 @@ input.preset-header-search {
             </div>
             <div class="form-group">
               <label>字号缩放 <span id="font-scale-value" class="num" style="color:var(--accent);">100%</span></label>
-              <input type="range" id="font-scale-slider" min="75" max="130" value="100" step="5" aria-label="字体缩放">
-              <div class="sc-ticks"><span>75%</span><span>100%</span><span>130%</span></div>
+              <div class="chip-row" style="margin:4px 0 8px;">
+                <button type="button" class="quick-chip" data-font-preset="90" onclick="updateFontScale(90)">90% 紧凑</button>
+                <button type="button" class="quick-chip" data-font-preset="100" onclick="updateFontScale(100)">100% 标准</button>
+                <button type="button" class="quick-chip" data-font-preset="110" onclick="updateFontScale(110)">110% 舒适</button>
+                <button type="button" class="quick-chip" data-font-preset="120" onclick="updateFontScale(120)">120% 大字</button>
+              </div>
+              <input type="range" id="font-scale-slider" min="85" max="130" value="100" step="5" aria-label="字体缩放">
+              <div class="sc-ticks"><span>85%</span><span>100%</span><span>130%</span></div>
             </div>
           </div>
         </div>
@@ -3763,7 +3829,11 @@ input.preset-header-search {
       <label id="scale-input-label" for="scale-input-val">缩放倍率</label>
       <input type="number" id="scale-input-val" step="any" min="0.001" placeholder="2">
     </div>
-    <div id="scale-preview" class="hint num" style="margin-bottom:14px;padding:8px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--rs);"></div>
+    <div id="scale-preview" class="hint num" style="margin-bottom:10px;padding:8px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--rs);"></div>
+    <label class="check-row" id="scale-clear-actual-wrap" style="margin:0 0 12px;display:none;">
+      <input type="checkbox" id="scale-clear-actual" checked>
+      <span>缩放后清空旧的实际称量值（避免偏差误报）</span>
+    </label>
     <div style="display:flex;gap:8px;">
       <button type="button" class="btn btn-primary" style="flex:1;" onclick="applyFormulaScale()"><svg class="ic ic-sm"><use href="#ic-check"/></svg> 应用</button>
       <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal('scale-modal')">取消</button>
@@ -3803,6 +3873,104 @@ input.preset-header-search {
       <button type="button" class="btn btn-primary btn-full" id="share-native-btn"><svg class="ic ic-sm"><use href="#ic-share"/></svg> 分享</button>
       <button type="button" class="btn btn-secondary btn-full" id="share-download-btn"><svg class="ic ic-sm"><use href="#ic-download"/></svg> 下载</button>
       <button type="button" class="btn btn-ghost btn-full" onclick="closeModal('share-modal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reusable In-App Confirm Modal -->
+<div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-label="确认操作">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" id="confirm-modal-title"><svg class="ic"><use href="#ic-alert"/></svg> 确认操作</div>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="关闭" onclick="closeModal('confirm-modal')"><svg class="ic ic-sm"><use href="#ic-x"/></svg></button>
+    </div>
+    <div id="confirm-modal-msg" style="font-size:var(--f-base);color:var(--text2);line-height:1.6;"></div>
+    <div class="confirm-actions" id="confirm-modal-actions"></div>
+  </div>
+</div>
+
+<!-- Process Step Add / Edit Modal (replaces native double prompt) -->
+<div class="modal-overlay" id="step-modal" role="dialog" aria-modal="true" aria-label="编辑工艺步骤">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" id="step-modal-heading"><svg class="ic"><use href="#ic-timeline"/></svg> 添加步骤</div>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="关闭" onclick="closeModal('step-modal')"><svg class="ic ic-sm"><use href="#ic-x"/></svg></button>
+    </div>
+    <div class="form-group" style="margin-bottom:12px;">
+      <label for="step-title-input">步骤标题 *</label>
+      <input type="text" id="step-title-input" placeholder="例如：预聚反应 / 中和乳化">
+    </div>
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="step-sub-input">步骤说明（可选）</label>
+      <input type="text" id="step-sub-input" placeholder="简述反应温度、时间或观察要点">
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="btn btn-primary" style="flex:1;" id="step-save-btn"><svg class="ic ic-sm"><use href="#ic-check"/></svg> 保存</button>
+      <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal('step-modal')">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Reagent Name / Type / Unit Modal -->
+<div class="modal-overlay" id="edit-reagent-modal" role="dialog" aria-modal="true" aria-label="编辑原料属性">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title"><svg class="ic"><use href="#ic-edit"/></svg> 编辑原料属性</div>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="关闭" onclick="closeModal('edit-reagent-modal')"><svg class="ic ic-sm"><use href="#ic-x"/></svg></button>
+    </div>
+    <div class="form-grid form-grid-2">
+      <div class="form-group span-2">
+        <label for="er-name">原料名称 *</label>
+        <input type="text" id="er-name" placeholder="IPDI / PCD-2000">
+      </div>
+      <div class="form-group">
+        <label for="er-type">原料类型</label>
+        <select id="er-type">
+          <option value="polyol">多元醇</option>
+          <option value="iso">异氰酸酯</option>
+          <option value="chain">醇扩链</option>
+          <option value="amine">胺扩链</option>
+          <option value="hydro">亲水剂</option>
+          <option value="solvent">溶剂</option>
+          <option value="other">其他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="er-unit">计量单位</label>
+        <select id="er-unit">
+          <option value="g">g（质量）</option>
+          <option value="mL">mL（体积）</option>
+        </select>
+      </div>
+      <div class="form-group span-2" id="er-density-group" style="display:none;">
+        <label for="er-density">密度 ρ (g/mL)</label>
+        <input type="number" id="er-density" step="any" min="0.01" placeholder="1.00">
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button type="button" class="btn btn-primary" style="flex:1;" id="er-save-btn"><svg class="ic ic-sm"><use href="#ic-check"/></svg> 保存修改</button>
+      <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal('edit-reagent-modal')">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- History Load Conflict 3-Option Safe Modal -->
+<div class="modal-overlay" id="load-conflict-modal" role="dialog" aria-modal="true" aria-label="实验已在工作台打开">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" id="conflict-modal-title"><svg class="ic"><use href="#ic-info"/></svg> 实验已在工作台打开</div>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="关闭" onclick="closeModal('load-conflict-modal')"><svg class="ic ic-sm"><use href="#ic-x"/></svg></button>
+    </div>
+    <div id="conflict-modal-msg" style="font-size:var(--f-base);color:var(--text2);line-height:1.6;">请选择打开方式（点击取消不会修改任何已打开标签）：</div>
+    <div class="conflict-actions">
+      <button type="button" class="btn btn-primary btn-full" id="conflict-switch-btn"><svg class="ic ic-sm"><use href="#ic-arrow-up"/></svg> 切换到已打开标签</button>
+      <button type="button" class="btn btn-tonal btn-full" id="conflict-clone-btn"><svg class="ic ic-sm"><use href="#ic-copy"/></svg> 新建副本标签加载</button>
+      <button type="button" class="btn btn-danger btn-full" id="conflict-overwrite-btn"><svg class="ic ic-sm"><use href="#ic-refresh"/></svg> 覆盖已打开标签（重置为存档版）</button>
+      <button type="button" class="btn btn-secondary btn-full" id="conflict-cancel-btn" onclick="closeModal('load-conflict-modal')">取消</button>
     </div>
   </div>
 </div>
@@ -4258,16 +4426,26 @@ function bindStaticEvents() {
 
   // Formula page
   document.getElementById('add-reagent-btn').addEventListener('click', addReagent);
-  document.getElementById('add-mass').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addReagent(); } });
+  ['add-name', 'add-mw', 'add-f', 'add-density', 'add-mass'].forEach(id => {
+    document.getElementById(id)?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); addReagent(); }
+    });
+  });
   document.getElementById('gs-val').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); goalSeek(); } });
   document.getElementById('preset-search')?.addEventListener('input', debounce(() => renderPresetBtns(), 120));
   document.getElementById('scale-formula-btn')?.addEventListener('click', openScaleModal);
   document.getElementById('fill-actual-btn')?.addEventListener('click', fillActualFromTheory);
   document.getElementById('scale-input-val')?.addEventListener('input', updateScalePreview);
   document.getElementById('clear-all-btn').addEventListener('click', () => {
-    if (!confirm('确定清空所有原料？')) return;
-    reagents = [];
-    renderReagents(); updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); autoSave();
+    if (!reagents.length) return;
+    openConfirmModal('清空配方原料', `确定清空当前配方中的全部 ${reagents.length} 种原料？`, [
+      { label: '取消', cls: 'btn-secondary' },
+      { label: '确认清空', cls: 'btn-danger', onClick: () => {
+        reagents = [];
+        renderReagents(); updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); autoSave();
+        toast('已清空原料');
+      } },
+    ]);
   });
 
   document.getElementById('add-unit').addEventListener('change', toggleDensityField);
@@ -4308,9 +4486,10 @@ function bindStaticEvents() {
     const btn = e.target.closest('button[data-action]');
     if (btn) {
       e.stopPropagation();
-      if (btn.dataset.action === 'edit') loadFromHistory(btn.dataset.id);
-      if (btn.dataset.action === 'dup')  duplicateHistoryToTab(btn.dataset.id);
-      if (btn.dataset.action === 'del')  deleteHistoryItem(btn.dataset.id);
+      if (btn.dataset.action === 'report') viewReport(btn.dataset.id);
+      if (btn.dataset.action === 'edit')   loadFromHistory(btn.dataset.id);
+      if (btn.dataset.action === 'dup')    duplicateHistoryToTab(btn.dataset.id);
+      if (btn.dataset.action === 'del')    deleteHistoryItem(btn.dataset.id);
       return;
     }
     const tr = e.target.closest('tr[data-exp-id]');
@@ -4342,15 +4521,79 @@ function bindStaticEvents() {
   document.getElementById('photo-file-input').addEventListener('change', e => handlePhotoFile(e.target));
   document.getElementById('confirm-photo-btn').addEventListener('click', confirmPhoto);
 
-  // Reagent list — delegated inline editing & delete
+  // Reagent list — delegated inline editing, unit toggle, attribute modal, blur normalization & Enter advance
   const reagentListEl = document.getElementById('reagent-list');
   reagentListEl.addEventListener('click', e => {
-    const btn = e.target.closest('button[data-del-id]');
-    if (btn) { e.stopPropagation(); removeReagent(btn.dataset.delId); }
+    const delBtn = e.target.closest('button[data-del-id]');
+    if (delBtn) { e.stopPropagation(); removeReagent(delBtn.dataset.delId); return; }
+    const unitBtn = e.target.closest('button[data-toggle-unit-id]');
+    if (unitBtn) { e.stopPropagation(); toggleReagentUnit(unitBtn.dataset.toggleUnitId); return; }
+    const editEl = e.target.closest('[data-edit-rid]');
+    if (editEl) { e.stopPropagation(); openEditReagentModal(editEl.dataset.editRid); return; }
   });
   reagentListEl.addEventListener('input', e => {
     const inp = e.target.closest('input[data-id]');
     if (inp) updateReagentField(inp.dataset.id, inp.dataset.field, inp.value);
+  });
+  reagentListEl.addEventListener('focusout', e => {
+    const inp = e.target.closest('input[data-id]');
+    if (!inp) return;
+    const r = reagents.find(x => String(x.id) === String(inp.dataset.id));
+    if (!r) return;
+    const field = inp.dataset.field;
+    const v = parseFloat(inp.value);
+    if (field === 'vol_or_mass') {
+      if (!inp.value.trim() || !Number.isFinite(v) || v < 0) {
+        inp.value = String(r.unit === 'mL' ? (r.vol ?? 0) : r.mass);
+      }
+    } else if (field === 'mw' || field === 'density') {
+      if (!Number.isFinite(v) || v <= 0) {
+        inp.value = String(r[field] ?? '');
+        toast('数值必须大于 0，已恢复原值', 'error');
+      }
+    } else if (field === 'f') {
+      if (!Number.isFinite(v) || v < 0) {
+        inp.value = String(r.f ?? 0);
+        toast('官能度不能为负，已恢复原值', 'error');
+      }
+    }
+  });
+  reagentListEl.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const inp = e.target.closest('input[data-id]');
+    if (!inp) return;
+    e.preventDefault();
+    const row = inp.closest('.reagent-row');
+    const nextRow = row?.nextElementSibling;
+    const nextInp = nextRow?.querySelector(`input[data-field="${inp.dataset.field}"]`);
+    if (nextInp) { nextInp.focus(); nextInp.select?.(); }
+    else inp.blur();
+  });
+
+  // Process step modal & Edit reagent modal bindings
+  document.getElementById('step-save-btn')?.addEventListener('click', saveStepModal);
+  ['step-title-input', 'step-sub-input'].forEach(id => {
+    document.getElementById(id)?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); saveStepModal(); }
+    });
+  });
+  document.getElementById('er-unit')?.addEventListener('change', e => {
+    const g = document.getElementById('er-density-group');
+    if (g) g.style.display = e.target.value === 'mL' ? 'flex' : 'none';
+    if (e.target.value === 'mL') {
+      const dEl = document.getElementById('er-density');
+      if (dEl && (!dEl.value || parseFloat(dEl.value) <= 0)) {
+        const nm = (document.getElementById('er-name')?.value || '').toUpperCase();
+        const dk = Object.keys(DENSITY_MAP).find(k => nm.includes(k));
+        dEl.value = dk ? DENSITY_MAP[dk] : '1.0';
+      }
+    }
+  });
+  document.getElementById('er-save-btn')?.addEventListener('click', saveEditReagentModal);
+  ['er-name', 'er-density'].forEach(id => {
+    document.getElementById(id)?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); saveEditReagentModal(); }
+    });
   });
 
   // Basic info inputs
@@ -4447,6 +4690,10 @@ function bindStaticEvents() {
     });
     document.getElementById(`auto-w-${key}-on`)?.addEventListener('change', e => {
       e.target.closest('.auto-target-row')?.classList.toggle('disabled', !e.target.checked);
+      if (key === 'mass') {
+        const hint = document.getElementById('auto-w-mass-hint');
+        if (hint) hint.style.display = e.target.checked ? 'none' : '';
+      }
     });
   });
 
@@ -4457,6 +4704,7 @@ function bindStaticEvents() {
     document.querySelectorAll('#auto-objective button[data-auto-obj]').forEach(b => {
       b.classList.toggle('active', b === btn);
     });
+    if (reagents.length > 0) runAutoSolver();
   });
 
   document.getElementById('auto-tea-link')?.addEventListener('change', e => {
@@ -4735,9 +4983,19 @@ function switchToExperiment(expId) {
   toast('已切换到 ' + (experiments.find(e => e.id === expId)?.expId ?? ''), 'success');
 }
 
-function closeExperiment(expId, e) {
-  e?.stopPropagation();
-  if (experiments.length <= 1) { toast('至少保留一个实验'); return; }
+function _isExpUnarchivedDirty(exp) {
+  if (!exp) return false;
+  const hasContent = (exp.reagents && exp.reagents.length > 0) ||
+    Object.values(exp.stepData || {}).some(d => isStepDone(d));
+  if (!hasContent) return false;
+  const hist = historyData.find(h => h.expId === exp.expId);
+  if (!hist) return true;
+  const expTs = exp.updatedAt ? Date.parse(exp.updatedAt) : 0;
+  const histTs = hist.savedAt ? Date.parse(hist.savedAt) : 0;
+  return expTs > histTs + 1500;
+}
+
+function _performCloseExperiment(expId) {
   _cancelAutoSave();
   if (expId === currentExpId) {
     const idx     = experiments.findIndex(x => x.id === expId);
@@ -4747,6 +5005,42 @@ function closeExperiment(expId, e) {
   experiments = experiments.filter(x => x.id !== expId);
   persistExperiments();
   renderExpTabs();
+}
+
+function closeExperiment(expId, e) {
+  e?.stopPropagation();
+  if (experiments.length <= 1) { toast('至少保留一个实验'); return; }
+  if (expId === currentExpId) {
+    _cancelAutoSave();
+    saveCurrentExperiment();
+  }
+  const exp = experiments.find(x => x.id === expId);
+  if (_isExpUnarchivedDirty(exp)) {
+    openConfirmModal('关闭未归档实验', `实验 ${exp.expId || '未命名'} 有未存入历史的修改，是否先存入历史再关闭？`, [
+      { label: '取消', cls: 'btn-secondary' },
+      { label: '直接关闭', cls: 'btn-danger', onClick: () => _performCloseExperiment(expId) },
+      { label: '存入历史并关闭', cls: 'btn-primary', onClick: async () => {
+        if (exp.expId?.trim()) {
+          const rList = migrateReagents(exp.reagents || []);
+          const th = calcEquiv(rList, false);
+          const entry = {
+            ...exp,
+            reagents: rList,
+            rVal: th.rVal.toFixed(2),
+            hsc: th.hsc.toFixed(2),
+            mainSystem: _computeMainSystem(exp),
+            savedAt: new Date().toISOString(),
+          };
+          await WPU_DB.set('history', entry.expId, entry).catch(() => {});
+          await loadHistory();
+        }
+        _performCloseExperiment(expId);
+        toast(`已归档并关闭 ${exp.expId || ''}`, 'success');
+      } },
+    ]);
+    return;
+  }
+  _performCloseExperiment(expId);
 }
 
 function saveCurrentExperiment(timestampIso = null) {
@@ -4882,7 +5176,7 @@ function renderExpTabs() {
   newBtn.title = '新建实验';
   newBtn.setAttribute('aria-label', '新建实验');
   newBtn.innerHTML = svgIcon('plus', 'ic-sm');
-  newBtn.addEventListener('click', () => createNewExperiment());
+  newBtn.addEventListener('click', () => newExperiment());
   frag.appendChild(newBtn);
 
   container.innerHTML = '';
@@ -4905,6 +5199,15 @@ function switchPage(name) {
 
   if (name === 'cost') renderCostPage();
   if (name === 'sweep') renderSweepPage();
+  if (name === 'report') {
+    updateRptSelect();
+    const sel = document.getElementById('rpt-select');
+    if (!selectedReport || (sel && sel.value === '__current__')) {
+      if (sel) sel.value = '__current__';
+      selectedReport = null;
+      renderReport(getState());
+    }
+  }
 
   if (window.innerWidth <= 768) {
     document.getElementById('sidebar').classList.remove('open');
@@ -4942,12 +5245,15 @@ function applyTheme(t) {
 function initFontScale() { setFontScale(lsGet('wpu-font-scale', '100'), false); }
 function updateFontScale(v) { setFontScale(v, true); }
 function setFontScale(v, save) {
-  const num = Math.max(75, Math.min(130, parseInt(v, 10) || 100));
+  const num = Math.max(85, Math.min(130, parseInt(v, 10) || 100));
   document.documentElement.style.setProperty('--font-scale', num / 100);
   const slider = document.getElementById('font-scale-slider');
   const label = document.getElementById('font-scale-value');
   if (slider) slider.value = num;
   if (label) label.textContent = `${num}%`;
+  document.querySelectorAll('[data-font-preset]').forEach(btn => {
+    btn.classList.toggle('active', parseInt(btn.dataset.fontPreset, 10) === num);
+  });
   if (save) lsSet('wpu-font-scale', String(num));
 }
 
@@ -4958,6 +5264,8 @@ function syncExpId() {
   if (procEl) procEl.textContent = v;
   if (headEl) headEl.textContent = v;
   updateCurrentTabName(v);
+  const curOpt = document.querySelector('#rpt-select option[value="__current__"]');
+  if (curOpt) curOpt.textContent = `当前工作台：${v}（实时）`;
 }
 
 function updateCurrentTabName(expId) {
@@ -4992,14 +5300,29 @@ const _cardCollapsed = (() => {
   return defaults;
 })();
 
+function _syncFoldAuxLabel() {
+  const auxIds = ['basic-info', 'add-reagent', 'solid-content', 'goal-seek'];
+  const auxCards = auxIds.map(id => document.querySelector(`#page-formula .card[data-card="${id}"]`)).filter(Boolean);
+  const allCollapsed = auxCards.length > 0 && auxCards.every(c => c.classList.contains('collapsed'));
+  const lbl = document.getElementById('fold-aux-lbl');
+  if (lbl) lbl.textContent = allCollapsed ? '展开辅助栏' : '收起辅助栏';
+}
+
 function toggleAllFormulaCards() {
-  const cards = Array.from(document.querySelectorAll('#page-formula .card[data-card]'));
-  const anyCollapsed = cards.some(c => c.classList.contains('collapsed'));
-  cards.forEach(c => {
-    c.classList.toggle('collapsed', !anyCollapsed);
-    _cardCollapsed[c.dataset.card] = !anyCollapsed;
+  const auxIds = ['basic-info', 'add-reagent', 'solid-content', 'goal-seek'];
+  const auxCards = auxIds.map(id => document.querySelector(`#page-formula .card[data-card="${id}"]`)).filter(Boolean);
+  const ledgerCard = document.querySelector('#page-formula .card[data-card="current-formula"]');
+  const anyOpen = auxCards.some(c => !c.classList.contains('collapsed'));
+  auxCards.forEach(c => {
+    c.classList.toggle('collapsed', anyOpen);
+    _cardCollapsed[c.dataset.card] = anyOpen;
   });
+  if (ledgerCard) {
+    ledgerCard.classList.remove('collapsed');
+    _cardCollapsed['current-formula'] = false;
+  }
   lsSet('wpu-card-collapse', JSON.stringify(_cardCollapsed));
+  _syncFoldAuxLabel();
   checkCardCompletion();
 }
 
@@ -5014,6 +5337,7 @@ function applyCardCollapse() {
   document.querySelectorAll('.card[data-card]').forEach(card => {
     card.classList.toggle('collapsed', !!_cardCollapsed[card.dataset.card]);
   });
+  _syncFoldAuxLabel();
 }
 
 function toggleCard(card) {
@@ -5021,6 +5345,7 @@ function toggleCard(card) {
   card.classList.toggle('collapsed');
   _cardCollapsed[id] = card.classList.contains('collapsed');
   lsSet('wpu-card-collapse', JSON.stringify(_cardCollapsed));
+  _syncFoldAuxLabel();
   checkCardCompletion();
 }
 
@@ -5143,7 +5468,7 @@ async function renderPresetBtns() {
       if (p._customIdx !== undefined) {
         b.className = 'preset-pill preset-pill-custom';
         b.title = `MW:${p.mw} f:${p.f}${p.density ? ` ρ:${p.density}` : ''}`;
-        b.addEventListener('click', () => fillPreset(p));
+        b.addEventListener('click', () => fillPreset(p, b));
         const nameNode = document.createTextNode(p.name);
         const del = document.createElement('span');
         del.className = 'preset-pill-del';
@@ -5155,7 +5480,7 @@ async function renderPresetBtns() {
         b.className = 'preset-pill';
         b.title = `MW:${p.mw} f:${p.f}`;
         b.textContent = p.name;
-        b.addEventListener('click', () => fillPreset(p));
+        b.addEventListener('click', () => fillPreset(p, b));
       }
       chips.appendChild(b);
     });
@@ -5355,7 +5680,53 @@ async function importPresetJSON() {
 /* ════════════════════════════════════════════════════
    SECTION 12 — Inline-Editable Reagent Ledger
 ════════════════════════════════════════════════════ */
-function fillPreset(p) {
+function focusQuickAddReagent() {
+  const addCard = document.querySelector('#page-formula .card[data-card="add-reagent"]');
+  if (addCard && addCard.classList.contains('collapsed')) {
+    addCard.classList.remove('collapsed');
+    _cardCollapsed['add-reagent'] = false;
+    lsSet('wpu-card-collapse', JSON.stringify(_cardCollapsed));
+    _syncFoldAuxLabel();
+  }
+  addCard?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const searchEl = document.getElementById('preset-search');
+  if (searchEl) searchEl.focus();
+  else document.getElementById('add-name')?.focus();
+}
+
+function loadSampleFormula() {
+  const sample = [
+    { name: 'PTMEG-2000', type: 'polyol',  mw: 2000,   f: 2, unit: 'g',  mass: 100 },
+    { name: 'IPDI',       type: 'iso',     mw: 222.28, f: 2, unit: 'g',  mass: 33.3 },
+    { name: 'DMPA',       type: 'hydro',   mw: 134.13, f: 2, unit: 'g',  mass: 6.8 },
+    { name: 'BDO',        type: 'chain',   mw: 90.12,  f: 2, unit: 'g',  mass: 3.3 },
+    { name: 'TEA',        type: 'other',   mw: 101.19, f: 0, unit: 'mL', density: 0.726, vol: 7.06, mass: 5.13 },
+    { name: 'EDA',        type: 'amine',   mw: 60.10,  f: 0, unit: 'g',  mass: 1.5 },
+    { name: '丙酮',        type: 'solvent', mw: 58.08,  f: 0, unit: 'g',  mass: 30 },
+  ];
+  reagents = sample.map(r => ({
+    id: nextUid(),
+    name: r.name,
+    type: r.type,
+    mw: r.mw,
+    f: r.f,
+    unit: r.unit,
+    density: r.unit === 'mL' ? r.density : null,
+    vol: r.unit === 'mL' ? r.vol : null,
+    mass: r.mass,
+    actual: '',
+    actualVol: '',
+    eq: calcEqSingle(r.mass, r.mw, r.f),
+  }));
+  const noteEl = document.getElementById('exp-note');
+  if (noteEl && !noteEl.value.trim()) noteEl.value = 'PTMEG-2000/IPDI 标准示例配方';
+  renderReagents(); updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); checkCardCompletion(); autoSave();
+  toast('已载入标准 WPU 示例配方', 'success');
+}
+
+function fillPreset(p, btnEl) {
+  document.querySelectorAll('#preset-btns .preset-pill.active').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
   document.getElementById('add-name').value = p.name;
   document.getElementById('add-type').value = safeType(p.type);
   document.getElementById('add-mw').value   = p.mw;
@@ -5369,13 +5740,23 @@ function fillPreset(p) {
     const dk = Object.keys(DENSITY_MAP).find(k => p.name.toUpperCase().includes(k));
     document.getElementById('add-density').value = dk ? DENSITY_MAP[dk] : '';
   }
-  document.getElementById('add-mass').focus();
+  const addMassEl = document.getElementById('add-mass');
+  addMassEl.value = '';
+  addMassEl.focus();
 }
 
 function toggleDensityField() {
   const unit = document.getElementById('add-unit').value;
   document.getElementById('add-density-group').style.display = unit === 'mL' ? 'flex' : 'none';
   document.getElementById('add-unit-label').textContent      = unit;
+  if (unit === 'mL') {
+    const dEl = document.getElementById('add-density');
+    if (dEl && !dEl.value) {
+      const nm = (document.getElementById('add-name')?.value || '').toUpperCase();
+      const dk = Object.keys(DENSITY_MAP).find(k => nm.includes(k));
+      if (dk) dEl.value = DENSITY_MAP[dk];
+    }
+  }
 }
 
 function addReagent() {
@@ -5403,6 +5784,7 @@ function addReagent() {
     eq: calcEqSingle(mass, mw, f),
   });
 
+  document.querySelectorAll('#preset-btns .preset-pill.active').forEach(b => b.classList.remove('active'));
   ['add-name', 'add-mw', 'add-mass', 'add-density'].forEach(id => { document.getElementById(id).value = ''; });
   document.getElementById('add-f').value    = '2';
   document.getElementById('add-unit').value = 'g';
@@ -5410,6 +5792,72 @@ function addReagent() {
 
   renderReagents(); updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); autoSave();
   toast(`已添加 ${name}`, 'success');
+}
+
+function toggleReagentUnit(id) {
+  const r = reagents.find(x => String(x.id) === String(id));
+  if (!r) return;
+  if (r.unit === 'mL') {
+    r.unit = 'g';
+    r.vol = null;
+    r.actualVol = '';
+    r.density = null;
+    toast(`${r.name} 已切换为质量单位 g`, 'info');
+  } else {
+    const nm = String(r.name || '').toUpperCase();
+    const dk = Object.keys(DENSITY_MAP).find(k => nm.includes(k));
+    const dens = (r.density > 0 ? r.density : null) || DENSITY_MAP[r.name] || (dk ? DENSITY_MAP[dk] : null) || 1.0;
+    r.unit = 'mL';
+    r.density = dens;
+    r.vol = Number((r.mass / dens).toFixed(3));
+    r.actualVol = parseFloat(r.actual) > 0 ? String(Number((parseFloat(r.actual) / dens).toFixed(3))) : '';
+    toast(`${r.name} 已切换为 mL（ρ=${dens}）`, 'info');
+  }
+  renderReagents(); updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); autoSave();
+}
+
+let _editingReagentId = null;
+function openEditReagentModal(id) {
+  const r = reagents.find(x => String(x.id) === String(id));
+  if (!r) return;
+  _editingReagentId = r.id;
+  document.getElementById('er-name').value = r.name || '';
+  document.getElementById('er-type').value = safeType(r.type);
+  document.getElementById('er-unit').value = r.unit === 'mL' ? 'mL' : 'g';
+  const dGroup = document.getElementById('er-density-group');
+  if (dGroup) dGroup.style.display = r.unit === 'mL' ? 'flex' : 'none';
+  document.getElementById('er-density').value = r.density > 0 ? String(r.density) : '';
+  openModal('edit-reagent-modal');
+  setTimeout(() => { document.getElementById('er-name')?.focus(); }, 40);
+}
+
+function saveEditReagentModal() {
+  const r = reagents.find(x => String(x.id) === String(_editingReagentId));
+  if (!r) { closeModal('edit-reagent-modal'); return; }
+  const name = document.getElementById('er-name').value.trim();
+  const type = safeType(document.getElementById('er-type').value);
+  const unit = document.getElementById('er-unit').value === 'mL' ? 'mL' : 'g';
+  const dens = parseFloat(document.getElementById('er-density').value);
+  if (!name) { toast('请输入原料名称', 'error'); return; }
+  if (unit === 'mL' && (!Number.isFinite(dens) || dens <= 0)) { toast('mL 单位请填写有效密度', 'error'); return; }
+
+  r.name = name;
+  r.type = type;
+  if (unit === 'mL') {
+    r.unit = 'mL';
+    r.density = dens;
+    r.vol = Number((r.mass / dens).toFixed(3));
+    r.actualVol = parseFloat(r.actual) > 0 ? String(Number((parseFloat(r.actual) / dens).toFixed(3))) : '';
+  } else {
+    r.unit = 'g';
+    r.vol = null;
+    r.actualVol = '';
+    r.density = null;
+  }
+  r.eq = calcEqSingle(r.mass, r.mw, r.f);
+  closeModal('edit-reagent-modal');
+  renderReagents(); updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); autoSave();
+  toast(`已更新 ${name}`, 'success');
 }
 
 function removeReagent(id) {
@@ -5423,11 +5871,24 @@ function removeReagent(id) {
   renderReagents(); updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); autoSave();
 }
 
+function _formatEqBadge(r) {
+  if (r.eq !== null && Number.isFinite(r.eq)) {
+    return { text: r.eq.toFixed(3), cls: 'has', title: '' };
+  }
+  if (r.type !== 'solvent' && (!r.f || parseFloat(r.f) === 0)) {
+    return { text: 'f=0', cls: 'none', title: '官能度 f=0，不参与当量比计算；若需计入扩链当量请将 f 改为 2' };
+  }
+  return { text: '—', cls: 'none', title: '' };
+}
+
 function _syncReagentCardBadges(r) {
   const eqEl = document.getElementById(`eq-${r.id}`);
   if (eqEl) {
-    eqEl.textContent = r.eq === null ? '—' : r.eq.toFixed(3);
-    eqEl.className   = `reagent-eq-badge ${r.eq === null ? 'none' : 'has'}`;
+    const info = _formatEqBadge(r);
+    eqEl.textContent = info.text;
+    eqEl.className   = `reagent-eq-badge ${info.cls}`;
+    if (info.title) eqEl.title = info.title;
+    else eqEl.removeAttribute('title');
   }
   const amtEl = document.getElementById(`amt-${r.id}`);
   if (amtEl) {
@@ -5463,8 +5924,9 @@ function updateReagentField(id, field, val) {
 
   switch (field) {
     case 'vol_or_mass': {
-      const v = parseFloat(val);
-      if (Number.isFinite(v) && v > 0) {
+      const trimmed = String(val ?? '').trim();
+      const v = trimmed === '' ? 0 : parseFloat(trimmed);
+      if (Number.isFinite(v) && v >= 0) {
         if (r.unit === 'mL') { r.vol = v; r.mass = v * (r.density || 1); }
         else { r.mass = v; }
         r.eq = calcEqSingle(r.mass, r.mw, r.f);
@@ -5514,6 +5976,25 @@ function updateReagentField(id, field, val) {
   }
 }
 
+function _syncAllActualFromTheory() {
+  for (const r of reagents) {
+    if (r.unit === 'mL') {
+      const vol = r.vol ?? (r.density > 0 ? r.mass / r.density : 0);
+      r.actualVol = vol > 0 ? String(Number(vol.toFixed(3))) : '';
+      r.actual    = r.mass > 0 ? String(Number(r.mass.toFixed(3))) : '';
+    } else {
+      r.actual = r.mass > 0 ? String(Number(r.mass.toFixed(3))) : '';
+    }
+  }
+  const awEl = document.getElementById('sc-actual-water');
+  const sm = solidMassOf(reagents);
+  const sc = solidContent || 30;
+  if (awEl && sm > 0 && sc > 0) {
+    awEl.value = (sm * (100 - sc) / sc).toFixed(2);
+  }
+  renderReagents(); updateSummary(); updateSolidContent(solidContent); checkCardCompletion(); autoSave();
+}
+
 function fillActualFromTheory() {
   if (!reagents.length) { toast('请先添加原料', 'error'); return; }
   let filled = 0;
@@ -5532,13 +6013,30 @@ function fillActualFromTheory() {
   const awEl = document.getElementById('sc-actual-water');
   const sm = solidMassOf(reagents);
   const sc = solidContent || 30;
-  if (awEl && !awEl.value && sm > 0 && sc > 0) {
-    awEl.value = (sm * (100 - sc) / sc).toFixed(2);
+  const thWater = sm > 0 && sc > 0 ? (sm * (100 - sc) / sc) : 0;
+  if (awEl && !awEl.value && thWater > 0) {
+    awEl.value = thWater.toFixed(2);
     filled++;
   }
-  if (!filled) { toast('实际用量均已填写'); return; }
-  renderReagents(); updateSummary(); updateSolidContent(solidContent); checkCardCompletion(); autoSave();
-  toast(`已填充 ${filled} 项实际用量`, 'success');
+  if (filled > 0) {
+    renderReagents(); updateSummary(); updateSolidContent(solidContent); checkCardCompletion(); autoSave();
+    toast(`已填充 ${filled} 项实际用量`, 'success');
+    return;
+  }
+
+  const anyDiff = reagents.some(r => Math.abs((parseFloat(r.actual) || 0) - r.mass) > 1e-3) ||
+    (awEl && thWater > 0 && Math.abs((parseFloat(awEl.value) || 0) - thWater) > 0.05);
+  if (!anyDiff) {
+    toast('所有实际用量已与理论值一致');
+    return;
+  }
+  openConfirmModal('同步覆盖实际用量', '实际称量值已有记录，但与最新理论用量不一致。是否将全部实际值覆盖同步为当前理论值？', [
+    { label: '取消', cls: 'btn-secondary' },
+    { label: '同步覆盖', cls: 'btn-primary', onClick: () => {
+      _syncAllActualFromTheory();
+      toast('已将全部实际用量同步为最新理论值', 'success');
+    } },
+  ]);
 }
 
 function openScaleModal() {
@@ -5546,6 +6044,11 @@ function openScaleModal() {
   scaleMode = 'factor';
   setScaleMode('factor');
   document.getElementById('scale-input-val').value = '2';
+  const hasActual = reagents.some(r => parseFloat(r.actual) > 0) || !!document.getElementById('sc-actual-water')?.value;
+  const wrap = document.getElementById('scale-clear-actual-wrap');
+  const chk  = document.getElementById('scale-clear-actual');
+  if (wrap) wrap.style.display = hasActual ? 'flex' : 'none';
+  if (chk) chk.checked = true;
   updateScalePreview();
   openModal('scale-modal');
 }
@@ -5608,6 +6111,8 @@ function updateScalePreview() {
 function applyFormulaScale() {
   const factor = _computeScaleFactor();
   if (!factor || factor <= 0) { toast('请输入有效缩放数值', 'error'); return; }
+  const clearActual = !!document.getElementById('scale-clear-actual')?.checked &&
+    document.getElementById('scale-clear-actual-wrap')?.style.display !== 'none';
   for (const r of reagents) {
     if (r.unit === 'mL' && r.vol && r.density > 0) {
       r.vol = Math.max(0.0001, Number((r.vol * factor).toFixed(4)));
@@ -5616,7 +6121,12 @@ function applyFormulaScale() {
       r.mass = Math.max(0.0001, Number((r.mass * factor).toFixed(4)));
       if (r.unit === 'mL' && r.vol) r.vol = Math.max(0.0001, Number((r.vol * factor).toFixed(4)));
     }
+    if (clearActual) { r.actual = ''; r.actualVol = ''; }
     r.eq = calcEqSingle(r.mass, r.mw, r.f);
+  }
+  if (clearActual) {
+    const awEl = document.getElementById('sc-actual-water');
+    if (awEl) awEl.value = '';
   }
   closeModal('scale-modal');
   renderReagents(); updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); autoSave();
@@ -5631,7 +6141,14 @@ function renderReagents() {
 
   if (!reagents.length) {
     if (headEl) headEl.style.display = 'none';
-    el.innerHTML = `<div class="empty-state">${svgIcon('flask', 'ic-xl')}<div class="empty-text">暂无原料</div></div>`;
+    el.innerHTML = `<div class="empty-state">
+      ${svgIcon('flask', 'ic-xl')}
+      <div class="empty-text">当前配方暂无原料</div>
+      <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;justify-content:center;">
+        <button type="button" class="btn btn-tonal btn-sm" onclick="loadSampleFormula()">载入标准 WPU 示例配方</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="focusQuickAddReagent()">从下方预设添加</button>
+      </div>
+    </div>`;
     checkCardCompletion();
     return;
   }
@@ -5641,14 +6158,12 @@ function renderReagents() {
 
   for (const r of reagents) {
     const t = safeType(r.type);
-    const eqText  = r.eq === null ? '—' : r.eq.toFixed(3);
-    const eqClass = r.eq === null ? 'none' : 'has';
+    const eqInfo = _formatEqBadge(r);
 
     const row = document.createElement('div');
     row.className = 'reagent-row';
     row.dataset.cat = t;
 
-    // Col 1: Identity + compact subline (density / converted g / deviation)
     const idCol = document.createElement('div');
     idCol.className = 'reagent-id-col';
 
@@ -5658,11 +6173,14 @@ function renderReagents() {
     const nameEl = document.createElement('span');
     nameEl.className = 'reagent-name';
     nameEl.textContent = r.name;
-    nameEl.title = r.name;
+    nameEl.title = `${r.name}（点击修改名称或类型）`;
+    nameEl.dataset.editRid = r.id;
 
     const tagEl = document.createElement('span');
     tagEl.className = `type-tag ${TYPE_CLASS[t]}`;
     tagEl.textContent = TYPE_SHORT[t];
+    tagEl.title = '点击修改原料名称或类型';
+    tagEl.dataset.editRid = r.id;
 
     const amtPill = document.createElement('span');
     const hasAc = parseFloat(r.actual) > 0;
@@ -5732,17 +6250,27 @@ function renderReagents() {
       inp.setAttribute('aria-label', `${r.name} ${label}`);
       box.appendChild(inp);
       if (unitSuffix) {
-        const u = document.createElement('span');
-        u.className = 'unit-tag';
-        u.textContent = unitSuffix;
-        box.appendChild(u);
+        if (extra.toggleUnit) {
+          const uBtn = document.createElement('button');
+          uBtn.type = 'button';
+          uBtn.className = 'unit-toggle-btn';
+          uBtn.dataset.toggleUnitId = r.id;
+          uBtn.title = '点击切换 g / mL';
+          uBtn.textContent = unitSuffix;
+          box.appendChild(uBtn);
+        } else {
+          const u = document.createElement('span');
+          u.className = 'unit-tag';
+          u.textContent = unitSuffix;
+          box.appendChild(u);
+        }
       }
       wrap.append(lbl, box);
       return wrap;
     }
 
     const unitLbl = r.unit === 'mL' ? 'mL' : 'g';
-    const cTheory = makeCell('理论', 'vol_or_mass', r.unit === 'mL' ? (r.vol || '') : r.mass, unitLbl);
+    const cTheory = makeCell('理论', 'vol_or_mass', r.unit === 'mL' ? (r.vol ?? 0) : r.mass, unitLbl, { min: '0', toggleUnit: true });
     const cActual = makeCell('实际', 'actual_vol_or_mass', r.unit === 'mL' ? (r.actualVol || '') : (r.actual || ''), unitLbl, { placeholder: '—' });
     const cMw     = makeCell('MW', 'mw', r.mw, null);
     const cF      = makeCell('f', 'f', r.f, null, { min: '0', step: '1' });
@@ -5751,8 +6279,9 @@ function renderReagents() {
     eqCol.className = 'reagent-eq-col';
     const eqBadge = document.createElement('span');
     eqBadge.id = `eq-${r.id}`;
-    eqBadge.className = `reagent-eq-badge ${eqClass}`;
-    eqBadge.textContent = eqText;
+    eqBadge.className = `reagent-eq-badge ${eqInfo.cls}`;
+    eqBadge.textContent = eqInfo.text;
+    if (eqInfo.title) eqBadge.title = eqInfo.title;
     eqCol.appendChild(eqBadge);
 
     const delBtn = document.createElement('button');
@@ -6083,36 +6612,52 @@ async function resetProcessSteps() {
 }
 
 function deleteProcessStep(id) {
-  if (!confirm('确定删除此步骤及该步骤记录？')) return;
-  processSteps = processSteps.filter(s => s.id !== id);
-  delete stepData[id];
-  delete stepCollapsed[id];
-  renderProcessSteps();
-  checkCardCompletion();
-  autoSave();
-  toast('步骤已删除');
+  const step = processSteps.find(s => s.id === id);
+  openConfirmModal('删除工艺步骤', `确定删除步骤「${step?.title || id}」及其记录？`, [
+    { label: '取消', cls: 'btn-secondary' },
+    { label: '确认删除', cls: 'btn-danger', onClick: () => {
+      processSteps = processSteps.filter(s => s.id !== id);
+      delete stepData[id];
+      delete stepCollapsed[id];
+      renderProcessSteps();
+      checkCardCompletion();
+      autoSave();
+      toast('步骤已删除');
+    } },
+  ]);
 }
 
 async function applyStandardWpuTemplate() {
-  if (!confirm('将当前实验步骤替换为「标准 WPU 6 步工艺模板」？（s1~s6 已有记录会保留）')) return;
-  processSteps = STANDARD_WPU_STEPS.map(s => ({ ...s }));
-  await saveDefaultProcessStepsToDB(processSteps);
-  renderProcessSteps();
-  checkCardCompletion();
-  autoSave();
-  toast('已套用标准 WPU 模板', 'success');
+  const isDefaultTitles = processSteps.length === DEFAULT_PROCESS_STEPS.length &&
+    processSteps.every((s, i) => s.title === DEFAULT_PROCESS_STEPS[i].title);
+  const doApply = async () => {
+    processSteps = STANDARD_WPU_STEPS.map(s => ({ ...s }));
+    await saveDefaultProcessStepsToDB(processSteps);
+    renderProcessSteps();
+    checkCardCompletion();
+    autoSave();
+    toast('已套用标准 WPU 6 步工艺模板', 'success');
+  };
+  if (isDefaultTitles) {
+    await doApply();
+    return;
+  }
+  openConfirmModal('套用标准 WPU 模板', '将当前实验步骤标题替换为「标准 WPU 6 步工艺模板」？（s1~s6 已有记录会保留）', [
+    { label: '取消', cls: 'btn-secondary' },
+    { label: '确认套用', cls: 'btn-primary', onClick: doApply },
+  ]);
 }
 
+let _editingStepId = null;
 function editProcessStepTitle(id) {
   const step = processSteps.find(s => s.id === id);
   if (!step) return;
-  const title = prompt('步骤标题：', step.title);
-  if (title === null || !title.trim()) return;
-  const sub = prompt('步骤说明（可选）：', step.sub || '');
-  step.title = title.trim();
-  if (sub !== null) step.sub = sub.trim();
-  renderProcessSteps();
-  autoSave();
+  _editingStepId = step.id;
+  document.getElementById('step-modal-heading').innerHTML = `${svgIcon('edit')} 编辑步骤`;
+  document.getElementById('step-title-input').value = step.title || '';
+  document.getElementById('step-sub-input').value   = step.sub || '';
+  openModal('step-modal');
+  setTimeout(() => { document.getElementById('step-title-input')?.focus(); }, 40);
 }
 
 function moveProcessStep(idx, dir) {
@@ -6126,13 +6671,38 @@ function moveProcessStep(idx, dir) {
 }
 
 function openAddStepModal() {
-  const title = prompt('新步骤标题：', `步骤 ${processSteps.length + 1}`);
-  if (!title?.trim()) return;
-  const sub = prompt('步骤说明（可选）：', '') || '';
-  processSteps.push({ id: `sc_${nextUid()}`, title: title.trim(), sub: sub.trim(), catalyst: false });
-  renderProcessSteps();
-  autoSave();
-  toast('步骤已添加', 'success');
+  _editingStepId = null;
+  document.getElementById('step-modal-heading').innerHTML = `${svgIcon('plus')} 添加步骤`;
+  document.getElementById('step-title-input').value = `步骤 ${processSteps.length + 1}`;
+  document.getElementById('step-sub-input').value   = '';
+  openModal('step-modal');
+  setTimeout(() => {
+    const inp = document.getElementById('step-title-input');
+    if (inp) { inp.focus(); inp.select(); }
+  }, 40);
+}
+
+function saveStepModal() {
+  const title = document.getElementById('step-title-input').value.trim();
+  const sub   = document.getElementById('step-sub-input').value.trim();
+  if (!title) { toast('请输入步骤标题', 'error'); return; }
+  if (_editingStepId) {
+    const step = processSteps.find(s => s.id === _editingStepId);
+    if (step) { step.title = title; step.sub = sub; }
+    closeModal('step-modal');
+    renderProcessSteps();
+    autoSave();
+    toast('步骤已更新', 'success');
+  } else {
+    const newId = `sc_${nextUid()}`;
+    processSteps.push({ id: newId, title, sub, catalyst: false });
+    stepCollapsed[newId] = false;
+    closeModal('step-modal');
+    renderProcessSteps();
+    autoSave();
+    toast('步骤已添加', 'success');
+    setTimeout(() => { document.getElementById(`scard-${newId}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 40);
+  }
 }
 
 function _buildStepMetaPillsHTML(data) {
@@ -6150,9 +6720,10 @@ function renderProcessSteps() {
 
   const frag = document.createDocumentFragment();
 
+  const hasAnySavedCollapse = Object.keys(stepCollapsed).length > 0;
   processSteps.forEach((step, idx) => {
     const data      = stepData[step.id] || {};
-    const collapsed = stepCollapsed[step.id] !== undefined ? stepCollapsed[step.id] : true;
+    const collapsed = stepCollapsed[step.id] !== undefined ? stepCollapsed[step.id] : (hasAnySavedCollapse ? true : idx !== 0);
     const hasDone   = isStepDone(data);
 
     const card = document.createElement('div');
@@ -6336,10 +6907,12 @@ function buildStepBodyHTML(step, data, stepIdx) {
     const checked  = addedRids.includes(rid);
     const used     = usedBefore.has(rid);
     const amtLabel = r.unit === 'mL' ? `${((r.vol || r.mass) || 0).toFixed(2)}mL` : `${(r.mass || 0).toFixed(2)}g`;
-    return `<div class="reagent-tag${checked ? ' checked' : ''}${used ? ' used-before' : ''}" data-sid="${esc(sid)}" data-rid="${esc(rid)}">
+    const usedBadge = used ? `<span style="font-size:var(--f-xs);color:${checked ? 'var(--green)' : 'var(--text3)'};">${checked ? '(分批)' : '(已用)'}</span>` : '';
+    const usedTitle = used ? ' title="前序步骤已投料；点击可记录本步分批补加"' : '';
+    return `<div class="reagent-tag${checked ? ' checked' : ''}${used ? ' used-before' : ''}" data-sid="${esc(sid)}" data-rid="${esc(rid)}"${usedTitle}>
       <span class="tag-name">${esc(r.name)}</span>
       <span class="tag-amount">${amtLabel}</span>
-      ${used ? '<span style="font-size:10px;color:var(--text3);">(已用)</span>' : ''}
+      ${usedBadge}
       ${checked ? `<span class="tag-check">${svgIcon('check', 'ic-sm')}</span>` : ''}
     </div>`;
   }).join('');
@@ -6408,13 +6981,14 @@ function buildStepBodyHTML(step, data, stepIdx) {
 }
 
 function toggleReagentTag(sid, ridStr, tagEl) {
-  if (tagEl.classList.contains('used-before')) { toast('该原料已在前面步骤使用'); return; }
+  const isUsedBefore = tagEl.classList.contains('used-before');
   if (!stepData[sid]) stepData[sid] = {};
   if (!stepData[sid].addedReagents) stepData[sid].addedReagents = [];
 
   const arr     = stepData[sid].addedReagents.map(String);
   const checked = !arr.includes(ridStr);
   stepData[sid].addedReagents = checked ? [...arr, ridStr] : arr.filter(x => x !== ridStr);
+  if (checked && isUsedBefore) toast('已标记分批投料（前序步骤亦已使用）', 'info');
 
   updateSelectedSummary(sid);
   refreshAllReagentTags();
@@ -6457,10 +7031,12 @@ function refreshAllReagentTags() {
       const checked  = addedRids.includes(rid);
       const used     = usedBefore.has(rid);
       const amtLabel = r.unit === 'mL' ? `${((r.vol || r.mass) || 0).toFixed(2)}mL` : `${(r.mass || 0).toFixed(2)}g`;
-      return `<div class="reagent-tag${checked ? ' checked' : ''}${used ? ' used-before' : ''}" data-sid="${esc(step.id)}" data-rid="${esc(rid)}">
+      const usedBadge = used ? `<span style="font-size:var(--f-xs);color:${checked ? 'var(--green)' : 'var(--text3)'};">${checked ? '(分批)' : '(已用)'}</span>` : '';
+      const usedTitle = used ? ' title="前序步骤已投料；点击可记录本步分批补加"' : '';
+      return `<div class="reagent-tag${checked ? ' checked' : ''}${used ? ' used-before' : ''}" data-sid="${esc(step.id)}" data-rid="${esc(rid)}"${usedTitle}>
         <span class="tag-name">${esc(r.name)}</span>
         <span class="tag-amount">${amtLabel}</span>
-        ${used ? '<span style="font-size:10px;color:var(--text3);">(已用)</span>' : ''}
+        ${usedBadge}
         ${checked ? `<span class="tag-check">${svgIcon('check', 'ic-sm')}</span>` : ''}
       </div>`;
     }).join('');
@@ -6617,9 +7193,10 @@ function autoSave() {
 }
 
 function newExperiment() {
-  if (!confirm('新建实验将开启新标签页，当前数据会保留。确认继续？')) return;
-  createNewExperiment(true);
+  const exp = createNewExperiment(true);
   switchPage('formula');
+  toast(`已新建实验 ${exp.expId}`, 'success');
+  document.getElementById('exp-note')?.focus();
 }
 
 /* ════════════════════════════════════════════════════
@@ -6699,15 +7276,21 @@ function _computeMetrics(entry) {
 
 function updateRptSelect() {
   const sel = document.getElementById('rpt-select');
+  if (!sel) return;
   const cur = sel.value;
-  sel.innerHTML = '<option value="">选择实验…</option>';
+  const curExpId = document.getElementById('exp-id')?.value || '未命名';
+  sel.innerHTML = `<option value="__current__">当前工作台：${esc(curExpId)}（实时）</option>`;
   for (const h of historyData) {
     const o       = document.createElement('option');
     o.value       = h.expId;
     o.textContent = `${h.expId} · ${h.expDate || '—'} · ${h.expOperator || '—'}`;
     sel.appendChild(o);
   }
-  if (cur && historyData.some(h => h.expId === cur)) sel.value = cur;
+  if (cur === '__current__' || (cur && historyData.some(h => h.expId === cur))) {
+    sel.value = cur;
+  } else {
+    sel.value = '__current__';
+  }
 }
 
 function filterHistory() {
@@ -6747,17 +7330,19 @@ function renderDBTable(data) {
     const checked = selectedHistoryIds.has(h.expId);
     const tr      = document.createElement('tr');
     tr.dataset.expId = h.expId;
+    tr.title = '点击查看实验报告';
     tr.innerHTML = `
       <td style="text-align:center;"><input type="checkbox" class="db-row-chk" data-id="${esc(h.expId)}" ${checked ? 'checked' : ''} aria-label="选择 ${esc(h.expId)}"></td>
       <td class="num">${esc(h.expId)}</td>
       <td class="num">${esc(h.expDate || '—')}</td>
       <td>${esc(h.expOperator || '—')}</td>
-      <td style="font-size:var(--f-xs);">${esc(h.mainSystem || '—')}</td>
+      <td style="font-size:var(--f-sm);">${esc(h.mainSystem || '—')}</td>
       <td class="num ${rClass}">${esc(h.rVal || '—')}</td>
       <td class="num">${h.hsc != null && h.hsc !== '' ? esc(h.hsc) + '%' : '—'}</td>
       <td class="num">${h.solidContent != null && h.solidContent !== '' ? esc(h.solidContent) + '%' : '—'}</td>
-      <td style="font-size:var(--f-xs);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(h.expNote || '')}">${esc(h.expNote || '—')}</td>
+      <td style="font-size:var(--f-sm);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(h.expNote || '')}">${esc(h.expNote || '—')}</td>
       <td style="text-align:right;white-space:nowrap;">
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-action="report" data-id="${esc(h.expId)}" title="查看报告" aria-label="查看报告">${svgIcon('report', 'ic-sm')}</button>
         <button type="button" class="btn btn-ghost btn-icon btn-sm" data-action="edit" data-id="${esc(h.expId)}" title="加载编辑" aria-label="加载编辑">${svgIcon('edit', 'ic-sm')}</button>
         <button type="button" class="btn btn-ghost btn-icon btn-sm" data-action="dup"  data-id="${esc(h.expId)}" title="复制为新实验" aria-label="复制为新实验">${svgIcon('copy', 'ic-sm')}</button>
         <button type="button" class="btn btn-ghost btn-icon btn-sm row-del" data-action="del" data-id="${esc(h.expId)}" title="删除" aria-label="删除">${svgIcon('trash', 'ic-sm')}</button>
@@ -6931,29 +7516,15 @@ async function viewReport(expId) {
 
 function loadReportFromSelect() {
   const id = document.getElementById('rpt-select').value;
-  if (id) viewReport(id);
+  if (id === '__current__') {
+    selectedReport = null;
+    renderReport(getState());
+  } else if (id) {
+    viewReport(id);
+  }
 }
 
-async function loadFromHistory(expId) {
-  const entry = historyData.find(h => h.expId === expId);
-  if (!entry) { toast('记录未找到', 'error'); return; }
-  _cancelAutoSave();
-  saveCurrentExperiment();
-
-  let finalId = expId;
-  const existing = experiments.find(e => e.expId === expId);
-  if (existing) {
-    const keep = confirm(`实验编号 ${expId} 已打开！\n确定 = 保留当前标签，以新编号加载\n取消 = 替换已打开标签`);
-    if (keep) {
-      const now  = new Date();
-      const base = `${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
-      let c = experiments.length + 1;
-      do { finalId = `${base}-${String(c++).padStart(2, '0')}`; } while (experiments.find(e => e.expId === finalId));
-    } else {
-      experiments = experiments.filter(e => e.expId !== expId);
-    }
-  }
-
+function _instantiateHistoryTab(entry, finalId) {
   const now = new Date();
   const newExp = {
     id: `exp_${nextUid()}`,
@@ -6970,7 +7541,6 @@ async function loadFromHistory(expId) {
     createdAt:   now.toISOString(),
     updatedAt:   now.toISOString(),
   };
-
   experiments.push(newExp);
   persistExperiments();
   switchToExperiment(newExp.id);
@@ -6978,8 +7548,50 @@ async function loadFromHistory(expId) {
   toast(`已加载 ${finalId}`, 'success');
 }
 
+async function loadFromHistory(expId) {
+  const entry = historyData.find(h => h.expId === expId);
+  if (!entry) { toast('记录未找到', 'error'); return; }
+  _cancelAutoSave();
+  saveCurrentExperiment();
+
+  const existing = experiments.find(e => e.expId === expId);
+  if (existing) {
+    const titleEl = document.getElementById('conflict-modal-title');
+    if (titleEl) titleEl.innerHTML = `${svgIcon('info')} 实验 ${esc(expId)} 已在工作台打开`;
+    const switchBtn = document.getElementById('conflict-switch-btn');
+    const cloneBtn  = document.getElementById('conflict-clone-btn');
+    const overBtn   = document.getElementById('conflict-overwrite-btn');
+    if (switchBtn) switchBtn.onclick = () => {
+      closeModal('load-conflict-modal');
+      switchToExperiment(existing.id);
+      switchPage('formula');
+    };
+    if (cloneBtn) cloneBtn.onclick = () => {
+      closeModal('load-conflict-modal');
+      const now  = new Date();
+      const base = `${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+      let c = experiments.length + 1, finalId = expId;
+      do { finalId = `${base}-${String(c++).padStart(2, '0')}`; } while (experiments.find(e => e.expId === finalId));
+      _instantiateHistoryTab(entry, finalId);
+    };
+    if (overBtn) overBtn.onclick = () => {
+      closeModal('load-conflict-modal');
+      experiments = experiments.filter(e => e.expId !== expId);
+      _instantiateHistoryTab(entry, expId);
+    };
+    openModal('load-conflict-modal');
+    return;
+  }
+
+  _instantiateHistoryTab(entry, expId);
+}
+
 function loadReportToEditor() {
-  if (!selectedReport) { toast('请先选择实验', 'error'); return; }
+  const selVal = document.getElementById('rpt-select')?.value;
+  if (selVal === '__current__' || !selectedReport) {
+    switchPage('formula');
+    return;
+  }
   loadFromHistory(selectedReport.expId);
 }
 
@@ -7263,8 +7875,9 @@ function buildMarkdownReport(entry) {
   return lines.join('\n');
 }
 
-async function copyReportMarkdown(entry = selectedReport) {
-  const target = entry || getState();
+async function copyReportMarkdown(entry) {
+  const selVal = document.getElementById('rpt-select')?.value;
+  const target = entry || (selVal && selVal !== '__current__' && selectedReport ? selectedReport : getState());
   const md = buildMarkdownReport(target);
   try {
     await navigator.clipboard.writeText(md);
@@ -7708,8 +8321,9 @@ function doExport(type) {
 }
 
 async function exportCurrentPDF() {
-  if (!selectedReport) { toast('请先选择实验', 'error'); return; }
-  await exportPDF(selectedReport, false);
+  const selVal = document.getElementById('rpt-select')?.value;
+  const target = (selVal && selVal !== '__current__' && selectedReport) ? selectedReport : getState();
+  await exportPDF(target, false);
 }
 
 async function exportPDF(targetState = null, saveToHist = true) {
@@ -7892,6 +8506,28 @@ async function exportPDF(targetState = null, saveToHist = true) {
 function openModal(id)  { document.getElementById(id)?.classList.add('open'); }
 function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
 
+function openConfirmModal(title, msg, buttons = []) {
+  const tEl = document.getElementById('confirm-modal-title');
+  const mEl = document.getElementById('confirm-modal-msg');
+  const aEl = document.getElementById('confirm-modal-actions');
+  if (!tEl || !mEl || !aEl) return;
+  tEl.innerHTML = `${svgIcon('alert')} ${esc(title)}`;
+  mEl.textContent = msg;
+  aEl.innerHTML = '';
+  buttons.forEach(cfg => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `btn ${cfg.cls || 'btn-secondary'}`;
+    b.textContent = cfg.label;
+    b.addEventListener('click', () => {
+      closeModal('confirm-modal');
+      if (typeof cfg.onClick === 'function') cfg.onClick();
+    });
+    aEl.appendChild(b);
+  });
+  openModal('confirm-modal');
+}
+
 let _toastTimer;
 function toast(msg, type = '') {
   const el       = document.getElementById('toast');
@@ -7933,14 +8569,15 @@ function _costMassOf(r) {
 
 function renderCostPage() {
   const wrap      = document.getElementById('cost-table-wrap');
+  const bannerEl  = document.getElementById('cost-mode-banner');
   const summaryEl = document.getElementById('cost-summary');
   const emptySum  = document.getElementById('cost-summary-empty');
   const barWrap   = document.getElementById('cost-bar-wrap');
 
-  // Always render presets even if current formula has 0 reagents
   renderCostPresets();
 
   if (!reagents.length) {
+    if (bannerEl) bannerEl.innerHTML = '';
     wrap.innerHTML = `<div class="empty-state">${svgIcon('cost', 'ic-xl')}<div class="empty-text">暂无配方原料</div></div>`;
     if (summaryEl) summaryEl.style.display = 'none';
     if (emptySum) emptySum.style.display = '';
@@ -7955,10 +8592,14 @@ function renderCostPage() {
     const price = priceMap[r.name] || 0;
     const m     = _costMassOf(r);
     const sub   = price > 0 ? (m * price / 1e6) : 0;
+    const hasAc = parseFloat(r.actual) > 0;
+    const modeTag = costMode === 'actual'
+      ? (hasAc ? ' <span class="type-tag type-chain">实</span>' : ' <span class="type-tag type-iso" title="未填实际称量，暂按理论值计">按理</span>')
+      : '';
     html += `<tr data-cost-row-id="${esc(String(r.id))}" data-cat="${t}">
       <td><strong>${esc(r.name)}</strong></td>
       <td><span class="type-badge ${TYPE_CLASS[t]}">${esc(TYPE_SHORT[t])}</span></td>
-      <td class="price-tag">${fmt(m)} g</td>
+      <td class="price-tag">${fmt(m)} g${modeTag}</td>
       <td><input type="number" data-cost-name="${esc(r.name)}" value="${price || ''}" placeholder="元/吨" min="0" step="1"></td>
       <td class="cost-subtotal" data-cost-sub="${esc(String(r.id))}" style="color:${sub > 0 ? 'var(--green)' : 'var(--text3)'}">${sub > 0 ? '¥' + sub.toFixed(4) : '—'}</td>
       <td class="price-tag" style="text-align:right;" data-cost-share="${esc(String(r.id))}">—</td>
@@ -8063,6 +8704,27 @@ function updateCostCalc() {
   set('cost-emulsion-mass', emulsionMass > 0 ? emulsionMass.toFixed(2) : '—');
   set('cost-per-kg-emulsion', (totalCost > 0 && emulsionMass > 0) ? '¥' + (totalCost / emulsionMass * 1000).toFixed(2) : '—');
   set('cost-per-kg-solid', (totalCost > 0 && solidMass > 0) ? '¥' + (totalCost / solidMass * 1000).toFixed(2) : '—');
+
+  const bannerEl = document.getElementById('cost-mode-banner');
+  if (bannerEl) {
+    const banners = [];
+    if (reagents.length > 0 && totalCost === 0) {
+      banners.push(`<div class="formula-alert info" style="align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="display:inline-flex;align-items:center;gap:6px;">${svgIcon('info', 'ic-sm')} 尚未录入原料单价</span>
+        <button type="button" class="btn btn-tonal btn-sm" onclick="loadCostPreset('参考中价 (2026.04)')">一键载入 2026 参考中价</button>
+      </div>`);
+    }
+    if (costMode === 'actual' && reagents.length > 0) {
+      const actualCount = reagents.filter(r => parseFloat(r.actual) > 0).length;
+      if (actualCount === 0) {
+        banners.push(`<div class="formula-alert warn" style="align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;">${svgIcon('alert', 'ic-sm')} 当前配方尚未录入实际称量值，以下暂按理论用量折算</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="switchPage('formula')">前往配方录入</button>
+        </div>`);
+      }
+    }
+    bannerEl.innerHTML = banners.join('');
+  }
 }
 
 async function saveCostPreset() {
@@ -8192,18 +8854,18 @@ function _clearSweepDisplay(msg = '请先在配方页添加参与反应的原料
   const canvas = document.getElementById('heatmap-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  const CW = 488, CH = 380;
+  const CW = 502, CH = 388;
   canvas.width = CW * 2;
   canvas.height = CH * 2;
   canvas.style.width = '100%';
-  canvas.style.maxWidth = '580px';
+  canvas.style.maxWidth = '600px';
   canvas.style.height = 'auto';
   ctx.setTransform(2, 0, 0, 2, 0, 0);
   const cs = getComputedStyle(document.documentElement);
   ctx.fillStyle = cs.getPropertyValue('--surface').trim() || '#ffffff';
   ctx.fillRect(0, 0, CW, CH);
   ctx.fillStyle = cs.getPropertyValue('--text3').trim() || '#7c808c';
-  ctx.font = '12px Noto Sans SC, sans-serif';
+  ctx.font = '13px Noto Sans SC, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(msg, CW / 2, CH / 2);
@@ -8415,15 +9077,15 @@ function drawHeatmap() {
   const [loA, hiA] = _getSafeBounds('sweep-lo-a', 'sweep-hi-a', Math.max(0.01, rA.mass * 0.1), Math.max(1, rA.mass * 2));
   const [loB, hiB] = rB ? _getSafeBounds('sweep-lo-b', 'sweep-hi-b', Math.max(0.01, rB.mass * 0.1), Math.max(1, rB.mass * 2)) : [0, 1];
 
-  const ML = 58, MR = 70, MT = 16, MB = 44;
-  const GW = 360, GH = rB ? 320 : 84;
+  const ML = 64, MR = 78, MT = 18, MB = 50;
+  const GW = 360, GH = rB ? 320 : 88;
   const CW = ML + GW + MR;
   const CH = MT + GH + MB;
 
   canvas.width  = CW * 2;
   canvas.height = CH * 2;
   canvas.style.width    = '100%';
-  canvas.style.maxWidth = '580px';
+  canvas.style.maxWidth = '600px';
   canvas.style.height   = 'auto';
 
   const baseCanvas = document.createElement('canvas');
@@ -8549,7 +9211,7 @@ function drawHeatmap() {
   bctx.strokeStyle  = borderColor;
   bctx.lineWidth    = 0.5;
   const ticks = 5;
-  bctx.font = '10px IBM Plex Mono, monospace';
+  bctx.font = '12px IBM Plex Mono, monospace';
   bctx.fillStyle = textColor;
   bctx.textAlign = 'center';
   bctx.textBaseline = 'top';
@@ -8557,7 +9219,7 @@ function drawHeatmap() {
     const x   = ML + GW * i / ticks;
     const val = loA + (hiA - loA) * i / ticks;
     bctx.beginPath(); bctx.moveTo(x, MT); bctx.lineTo(x, MT + GH); bctx.stroke();
-    bctx.fillText(val.toFixed(1), x, MT + GH + 4);
+    bctx.fillText(val.toFixed(1), x, MT + GH + 5);
   }
   bctx.textAlign = 'right';
   bctx.textBaseline = 'middle';
@@ -8565,24 +9227,24 @@ function drawHeatmap() {
     const y   = MT + GH * i / ticks;
     const val = rB ? (hiB - (hiB - loB) * i / ticks) : 0;
     bctx.beginPath(); bctx.moveTo(ML, y); bctx.lineTo(ML + GW, y); bctx.stroke();
-    if (rB) bctx.fillText(val.toFixed(1), ML - 4, y);
+    if (rB) bctx.fillText(val.toFixed(1), ML - 6, y);
   }
 
   bctx.fillStyle = cs.getPropertyValue('--text2').trim() || '#4b4e57';
-  bctx.font = '11px Noto Sans SC, sans-serif';
+  bctx.font = '13px Noto Sans SC, sans-serif';
   bctx.textAlign = 'center';
   bctx.textBaseline = 'top';
-  bctx.fillText(rA.name + ' (g)', ML + GW / 2, MT + GH + 22);
+  bctx.fillText(rA.name + ' (g)', ML + GW / 2, MT + GH + 25);
   if (rB) {
     bctx.save();
-    bctx.translate(12, MT + GH / 2);
+    bctx.translate(14, MT + GH / 2);
     bctx.rotate(-Math.PI / 2);
     bctx.textBaseline = 'middle';
     bctx.fillText(rB.name + ' (g)', 0, 0);
     bctx.restore();
   }
 
-  const cbX = ML + GW + 12, cbW = 14, cbY = MT, cbH = GH;
+  const cbX = ML + GW + 14, cbW = 14, cbY = MT, cbH = GH;
   for (let i = 0; i < cbH; i++) {
     const t = 1 - i / Math.max(1, cbH - 1);
     const [r, g, b] = metricToColor(minV + (maxV - minV) * t, minV, maxV);
@@ -8593,14 +9255,14 @@ function drawHeatmap() {
   bctx.lineWidth = 1;
   bctx.strokeRect(cbX, cbY, cbW, cbH);
   bctx.fillStyle = textColor;
-  bctx.font = '9px IBM Plex Mono, monospace';
+  bctx.font = '11.5px IBM Plex Mono, monospace';
   bctx.textAlign = 'left';
   bctx.textBaseline = 'top';
-  bctx.fillText(maxV.toFixed(2), cbX + cbW + 3, cbY);
+  bctx.fillText(maxV.toFixed(2), cbX + cbW + 4, cbY);
   bctx.textBaseline = 'bottom';
-  bctx.fillText(minV.toFixed(2), cbX + cbW + 3, cbY + cbH);
+  bctx.fillText(minV.toFixed(2), cbX + cbW + 4, cbY + cbH);
   bctx.textBaseline = 'middle';
-  bctx.fillText(((minV + maxV) / 2).toFixed(2), cbX + cbW + 3, cbY + cbH / 2);
+  bctx.fillText(((minV + maxV) / 2).toFixed(2), cbX + cbW + 4, cbY + cbH / 2);
 
   document.getElementById('heatmap-lo-label').textContent = minV.toFixed(2);
   document.getElementById('heatmap-hi-label').textContent = maxV.toFixed(2);
@@ -8660,7 +9322,7 @@ function drawParamScanHeatmap(ctx, canvas) {
   const [loA, hiA] = _getSafeBounds('sweep-lo-a', 'sweep-hi-a', Math.max(0.01, rA.mass * 0.1), Math.max(1, rA.mass * 2));
   const [loB, hiB] = _getSafeBounds('sweep-lo-b', 'sweep-hi-b', Math.max(0.01, rB.mass * 0.1), Math.max(1, rB.mass * 2));
 
-  const ML = 58, MR = 72, MT = 16, MB = 44;
+  const ML = 64, MR = 80, MT = 18, MB = 50;
   const GW = 340, GH = 320;
   const CW = ML + GW + MR;
   const CH = MT + GH + MB;
@@ -8668,7 +9330,7 @@ function drawParamScanHeatmap(ctx, canvas) {
   canvas.width  = CW * 2;
   canvas.height = CH * 2;
   canvas.style.width    = '100%';
-  canvas.style.maxWidth = '560px';
+  canvas.style.maxWidth = '580px';
   canvas.style.height   = 'auto';
 
   const baseCanvas = document.createElement('canvas');
@@ -8813,7 +9475,7 @@ function drawParamScanHeatmap(ctx, canvas) {
   bctx.strokeStyle  = borderColor;
   bctx.lineWidth    = 0.5;
   const ticks = 5;
-  bctx.font = '10px IBM Plex Mono, monospace';
+  bctx.font = '12px IBM Plex Mono, monospace';
   bctx.fillStyle = textColor;
 
   bctx.textAlign = 'center';
@@ -8822,7 +9484,7 @@ function drawParamScanHeatmap(ctx, canvas) {
     const x   = ML + GW * i / ticks;
     const val = xLo + (xHi - xLo) * i / ticks;
     bctx.beginPath(); bctx.moveTo(x, MT); bctx.lineTo(x, MT + GH); bctx.stroke();
-    bctx.fillText(xAxis === 'r' ? val.toFixed(2) : val.toFixed(1), x, MT + GH + 4);
+    bctx.fillText(xAxis === 'r' ? val.toFixed(2) : val.toFixed(1), x, MT + GH + 5);
   }
 
   bctx.textAlign = 'right';
@@ -8831,24 +9493,24 @@ function drawParamScanHeatmap(ctx, canvas) {
     const y   = MT + GH * i / ticks;
     const val = yHi - (yHi - yLo) * i / ticks;
     bctx.beginPath(); bctx.moveTo(ML, y); bctx.lineTo(ML + GW, y); bctx.stroke();
-    bctx.fillText(yAxis === 'r' ? val.toFixed(2) : val.toFixed(1), ML - 4, y);
+    bctx.fillText(yAxis === 'r' ? val.toFixed(2) : val.toFixed(1), ML - 6, y);
   }
 
   const paramNameX = xAxis === 'r' ? 'R 值' : xAxis === 'hsc' ? 'HSC (%)' : '亲水 (%)';
   const paramNameY = yAxis === 'r' ? 'R 值' : yAxis === 'hsc' ? 'HSC (%)' : '亲水 (%)';
   bctx.fillStyle = cs.getPropertyValue('--text2').trim() || '#4b4e57';
-  bctx.font = '11px Noto Sans SC, sans-serif';
+  bctx.font = '13px Noto Sans SC, sans-serif';
   bctx.textAlign = 'center';
   bctx.textBaseline = 'top';
-  bctx.fillText(paramNameX, ML + GW / 2, MT + GH + 22);
+  bctx.fillText(paramNameX, ML + GW / 2, MT + GH + 25);
   bctx.save();
-  bctx.translate(12, MT + GH / 2);
+  bctx.translate(14, MT + GH / 2);
   bctx.rotate(-Math.PI / 2);
   bctx.textBaseline = 'middle';
   bctx.fillText(paramNameY, 0, 0);
   bctx.restore();
 
-  const cbX = ML + GW + 12, cbW = 14, cbY = MT, cbH = GH;
+  const cbX = ML + GW + 14, cbW = 14, cbY = MT, cbH = GH;
   for (let i = 0; i < cbH; i++) {
     const t = 1 - i / (cbH - 1);
     const [r, g, b] = metricToColor(minV + (maxV - minV) * t, minV, maxV);
@@ -8860,14 +9522,14 @@ function drawParamScanHeatmap(ctx, canvas) {
   bctx.strokeRect(cbX, cbY, cbW, cbH);
 
   bctx.fillStyle = textColor;
-  bctx.font = '9px IBM Plex Mono, monospace';
+  bctx.font = '11.5px IBM Plex Mono, monospace';
   bctx.textAlign = 'left';
   bctx.textBaseline = 'top';
-  bctx.fillText(maxV.toFixed(2) + 'g', cbX + cbW + 3, cbY);
+  bctx.fillText(maxV.toFixed(1) + 'g', cbX + cbW + 4, cbY);
   bctx.textBaseline = 'bottom';
-  bctx.fillText(minV.toFixed(2) + 'g', cbX + cbW + 3, cbY + cbH);
+  bctx.fillText(minV.toFixed(1) + 'g', cbX + cbW + 4, cbY + cbH);
   bctx.textBaseline = 'middle';
-  bctx.fillText(((minV + maxV) / 2).toFixed(2) + 'g', cbX + cbW + 3, cbY + cbH / 2);
+  bctx.fillText(((minV + maxV) / 2).toFixed(1) + 'g', cbX + cbW + 4, cbY + cbH / 2);
 
   document.getElementById('heatmap-lo-label').textContent = minV.toFixed(2) + 'g';
   document.getElementById('heatmap-hi-label').textContent = maxV.toFixed(2) + 'g';
@@ -8925,6 +9587,7 @@ function drawHeatmapCrosshair() {
 }
 
 function exportHeatmapPNG() {
+  if (sweepMode === 'auto') return;
   const canvas = document.getElementById('heatmap-canvas');
   if (!canvas || !sweepCache) { toast('请先生成热力图', 'error'); return; }
   const expId = (document.getElementById('exp-id')?.value || 'wpu').replace(/[/\\:*?"<>|]/g, '-');
@@ -9017,6 +9680,7 @@ function handleHeatmapInteraction(clientX, clientY, isTap) {
 }
 
 function applySweepResult() {
+  if (sweepMode === 'auto') return;
   const { rA, rB } = _getSweepSelectedPair();
   const massA = parseFloat(document.getElementById('sweep-slider-a').value);
   const massB = parseFloat(document.getElementById('sweep-slider-b').value);
@@ -9866,8 +10530,9 @@ function _windowViolation(c, win) {
     if (c.hydroPct < lo) { const d = (lo - c.hydroPct) / span; v += d * d; }
     else if (c.hydroPct > hi) { const d = (c.hydroPct - hi) / span; v += d * d; }
   }
-  if (win.mass) {
-    const [lo, hi] = win.mass, span = Math.max(hi - lo, Math.max(0.05 * hi, 1.0));
+  const mRange = win.mass || win._implicitMass;
+  if (mRange) {
+    const [lo, hi] = mRange, span = Math.max(hi - lo, Math.max(0.05 * hi, 1.0));
     if (c.solid < lo) { const d = (lo - c.solid) / span; v += d * d; }
     else if (c.solid > hi) { const d = (c.solid - hi) / span; v += d * d; }
   }
@@ -9992,10 +10657,30 @@ function solveAutoWindow(reagentList, freeIdSet, boundsById, win, objective, aut
     targetSamples.push(makeTarget(Array.from({ length: kDim }, (_, d) => _halton(s, primes[d]))));
   }
 
+  let curFreeSolid = 0, minFreeSolid = 0, maxFreeSolid = 0;
+  for (let j = 0; j < n; j++) {
+    curFreeSolid += model.vars[j].dSolid * x0[j];
+    minFreeSolid += model.vars[j].dSolid * lo[j];
+    maxFreeSolid += model.vars[j].dSolid * hi[j];
+  }
+  const curTotalSolid = model.base.solid + curFreeSolid;
+  const minTotalSolid = model.base.solid + minFreeSolid;
+  const maxTotalSolid = model.base.solid + maxFreeSolid;
+
+  let autoMassBand = null;
+  if (!win.mass && curTotalSolid > 1e-6) {
+    const bLo = Math.max(model.base.solid + 1e-3, curTotalSolid * 0.85);
+    const bHi = curTotalSolid * 1.15;
+    if (bLo <= maxTotalSolid && bHi >= minTotalSolid) {
+      autoMassBand = [bLo, bHi];
+    }
+  }
+  const effWin = autoMassBand ? { ...win, _implicitMass: autoMassBand } : win;
+
   const pool = [];
   const evalAndPush = (xVec, tag) => {
     const xC = Float64Array.from(xVec, (val, j) => Math.max(lo[j], Math.min(hi[j], val)));
-    const ev = _windowObj(model, xC, x0, win, effObjective);
+    const ev = _windowObj(model, xC, x0, effWin, effObjective);
     pool.push({
       x: xC, c: ev.c, viol: ev.viol, primary: ev.primary, score: ev.score,
       feasible: ev.viol <= 1e-8, tag,
@@ -10004,14 +10689,12 @@ function solveAutoWindow(reagentList, freeIdSet, boundsById, win, objective, aut
 
   evalAndPush(x0, 'current');
 
-  const isHomogeneous = !win.mass && model.base.solid < 1e-12;
-  let curSolid = 0;
-  for (let j = 0; j < n; j++) curSolid += model.vars[j].dSolid * x0[j];
-  const mRef = curSolid > 1e-6 ? curSolid : 100;
+  const anchorScale = !win.mass && (model.base.solid < 1e-12 || activeKeys.length < n);
+  const mAnchor = Math.max(minTotalSolid + 1e-3, Math.min(maxTotalSolid - 1e-3, curTotalSolid > 1e-6 ? curTotalSolid : 100));
 
   for (let s = 0; s < targetSamples.length; s++) {
     const t = targetSamples[s];
-    const tryT = isHomogeneous ? { ...t, mass: mRef } : t;
+    const tryT = anchorScale ? { ...t, mass: mAnchor } : t;
     const sys = _buildLinearSystem(model, tryT);
     const res = _solveLinearExactOrBox(sys.rows, sys.rhs, lo, hi, x0);
     if (res.exact) {
@@ -10030,7 +10713,7 @@ function solveAutoWindow(reagentList, freeIdSet, boundsById, win, objective, aut
     if (seeds.length >= 6) break;
     if (seeds.every(s => _candDistance(item, s, win) > 0.05)) seeds.push(item);
   }
-  const scoreFn = x => _windowObj(model, x, x0, win, effObjective).score;
+  const scoreFn = x => _windowObj(model, x, x0, effWin, effObjective).score;
   for (const seed of seeds) {
     const opt = _nelderMeadBounded(scoreFn, seed.x, lo, hi, 320);
     evalAndPush(opt.x, 'refined');
@@ -10194,6 +10877,19 @@ function setAutoSolverSubMode(sub) {
     );
     renderAutoSolverReagents();
   }
+  if (autoSolverState.lastResult && reagents.length > 0) {
+    runAutoSolver();
+  } else {
+    autoSolverState.lastResult = null;
+    const statusBar = document.getElementById('auto-status-bar');
+    const diagBox   = document.getElementById('auto-diag-box');
+    const candList  = document.getElementById('auto-candidates-list');
+    if (statusBar) statusBar.style.display = 'none';
+    if (diagBox)   diagBox.innerHTML = '';
+    if (candList) {
+      candList.innerHTML = `<div class="empty-state" style="padding:48px 16px;">${svgIcon('target', 'ic-xl')}<div class="empty-text">设置目标参数与可变原料后点击求解</div></div>`;
+    }
+  }
 }
 
 function renderAutoSolverReagents() {
@@ -10323,9 +11019,13 @@ function renderAutoSolverResults(res, subMode, targetsOrWin) {
   statusBar.innerHTML = `<span class="auto-status-pill ${pillCls}">${esc(pillTxt)}</span><span class="auto-timing num">${res.elapsedMs.toFixed(1)} ms${esc(teaTxt)}</span>`;
   statusBar.style.display = 'flex';
 
-  diagBox.innerHTML = (res.diagnostics || []).map(msg =>
-    `<div class="formula-alert ${res.ok ? 'warn' : 'bad'}">${svgIcon(res.ok ? 'alert' : 'info', 'ic-sm')}<span>${esc(msg)}</span></div>`
-  ).join('');
+  diagBox.innerHTML = (res.diagnostics || []).map(msg => {
+    const isPriceDiag = msg.includes('未设置单价') || msg.includes('尚未设置单价');
+    const actionBtn = isPriceDiag
+      ? ` <button type="button" class="btn btn-tonal btn-sm" style="margin-left:auto;flex-shrink:0;" onclick="loadMidPricesAndRerunSolver()">载入 2026 参考中价并重算</button>`
+      : '';
+    return `<div class="formula-alert ${res.ok ? 'warn' : 'bad'}" style="align-items:center;flex-wrap:wrap;gap:8px;">${svgIcon(res.ok ? 'alert' : 'info', 'ic-sm')}<span style="flex:1;min-width:180px;">${esc(msg)}</span>${actionBtn}</div>`;
+  }).join('');
 
   if (!res.candidates || !res.candidates.length) {
     candList.innerHTML = `<div class="empty-state" style="padding:36px 16px;">${svgIcon('alert', 'ic-xl')}<div class="empty-text">暂无候选方案，请调整目标或可变原料</div></div>`;
@@ -10430,6 +11130,15 @@ function renderAutoSolverResults(res, subMode, targetsOrWin) {
   }).join('');
 }
 
+async function loadMidPricesAndRerunSolver() {
+  if (BUILTIN_PRICE_PRESETS['参考中价 (2026.04)']) {
+    priceMap = { ...BUILTIN_PRICE_PRESETS['参考中价 (2026.04)'] };
+    await savePrices();
+    toast('已载入参考中价并重新寻优', 'success');
+    runAutoSolver();
+  }
+}
+
 function applyAutoSolverCandidate(cand) {
   if (!cand || !cand.massesById) return;
   _applyMassMapToReagentList(reagents, cand.massesById);
@@ -10440,6 +11149,16 @@ function applyAutoSolverCandidate(cand) {
   refreshAllReagentTags();
   checkCardCompletion();
   autoSave();
+  // Sync Sweep reagent dropdown mass labels while preserving selection
+  ['sweep-reagent-a', 'sweep-reagent-b'].forEach(selId => {
+    const sel = document.getElementById(selId);
+    if (!sel) return;
+    Array.from(sel.options).forEach(opt => {
+      if (!opt.value) return;
+      const r = reagents.find(x => String(x.id) === opt.value);
+      if (r) opt.textContent = `${r.name} (${fmt(r.mass)}g)`;
+    });
+  });
   const th = calcEquiv(reagents, false);
   const curREl = document.getElementById('auto-cur-r');
   if (curREl) curREl.textContent = th.rVal > 0 ? `现 ${th.rVal.toFixed(2)}` : '';
@@ -10513,7 +11232,7 @@ function locateCandidateOnHeatmap(cand) {
   selB.value = pickB ? String(pickB.r.id) : '';
 
   const setAxis = (which, cur, target) => {
-    const lo = Math.max(0.01, Math.min(cur, target) * 0.5);
+    const lo = Math.max(0, Math.min(cur, target) * 0.5);
     const hi = Math.max(lo + 1, Math.max(cur, target) * 1.5);
     document.getElementById(`sweep-lo-${which}`).value = lo.toFixed(1);
     document.getElementById(`sweep-hi-${which}`).value = hi.toFixed(1);
