@@ -36,6 +36,14 @@
   --accent-dim:   rgba(29, 78, 216, 0.08);
   --accent-line:  rgba(29, 78, 216, 0.28);
 
+  /* High-Contrast Solid Fills (WCAG AA >= 4.5:1 with #fff ink) */
+  --solid-accent:       #1d4ed8;
+  --solid-accent-hover: #1e40af;
+  --solid-green:        #15803d;
+  --solid-cyan:         #0e7490;
+  --solid-amber:        #b45309;
+  --solid-red:          #b91c1c;
+
   /* Calibrated Semantic States */
   --green:        #15803d;
   --green-dim:    rgba(21, 128, 61, 0.08);
@@ -112,6 +120,13 @@
   --accent2:      #93c5fd;
   --accent-dim:   rgba(96, 165, 250, 0.12);
   --accent-line:  rgba(96, 165, 250, 0.30);
+
+  --solid-accent:       #2563eb;
+  --solid-accent-hover: #1d4ed8;
+  --solid-green:        #15803d;
+  --solid-cyan:         #0e7490;
+  --solid-amber:        #b45309;
+  --solid-red:          #b91c1c;
 
   --green:        #34d399;
   --green-dim:    rgba(52, 211, 153, 0.12);
@@ -542,6 +557,7 @@ input[type=time],
   gap: 6px;
   flex: 1;
   min-width: 0;
+  white-space: nowrap;
 }
 .card-chevron {
   color: var(--text3);
@@ -591,23 +607,23 @@ input[type=time],
 }
 .btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
-.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-.btn-primary:hover:not(:disabled) { background: var(--accent2); border-color: var(--accent2); }
+.btn-primary { background: var(--solid-accent); color: #fff; border-color: var(--solid-accent); }
+.btn-primary:hover:not(:disabled) { background: var(--solid-accent-hover); border-color: var(--solid-accent-hover); }
 
 .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border2); }
 .btn-secondary:hover:not(:disabled) { background: var(--bg2); }
 
 .btn-green { background: var(--green-dim); color: var(--green); border-color: var(--green-line); }
-.btn-green:hover:not(:disabled) { background: var(--green); color: #fff; border-color: var(--green); }
+.btn-green:hover:not(:disabled) { background: var(--solid-green); color: #fff; border-color: var(--solid-green); }
 
 .btn-cyan { background: var(--cyan-dim); color: var(--cyan); border-color: var(--cyan-line); }
-.btn-cyan:hover:not(:disabled) { background: var(--cyan); color: #fff; border-color: var(--cyan); }
+.btn-cyan:hover:not(:disabled) { background: var(--solid-cyan); color: #fff; border-color: var(--solid-cyan); }
 
 .btn-amber { background: var(--amber-dim); color: var(--amber); border-color: var(--amber-line); }
-.btn-amber:hover:not(:disabled) { background: var(--amber); color: #fff; border-color: var(--amber); }
+.btn-amber:hover:not(:disabled) { background: var(--solid-amber); color: #fff; border-color: var(--solid-amber); }
 
 .btn-danger { background: var(--red-dim); color: var(--red); border-color: var(--red-line); }
-.btn-danger:hover:not(:disabled) { background: var(--red); color: #fff; border-color: var(--red); }
+.btn-danger:hover:not(:disabled) { background: var(--solid-red); color: #fff; border-color: var(--solid-red); }
 
 .btn-ghost { background: transparent; color: var(--text2); border-color: transparent; }
 .btn-ghost:hover:not(:disabled) { background: var(--bg3); color: var(--text); }
@@ -902,11 +918,12 @@ input.inRequired, textarea.inRequired, select.inRequired {
   align-items: end;
 }
 .add-inline-grid .form-group { gap: 3px; }
-.preset-header-search {
+input.preset-header-search {
   width: 190px;
-  height: 24px !important;
-  font-size: var(--f-xs) !important;
-  padding: 0 8px !important;
+  flex: 0 0 190px;
+  height: 24px;
+  font-size: var(--f-xs);
+  padding: 0 8px;
 }
 
 .preset-matrix { display: flex; flex-direction: column; gap: 6px; }
@@ -1196,8 +1213,8 @@ input.inRequired, textarea.inRequired, select.inRequired {
   z-index: 2;
 }
 .step-num.done {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--solid-green);
+  border-color: var(--solid-green);
   color: #fff;
 }
 
@@ -1596,7 +1613,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
   border: 1.5px solid var(--border2);
   color: var(--text3);
 }
-.rpt-step-num.done { border-color: var(--green); background: var(--green); color: #fff; }
+.rpt-step-num.done { border-color: var(--solid-green); background: var(--solid-green); color: #fff; }
 .rpt-step-content { flex: 1; min-width: 0; }
 .rpt-step-title { font-weight: 600; font-size: var(--f-sm); margin-bottom: 4px; }
 .rpt-step-params { font-family: var(--mono); font-size: var(--f-xs); color: var(--text2); margin-bottom: 4px; }
@@ -1774,7 +1791,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
   background: var(--surface);
   color: var(--text2);
 }
-.heatmap-metric-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.heatmap-metric-tab.active { background: var(--solid-accent); color: #fff; border-color: var(--solid-accent); }
 
 .heatmap-wrap {
   position: relative;
@@ -1949,8 +1966,8 @@ input.inRequired, textarea.inRequired, select.inRequired {
   box-shadow: var(--shadow-md);
 }
 #toast.show { transform: translateX(-50%) translateY(0); }
-#toast.success { background: var(--green); color: #fff; }
-#toast.error   { background: var(--red); color: #fff; }
+#toast.success { background: var(--solid-green); color: #fff; }
+#toast.error   { background: var(--solid-red); color: #fff; }
 
 /* ════════════════════════════════════════════════════
    RESPONSIVE BREAKPOINTS
@@ -2016,7 +2033,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
   .add-inline-grid { grid-template-columns: 1fr 1fr; }
   .add-inline-grid .add-span-2 { grid-column: 1 / -1; }
   .preset-group-row { grid-template-columns: 1fr; gap: 4px; }
-  .preset-header-search { width: 130px; }
+  input.preset-header-search { width: 130px; flex: 0 0 130px; }
 
   .timeline-rail { padding-left: 32px; }
   .timeline-rail::before { left: 11px; }
@@ -2850,7 +2867,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
                 <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
                   <input type="checkbox" id="sweep-contour-show" checked> 线
                 </label>
-                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                <label id="sweep-window-wrap" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
                   <input type="checkbox" id="sweep-window-show" checked> R∈[1.00,1.15]
                 </label>
               </div>
@@ -3638,11 +3655,15 @@ function bindStaticEvents() {
   document.getElementById('full-backup-import-file')?.addEventListener('change', e => importFullBackup(e.target));
   document.getElementById('db-select-all')?.addEventListener('change', e => toggleSelectAllHistory(e.target.checked));
 
-  document.getElementById('db-body').addEventListener('click', e => {
+  const dbBodyEl = document.getElementById('db-body');
+  dbBodyEl.addEventListener('change', e => {
+    const chk = e.target.closest('input.db-row-chk');
+    if (chk) toggleSelectHistory(chk.dataset.id, chk.checked);
+  });
+  dbBodyEl.addEventListener('click', e => {
     const chk = e.target.closest('input.db-row-chk');
     if (chk) {
       e.stopPropagation();
-      toggleSelectHistory(chk.dataset.id, chk.checked);
       return;
     }
     const btn = e.target.closest('button[data-action]');
@@ -5257,8 +5278,14 @@ function goalSeek() {
 function applyGoalSeek(id, mass) {
   const r = reagents.find(x => String(x.id) === String(id));
   if (!r) return;
-  if (r.unit === 'mL') { r.vol = mass / (r.density || 1); r.mass = mass; }
-  else { r.mass = mass; }
+  const roundAmt = v => v >= 0.01 ? Number(v.toFixed(2)) : Number(v.toFixed(4));
+  if (r.unit === 'mL') {
+    const dens = r.density || 1;
+    r.vol = roundAmt(mass / dens);
+    r.mass = roundAmt(r.vol * dens);
+  } else {
+    r.mass = roundAmt(mass);
+  }
   r.eq = calcEqSingle(r.mass, r.mw, r.f);
   renderReagents(); updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); checkCardCompletion(); autoSave();
   toast('已应用反推结果', 'success');
@@ -8249,6 +8276,11 @@ function updateSweepRange(which) {
   const cur = parseFloat(slider.value);
   if (cur < lo) slider.value = lo;
   if (cur > hi) slider.value = hi;
+  const { rA, rB } = _getSweepSelectedPair();
+  const hasR = which === 'a' ? !!rA : !!rB;
+  const valEl = document.getElementById(`sweep-val-${which}`);
+  if (valEl) valEl.textContent = hasR ? (fmt(parseFloat(slider.value)) + ' g') : '—';
+  updateSweepResults();
 }
 
 function setSweepMode(mode) {
@@ -8257,17 +8289,24 @@ function setSweepMode(mode) {
   const paramBtn        = document.getElementById('mode-param');
   const reagentControls = document.getElementById('reagent-mode-controls');
   const paramControls   = document.getElementById('param-mode-controls');
+  const winWrap         = document.getElementById('sweep-window-wrap');
+  const hoverInfo       = document.getElementById('heatmap-hover-info');
+  const tooltip         = document.getElementById('heatmap-tooltip');
+  if (hoverInfo) hoverInfo.textContent = '';
+  if (tooltip) tooltip.style.display = 'none';
 
   if (sweepMode === 'reagent') {
     reagentBtn.className = 'btn btn-sm btn-primary';
     paramBtn.className   = 'btn btn-sm btn-secondary';
     reagentControls.style.display = 'block';
     paramControls.style.display   = 'none';
+    if (winWrap) winWrap.style.display = 'inline-flex';
   } else {
     reagentBtn.className = 'btn btn-sm btn-secondary';
     paramBtn.className   = 'btn btn-sm btn-primary';
     reagentControls.style.display = 'none';
     paramControls.style.display   = 'block';
+    if (winWrap) winWrap.style.display = 'none';
     populateParamScanReagents();
     if (paramScanConfig.autoRange) updateParamScanRanges();
   }
