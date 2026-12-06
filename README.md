@@ -2,8 +2,8 @@
 
 <div align="center">
 
-[![在线访问](https://img.shields.io/badge/在线访问-sierror.top-blue?style=for-the-badge&logo=cloudflare)](https://sierror.top)
-[![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-3278FD?style=for-the-badge&logo=github)](https://github.com/Sierror/WPU-calculator)
+[![在线访问](https://img.shields.io/badge/在线访问-eln.sierror.top-blue?style=for-the-badge&logo=cloudflare)](https://eln.sierror.top)
+[![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-3278FD?style=for-the-badge&logo=github)](https://github.com/Sierror0908/WPU-calculator)
 [![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 
 一款专为水性聚氨酯（WPU）实验室配方设计的全功能电子记录本与计算工具
@@ -27,11 +27,11 @@
 <summary><b>配方设计详情</b></summary>
 
 - 支持 7 种原料类型：多元醇、异氰酸酯、扩链剂(醇类/胺类)、亲水剂、溶剂、其他
-- 内置常用原料预设（HDI、MDI、BDO、TEA、EDA 等）
-- 自动计算：R 值、HSC（硬段含量）、硬段当量、亲水基团含量
-- 支持自定义功能度(f) 和分子量(MW)
-- 固含量滑块调节（15%-60%），自动计算理论加水量
-- 目标反推：给定目标 R 值或 HSC，反推所需原料质量
+- 内置 30+ 常用 WPU 原料预设（PCD/PTMEG/PPG/PEG、IPDI/HDI/HMDI/MDI/TDI、BDO/HDO/DEG/TMP、DMPA/DMBA、EDA/IPDA/DETA 等），支持关键词即时筛选
+- 自动计算：R 值、HSC（硬段含量）、剩余 %NCO、软/硬段质量比、扩链剂当量、亲水基团含量，并附配方组成占比条与智能工艺诊断提示
+- 实用工具：配方等比例缩放（按倍率 / 目标固体质量 / 目标乳液质量）、一键「理论→实际」填充、实际称量偏差 % 实时提示
+- 固含量滑块 + 快捷预设（25%–45%）+ 精确输入，自动计算理论加水量与实际固含量
+- 目标反推（Goal Seek）：给定目标 R 值、HSC 或亲水基团含量，反推所需原料质量
 
 </details>
 
@@ -45,16 +45,14 @@
 <details>
 <summary><b>数据管理详情</b></summary>
 
-- **本地存储**：所有实验数据存储在浏览器 IndexedDB 中
-- **多维度查询**：按编号、日期、操作人、体系搜索
-- **灵活排序**：支持按编号、R 值、HSC 等排序
+- **本地存储**：所有实验数据存储在浏览器 IndexedDB 中，并支持多标签实验防配额溢出自动备份
+- **多维度查询**：按编号、日期、操作人、体系、备注搜索与排序
+- **实验并排对比**：勾选多条历史实验一键并排对比关键参数与各原料配比差异，支持导出 Markdown 对比表
+- **一键复制配方**：从当前实验或历史记录快速复制为新批次实验（自动递增编号并清零实际称量）
 - **数据导入/导出**：
-  - 支持 TXT/JSON 格式单实验导入
-  - 支持批量历史导入
-  - 拖放文件导入
-  - 粘贴板导入
-- 自动生成配方表、统计图表
-- 支持导出 PDF 报告
+  - 支持 TXT/JSON 格式单实验导入、批量历史导入、拖放/粘贴板导入、全量备份导出与恢复
+  - 完全向后兼容旧版实验记录与备份文件
+- 支持导出 PDF 报告、Excel 工作簿与 Markdown 笔记格式
 
 </details>
 
@@ -69,15 +67,15 @@
 <summary><b>分析工具详情</b></summary>
 
 **成本分析**
-- 原料价格管理：输入各原料单价（元/g）
+- 原料价格管理：输入各原料单价（元/吨），实时刷新单行小计、成本占比与堆叠构成条
+- 支持切换「理论用量 / 实际称量」核算模式
 - 自动计算：原料总成本、固体质量、理论加水量、成品总质量、成品 ¥/kg、固含 ¥/kg
-- 价格方案：保存多套价格方案，方便切换对比
-- 导入/导出：支持价格表 JSON 格式导入导出
+- 价格方案：内置参考低/中/高价方案与自定义方案持久化保存，支持 JSON 导入导出
 
 **参数扫描**
-- 双变量扫描：选择两种原料，滑块调节质量
-- 热力图可视化：探索不同配比下的 R 值与 HSC
-- 一键应用：将选定组合应用到当前配方
+- 双变量扫描：零分配加速计算 + 离屏缓存，60fps 流畅拖动滑块
+- 热力图可视化：支持正向试剂扫描（可选高亮 R∈[1.00, 1.15] 工艺窗口）与连续无空洞反向参数扫描
+- 支持一键应用选定配比到当前配方，及导出高清热力图 PNG
 
 </details>
 
@@ -101,13 +99,13 @@
 
 ### 在线使用
 
-直接访问 [sierror.top](https://sierror.top) 即可使用，无需安装。
+直接访问 [eln.sierror.top](https://eln.sierror.top) 即可使用，无需安装。
 
 ### 本地运行
 
 ```bash
 # 克隆仓库
-git clone https://github.com/Sierror/WPU-calculator.git
+git clone https://github.com/Sierror0908/WPU-calculator.git
 cd WPU-calculator
 
 # 方式一：直接用浏览器打开 index.html
@@ -196,7 +194,7 @@ graph LR
 
 <div align="center">
 
-**[sierror.top](https://sierror.top)** | Made by [Sierror](https://github.com/Sierror)
+**[eln.sierror.top](https://eln.sierror.top)** | Made by [Sierror](https://github.com/Sierror0908)
 
 MIT License
 

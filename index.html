@@ -2,12 +2,18 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WPU配方计算器/电子记录本</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3b82f6">
+<meta name="description" content="水性聚氨酯（WPU）实验室配方计算器与电子记录本（ELN）— 支持 R 值 / HSC / 固含量 / 工艺记录 / 成本分析 / 参数热力图">
+<title>WPU配方计算器 / 电子记录本</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M25 14h14M28 14v12l-9 18a6 6 0 0 0 5.4 8.7h15.2A6 6 0 0 0 45 44l-9-18V14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 39h20' stroke='%2393c5fd' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 /* ════════════════════════════════
    CSS CUSTOM PROPERTIES
@@ -48,8 +54,13 @@
   --text3:       #94a3b8;
 
   /* Typography */
-  --mono: 'IBM Plex Mono', monospace;
-  --sans: 'Noto Sans SC', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* Elevation & Glass */
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.05);
+  --shadow-md: 0 4px 14px rgba(15,23,42,.08);
+  --header-bg: rgba(255,255,255,.88);
 
   /* Geometry */
   --r:        12px;
@@ -98,6 +109,9 @@
   --text:        #f1f5f9;
   --text2:       #cbd5e1;
   --text3:       #64748b;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.25);
+  --shadow-md:   0 8px 24px rgba(0,0,0,.35);
+  --header-bg:   rgba(30,41,59,.88);
 }
 
 /* ════════════════════════════════
@@ -130,14 +144,16 @@ body {
   position: fixed;
   inset: 0 0 auto 0;
   height: var(--header-h);
-  background: var(--bg2);
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   padding: 0 24px;
-  gap: 16px;
+  gap: 12px;
   z-index: 200;
-  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .header-brand {
@@ -146,10 +162,31 @@ body {
   font-weight: 700;
   color: var(--text);
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-.header-brand strong { color: var(--accent); }
+.header-brand strong { color: var(--accent); font-family: var(--mono); }
+.save-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--f-xs);
+  color: var(--text3);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+}
+.save-status.saving { color: var(--amber); border-color: rgba(245,158,11,.4); }
+.save-status.saved  { color: var(--green); border-color: rgba(16,185,129,.35); }
+.save-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0;
+}
 
-.header-actions { display: flex; gap: 8px; margin-left: auto; }
+.header-actions { display: flex; gap: 8px; margin-left: auto; align-items: center; }
 
 /* ════════════════════════════════
    LAYOUT
@@ -619,24 +656,30 @@ input.inRequired, textarea.inRequired, select.inRequired {
 ════════════════════════════════ */
 .stat-group {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
   margin-bottom: 16px;
 }
 .stat-box {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--rs);
-  padding: 8px 10px;
+  padding: 10px 12px;
+  transition: border-color .15s, background .15s;
 }
-.stat-box-title { font-family: var(--sans); font-size: var(--f-xs); color: var(--text3); font-weight: 500; margin-bottom: 4px; }
-.stat-box-row   { display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: var(--f-xs); margin-bottom: 2px; }
+.stat-box:hover { border-color: var(--border2); }
+.stat-box-title { font-family: var(--sans); font-size: var(--f-xs); color: var(--text3); font-weight: 600; margin-bottom: 5px; }
+.stat-box-row   { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: var(--f-xs); margin-bottom: 3px; }
 .stat-box-row:last-child { margin-bottom: 0; }
-.stat-box-row .lbl    { color: var(--text2); }
-.stat-box-row .val    { font-weight: 600; color: var(--text); font-size: var(--f-sm); }
+.stat-box-row .lbl    { color: var(--text2); font-family: var(--sans); }
+.stat-box-row .val    { font-weight: 600; color: var(--text); font-size: var(--f-sm); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.stat-box-row .val.good { color: var(--green); }
+.stat-box-row .val.warn { color: var(--amber); }
+.stat-box-row .val.bad  { color: var(--red); }
+.stat-box-row .val.cyan { color: var(--cyan); }
 .stat-box-row.actual .val { color: var(--accent); }
 .stat-box-row.center  { justify-content: center; }
-.stat-box-row.center .val { font-size: var(--f-sm); }
+.stat-box-row.center .val { font-size: var(--f-md); }
 
 .stat-value        { font-family: var(--sans); font-size: var(--f-17); font-weight: 700; color: var(--text); }
 .stat-value.good   { color: var(--green); }
@@ -704,10 +747,122 @@ input.inRequired, textarea.inRequired, select.inRequired {
 .type-solvent{ background: var(--purple-dim);             color: var(--purple); }
 .type-other  { background: var(--bg3); border: 1px solid var(--border); color: var(--text3); }
 
-.reagent-name { font-size: var(--f-md); font-weight: 600; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.reagent-eq-badge       { font-family: var(--sans); font-size: var(--f-sm); color: var(--text3); white-space: nowrap; }
+.reagent-name { font-size: var(--f-md); font-weight: 600; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reagent-amt-pill {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--f-xs);
+  color: var(--text2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.reagent-amt-pill.has-actual { border-color: rgba(16,185,129,.45); color: var(--green); }
+.reagent-eq-badge       { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: var(--f-sm); color: var(--text3); white-space: nowrap; }
 .reagent-eq-badge.has   { color: var(--accent); }
-.reagent-eq-badge.none  { color: var(--text3); font-style: italic; }
+.reagent-eq-badge.none  { color: var(--text3); font-style: italic; font-family: var(--sans); font-size: var(--f-xs); }
+.reagent-dev { font-family: var(--mono); font-size: var(--f-xs); margin-top: 4px; color: var(--text3); }
+.reagent-dev.warn { color: var(--amber); }
+.reagent-dev.good { color: var(--green); }
+
+/* Formula composition stacked bar & diagnostics */
+.comp-bar-wrap { margin-bottom: 14px; }
+.comp-bar {
+  display: flex; height: 10px; border-radius: 999px; overflow: hidden;
+  background: var(--bg3); border: 1px solid var(--border);
+}
+.comp-seg { height: 100%; transition: width .25s ease; min-width: 2px; }
+.comp-seg-polyol  { background: var(--cyan); }
+.comp-seg-iso     { background: var(--amber); }
+.comp-seg-chain   { background: var(--green); }
+.comp-seg-amine   { background: #8b5cf6; }
+.comp-seg-hydro   { background: #f97316; }
+.comp-seg-solvent { background: #a855f7; }
+.comp-seg-other   { background: var(--text3); }
+.comp-legend {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;
+  font-size: var(--f-xs); color: var(--text2);
+}
+.comp-legend-item { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); }
+.comp-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+.formula-alerts { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.formula-alert {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-radius: var(--rs);
+  font-size: var(--f-xs); line-height: 1.45;
+}
+.formula-alert.info { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(59,130,246,.25); }
+.formula-alert.warn { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,.3); }
+.formula-alert.good { background: var(--green-dim); color: var(--green); border: 1px solid rgba(16,185,129,.3); }
+.formula-alert.bad  { background: var(--red-dim);   color: var(--red);   border: 1px solid rgba(239,68,68,.3); }
+
+/* Quick chips & inline tools */
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.quick-chip {
+  padding: 4px 10px; border-radius: 999px; font-size: var(--f-xs); font-family: var(--mono);
+  background: var(--bg3); color: var(--text2); border: 1px solid var(--border);
+  cursor: pointer; transition: all .15s;
+}
+.quick-chip:hover, .quick-chip.active {
+  background: var(--accent-dim); color: var(--accent); border-color: var(--accent);
+}
+.preset-search-bar {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+}
+.preset-search-bar input {
+  padding: 7px 12px; font-size: var(--f-sm);
+}
+.time-input-wrap { display: flex; gap: 4px; align-items: center; }
+.time-input-wrap input { flex: 1; min-width: 0; }
+.btn-now {
+  padding: 8px 8px; font-size: var(--f-xs); flex-shrink: 0;
+  background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(59,130,246,.25);
+  border-radius: var(--rs); cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.btn-now:hover { background: var(--accent); color: #fff; }
+.duration-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--mono); font-size: var(--f-xs);
+  color: var(--cyan); background: var(--cyan-dim);
+  padding: 2px 8px; border-radius: 999px; margin-left: 8px;
+}
+
+/* Comparison table & cost bar */
+.compare-table { width: 100%; border-collapse: collapse; font-size: var(--f-sm); font-family: var(--mono); }
+.compare-table th, .compare-table td { padding: 8px 10px; border: 1px solid var(--border); text-align: center; }
+.compare-table th { background: var(--bg3); color: var(--text); font-family: var(--sans); font-weight: 600; position: sticky; top: 0; }
+.compare-table td:first-child { text-align: left; font-family: var(--sans); font-weight: 600; color: var(--text2); background: var(--bg3); white-space: nowrap; }
+.compare-diff { background: var(--amber-dim); color: var(--text); font-weight: 600; }
+
+.cost-bar-wrap { margin-top: 14px; }
+.cost-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--bg3); border: 1px solid var(--border); }
+.cost-bar-seg { height: 100%; transition: width .25s ease; }
+.cost-bar-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: var(--f-xs); color: var(--text2); }
+
+/* Lightbox */
+.lightbox-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.86); z-index: 500;
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; backdrop-filter: blur(6px); cursor: zoom-out;
+}
+.lightbox-overlay.open { display: flex; }
+.lightbox-overlay img { max-width: 92vw; max-height: 80vh; border-radius: 10px; box-shadow: 0 12px 48px rgba(0,0,0,.5); object-fit: contain; }
+.lightbox-cap { color: #f1f5f9; margin-top: 12px; font-size: var(--f-md); text-align: center; max-width: 80vw; }
+
+.nav-count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: var(--f-xs);
+  color: var(--text3);
+  background: var(--bg3);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.nav-item.active .nav-count { background: rgba(255,255,255,.22); color: #fff; }
+.nav-item.active .nav-dot   { background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.8); }
 
 /* ════════════════════════════════
    PRESET PILLS
@@ -985,7 +1140,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
 }
 .db-table tbody tr:hover { background: var(--bg3); }
 .db-table tbody td { padding: 12px 16px; color: var(--text2); }
-.db-table tbody td:first-child { color: var(--accent); font-weight: 600; }
+.db-table tbody td:nth-child(2) { color: var(--accent); font-weight: 600; }
 
 .cell-r-good { color: var(--green) !important; font-weight: 600; }
 .cell-r-warn { color: var(--amber) !important; font-weight: 600; }
@@ -1236,12 +1391,13 @@ input.inRequired, textarea.inRequired, select.inRequired {
 
   .stat-group { grid-template-columns: 1fr 1fr; gap: 6px; }
 
-  .db-table { font-size: var(--f-sm); min-width: 600px; }
+  .db-table { font-size: var(--f-sm); min-width: 520px; }
   .db-table thead th,
-  .db-table tbody td { padding: 10px 12px; }
-  .db-table th:nth-child(4), .db-table td:nth-child(4),
-  .db-table th:nth-child(7), .db-table td:nth-child(7),
-  .db-table th:nth-child(8), .db-table td:nth-child(8) { display: none; }
+  .db-table tbody td { padding: 10px 10px; }
+  .db-table th:nth-child(5), .db-table td:nth-child(5),
+  .db-table th:nth-child(8), .db-table td:nth-child(8),
+  .db-table th:nth-child(9), .db-table td:nth-child(9) { display: none; }
+  .save-status { display: none; }
 
   .rpt-table  { font-size: var(--f-xs); }
   .rpt-table th, .rpt-table td { padding: 8px 6px; }
@@ -1330,9 +1486,22 @@ input.inRequired, textarea.inRequired, select.inRequired {
   display: flex; align-items: center; gap: 8px; padding: 8px 12px;
   font-size: var(--f-xs); color: var(--text2);
 }
+@media (min-width: 769px) {
+  .modal-overlay { align-items: center; justify-content: center; padding: 20px; }
+  .modal {
+    border-radius: 16px;
+    max-width: 580px;
+    transform: translateY(16px) scale(.98);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  .modal.modal-wide { max-width: 860px; }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+  .modal-handle { display: none; }
+}
+
 .heatmap-legend-bar {
-  width: 120px; height: 12px; border-radius: 3px;
-  background: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b, #ef4444);
+  width: 140px; height: 12px; border-radius: 3px;
+  background: linear-gradient(90deg, #440154, #3b528b, #21918c, #5ec962, #fde725);
 }
 .heatmap-metric-tabs { display: flex; gap: 6px; margin-top: 12px; }
 .heatmap-metric-tab {
@@ -1377,10 +1546,12 @@ input.inRequired, textarea.inRequired, select.inRequired {
 <header class="header">
   <button class="btn btn-ghost btn-icon mobile-menu-btn" aria-label="菜单" onclick="toggleSidebar()">☰</button>
   <div class="header-brand">实验：<strong id="h-exp-id">—</strong></div>
+  <span class="save-status saved" id="save-status" title="自动保存到本地"><span class="save-dot"></span><span id="save-status-text">已保存</span></span>
   <div class="header-actions">
-    <button class="btn btn-primary btn-sm"    onclick="newExperiment()">＋ 新建</button>
-    <button class="btn btn-secondary btn-sm"  onclick="saveCurrentToHistory()">💾 保存</button>
-    <button class="btn btn-amber btn-sm"      onclick="showExportMenu()">📤 导出</button>
+    <button class="btn btn-ghost btn-icon" id="theme-toggle-btn" title="切换浅色/深色主题" aria-label="切换主题" onclick="toggleTheme()">🌙</button>
+    <button class="btn btn-primary btn-sm"    onclick="newExperiment()" title="新建实验标签页">＋ 新建</button>
+    <button class="btn btn-secondary btn-sm"  onclick="saveCurrentToHistory()" title="保存到实验历史 (Ctrl+S)">💾 保存</button>
+    <button class="btn btn-amber btn-sm"      onclick="showExportMenu()" title="导出数据或报告">📤 导出</button>
   </div>
 </header>
 
@@ -1393,14 +1564,14 @@ input.inRequired, textarea.inRequired, select.inRequired {
   <nav class="sidebar" id="sidebar" aria-label="导航">
     <div class="nav-section">
       <div class="nav-label">实验操作</div>
-      <div class="nav-item active" data-page="formula"  onclick="switchPage('formula')">实验配方</div>
-      <div class="nav-item"        data-page="process"  onclick="switchPage('process')">实验步骤</div>
+      <div class="nav-item active" data-page="formula"  onclick="switchPage('formula')"><span class="nav-icon">⚗️</span> 实验配方</div>
+      <div class="nav-item"        data-page="process"  onclick="switchPage('process')"><span class="nav-icon">🧪</span> 实验步骤</div>
     </div>
     <div class="nav-divider"></div>
     <div class="nav-section">
       <div class="nav-label">数据管理</div>
-      <div class="nav-item" data-page="database" onclick="switchPage('database')">实验历史</div>
-      <div class="nav-item" data-page="report"   onclick="switchPage('report')">报告可视化</div>
+      <div class="nav-item" data-page="database" onclick="switchPage('database')"><span class="nav-icon">🗂️</span> 实验历史 <span class="nav-count" id="nav-history-count">0</span></div>
+      <div class="nav-item" data-page="report"   onclick="switchPage('report')"><span class="nav-icon">📋</span> 报告可视化</div>
     </div>
     <div class="nav-divider"></div>
     <div class="nav-section">
@@ -1425,6 +1596,10 @@ input.inRequired, textarea.inRequired, select.inRequired {
         <div class="page-title-wrap">
           <div class="page-title">配方设计</div>
           <div class="page-desc">填写实验信息、添加原料，系统自动计算当量参数</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary btn-sm" onclick="duplicateCurrentExperiment()" title="基于当前配方复制一个新实验">📋 复制配方</button>
+          <button class="btn btn-ghost btn-sm" onclick="toggleAllFormulaCards()" title="全部展开或折叠卡片">↕️ 展开/折叠</button>
         </div>
       </div>
 
@@ -1462,7 +1637,10 @@ input.inRequired, textarea.inRequired, select.inRequired {
         </div>
         <div class="card-body">
           <div style="margin-bottom:10px;">
-            <div style="font-size:var(--f-xs);color:var(--text3);margin-bottom:7px;">快速选用预设：</div>
+            <div class="preset-search-bar">
+              <span style="font-size:var(--f-xs);color:var(--text3);white-space:nowrap;">快速选用预设：</span>
+              <input type="text" id="preset-search" placeholder="筛选原料预设（如 IPDI、PTMEG、DMPA…）" aria-label="筛选原料预设">
+            </div>
             <div class="preset-grid" id="preset-btns"></div>
           </div>
           <div class="divider"></div>
@@ -1514,6 +1692,8 @@ input.inRequired, textarea.inRequired, select.inRequired {
       <div class="card" data-card="current-formula" data-required="reagent-list">
         <div class="card-header">
           <div class="card-title">当前配方</div>
+          <button class="btn btn-cyan btn-sm" id="scale-formula-btn" title="按倍率或目标总质量等比例缩放所有原料">⚖️ 缩放</button>
+          <button class="btn btn-green btn-sm" id="fill-actual-btn" title="将未填写的实际用量快速按理论值填入">✓ 理论→实际</button>
           <button class="btn btn-danger btn-sm" id="clear-all-btn">清空</button>
           <div class="card-chevron">▼</div>
         </div>
@@ -1522,16 +1702,22 @@ input.inRequired, textarea.inRequired, select.inRequired {
             <div class="empty-state"><div class="empty-icon">🧬</div><div class="empty-text">暂无原料，请在上方添加</div></div>
           </div>
           <div class="divider"></div>
+          <div class="comp-bar-wrap" id="comp-bar-wrap" style="display:none;">
+            <div class="comp-bar" id="comp-bar"></div>
+            <div class="comp-legend" id="comp-legend"></div>
+          </div>
           <div class="stat-group">
             <div class="stat-box"><div class="stat-box-title">NCO 当量</div><div class="stat-box-row"><span class="lbl">理论</span><span class="val" id="s-nco-eq">—</span></div><div class="stat-box-row actual"><span class="lbl">实际</span><span class="val" id="s-nco-eq-a">—</span></div></div>
             <div class="stat-box"><div class="stat-box-title">OH 当量</div><div class="stat-box-row"><span class="lbl">理论</span><span class="val" id="s-oh-eq">—</span></div><div class="stat-box-row actual"><span class="lbl">实际</span><span class="val" id="s-oh-eq-a">—</span></div></div>
-            <div class="stat-box"><div class="stat-box-title">R 值</div><div class="stat-box-row"><span class="lbl">理论</span><span class="val" id="s-r-val">—</span></div><div class="stat-box-row actual"><span class="lbl">实际</span><span class="val" id="s-r-val-a">—</span></div></div>
+            <div class="stat-box"><div class="stat-box-title">R 值 (NCO/OH)</div><div class="stat-box-row"><span class="lbl">理论</span><span class="val" id="s-r-val">—</span></div><div class="stat-box-row actual"><span class="lbl">实际</span><span class="val" id="s-r-val-a">—</span></div></div>
             <div class="stat-box"><div class="stat-box-title">HSC 硬段</div><div class="stat-box-row"><span class="lbl">理论</span><span class="val" id="s-hsc">—</span></div><div class="stat-box-row actual"><span class="lbl">实际</span><span class="val" id="s-hsc-a">—</span></div></div>
-            <div class="stat-box"><div class="stat-box-title">理论总质量</div><div class="stat-box-row center"><span class="val" id="s-total-mass">—</span></div></div>
-            <div class="stat-box"><div class="stat-box-title">实际总质量</div><div class="stat-box-row center"><span class="val" id="s-total-actual">—</span></div></div>
+            <div class="stat-box"><div class="stat-box-title">剩余 %NCO</div><div class="stat-box-row"><span class="lbl">理论</span><span class="val" id="s-nco-pct">—</span></div><div class="stat-box-row actual"><span class="lbl">实际</span><span class="val" id="s-nco-pct-a">—</span></div></div>
+            <div class="stat-box"><div class="stat-box-title">理论 / 实际总质量</div><div class="stat-box-row"><span class="lbl">理论</span><span class="val" id="s-total-mass">—</span></div><div class="stat-box-row actual"><span class="lbl">实际</span><span class="val" id="s-total-actual">—</span></div></div>
             <div class="stat-box"><div class="stat-box-title">扩链剂当量</div><div class="stat-box-row"><span class="lbl">理论</span><span class="val" id="s-chain-eq">—</span></div><div class="stat-box-row actual"><span class="lbl">实际</span><span class="val" id="s-chain-eq-a">—</span></div></div>
             <div class="stat-box"><div class="stat-box-title">亲水基团含量</div><div class="stat-box-row"><span class="lbl">理论</span><span class="val" id="s-hydro-pct">—</span></div><div class="stat-box-row actual"><span class="lbl">实际</span><span class="val" id="s-hydro-pct-a">—</span></div></div>
+            <div class="stat-box"><div class="stat-box-title">软 / 硬段质量比</div><div class="stat-box-row center"><span class="val" id="s-sh-ratio">—</span></div></div>
           </div>
+          <div class="formula-alerts" id="formula-alerts"></div>
         </div>
       </div>
 
@@ -1541,9 +1727,19 @@ input.inRequired, textarea.inRequired, select.inRequired {
           <div class="card-chevron">▼</div>
         </div>
         <div class="card-body">
-          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:10px;">
-            <span class="sc-display" id="sc-pct">30.0</span>
-            <span class="sc-unit">% 固含量目标</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <div style="display:flex;align-items:baseline;gap:6px;">
+              <span class="sc-display" id="sc-pct">30.00</span>
+              <span class="sc-unit">% 固含量目标</span>
+            </div>
+            <div class="chip-row" style="margin-left:auto;">
+              <button type="button" class="quick-chip" data-sc-preset="25">25%</button>
+              <button type="button" class="quick-chip" data-sc-preset="30">30%</button>
+              <button type="button" class="quick-chip" data-sc-preset="35">35%</button>
+              <button type="button" class="quick-chip" data-sc-preset="40">40%</button>
+              <button type="button" class="quick-chip" data-sc-preset="45">45%</button>
+              <input type="number" id="sc-input" min="5" max="80" step="0.5" value="30" aria-label="精确输入固含量" style="width:74px;padding:5px 8px;font-family:var(--mono);font-size:var(--f-sm);text-align:center;">
+            </div>
           </div>
           <input type="range" id="sc-slider" min="15" max="60" value="30" step="0.5" aria-label="固含量滑块" style="margin-bottom:4px;">
           <div style="display:flex;justify-content:space-between;font-family:var(--sans);font-size:var(--f-xs);color:var(--text3);margin-bottom:14px;"><span>15%</span><span>30%</span><span>45%</span><span>60%</span></div>
@@ -1573,6 +1769,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
               <select id="gs-target">
                 <option value="r">目标 R 值</option>
                 <option value="hsc">目标 HSC (%)</option>
+                <option value="hydro">目标 亲水基团含量 (%)</option>
               </select>
             </div>
             <div class="form-group">
@@ -1598,7 +1795,9 @@ input.inRequired, textarea.inRequired, select.inRequired {
           <div class="page-desc">记录合成各步骤的温度、时间、现象和照片</div>
         </div>
         <div class="page-actions">
-          <span style="font-family:var(--sans);font-size:var(--f-xs);color:var(--text3);">实验编号：<strong id="proc-exp-id" style="color:var(--accent);">—</strong></span>
+          <span style="font-family:var(--sans);font-size:var(--f-xs);color:var(--text3);">实验编号：<strong id="proc-exp-id" style="color:var(--accent);font-family:var(--mono);">—</strong></span>
+          <button class="btn btn-secondary btn-sm" id="apply-wpu-template-btn" title="套用标准水性聚氨酯 6 步合成工艺模板">📋 WPU 标准模板</button>
+          <button class="btn btn-ghost btn-sm" onclick="toggleAllProcessSteps()">↕️ 展开/折叠</button>
           <button class="btn btn-primary btn-sm" id="add-step-btn">＋ 添加步骤</button>
         </div>
       </div>
@@ -1652,7 +1851,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
       <div class="db-toolbar">
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input type="text" id="db-search" placeholder="搜索实验编号、操作人、体系…">
+          <input type="text" id="db-search" placeholder="搜索实验编号、操作人、体系、备注…">
         </div>
         <select id="db-sort" style="min-width:130px;">
           <option value="id-desc">编号 ↓</option>
@@ -1660,17 +1859,20 @@ input.inRequired, textarea.inRequired, select.inRequired {
           <option value="r-asc">R 值 ↑</option>
           <option value="r-desc">R 值 ↓</option>
           <option value="hsc-desc">HSC ↓</option>
+          <option value="date-desc">日期 ↓</option>
         </select>
+        <button class="btn btn-cyan btn-sm" id="compare-selected-btn" disabled onclick="openCompareModal()">⚖️ 对比 (<span id="compare-count">0</span>)</button>
       </div>
 
       <div class="card" style="padding:0;overflow:auto;">
         <table class="db-table" aria-label="实验历史列表">
           <thead><tr>
+            <th style="width:36px;text-align:center;"><input type="checkbox" id="db-select-all" aria-label="全选"></th>
             <th>实验编号</th><th>日期</th><th>操作人</th><th>主体系</th>
             <th>R 值</th><th>HSC%</th><th>固含%</th><th>实验目的</th>
             <th style="text-align:right;">操作</th>
           </tr></thead>
-          <tbody id="db-body"><tr><td colspan="9" class="db-empty">暂无记录</td></tr></tbody>
+          <tbody id="db-body"><tr><td colspan="10" class="db-empty">暂无记录</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -1690,6 +1892,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
           <select id="rpt-select" style="max-width:220px;">
             <option value="">— 从数据库选择实验 —</option>
           </select>
+          <button class="btn btn-cyan btn-sm"      onclick="copyReportMarkdown()">📝 复制 Markdown</button>
           <button class="btn btn-secondary btn-sm" onclick="exportCurrentPDF()">📑 导出 PDF</button>
           <button class="btn btn-green btn-sm"     onclick="loadReportToEditor()">✏️ 加载编辑</button>
         </div>
@@ -1762,6 +1965,13 @@ input.inRequired, textarea.inRequired, select.inRequired {
             <button class="btn btn-amber" onclick="document.getElementById('excel-import-file').click()">📥 从 Excel 生成 PDF</button>
           </div>
           <div id="batch-file-count" style="font-size:var(--f-xs);color:var(--text3);margin-top:6px;"></div>
+          <div class="divider"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-cyan" style="flex:1;" onclick="exportFullBackup()">💾 导出全量备份 (.json)</button>
+            <input type="file" id="full-backup-import-file" accept=".json,.txt" style="display:none;">
+            <button class="btn btn-secondary" style="flex:1;" onclick="document.getElementById('full-backup-import-file').click()">🔄 恢复全量备份</button>
+          </div>
+          <div class="hint">全量备份包含所有实验历史、自定义预设、价格表与步骤配置，完全兼容旧版单条/批量数据格式。</div>
         </div>
       </div>
 
@@ -1800,6 +2010,10 @@ input.inRequired, textarea.inRequired, select.inRequired {
           <div class="page-desc">输入原料单价，自动计算当前配方成本</div>
         </div>
         <div class="page-actions">
+          <div class="chip-row" style="margin-right:4px;">
+            <button type="button" class="quick-chip active" id="cost-mode-theory" onclick="setCostMode('theory')">理论用量</button>
+            <button type="button" class="quick-chip" id="cost-mode-actual" onclick="setCostMode('actual')">实际称量</button>
+          </div>
           <button class="btn btn-secondary btn-sm" id="cost-export-prices-btn">导出价格</button>
           <button class="btn btn-secondary btn-sm" id="cost-import-prices-btn">导入价格</button>
           <input type="file" id="cost-import-file" accept=".json" style="display:none">
@@ -1814,6 +2028,11 @@ input.inRequired, textarea.inRequired, select.inRequired {
         <div class="card-body">
           <div id="cost-table-wrap">
             <div class="empty-state"><div class="empty-icon">💰</div><div class="empty-text">请先添加原料到配方中</div></div>
+          </div>
+          <div class="cost-bar-wrap" id="cost-bar-wrap" style="display:none;">
+            <div style="font-size:var(--f-xs);color:var(--text3);margin-bottom:5px;">成本构成占比</div>
+            <div class="cost-bar" id="cost-bar"></div>
+            <div class="cost-bar-legend" id="cost-bar-legend"></div>
           </div>
           <div class="cost-summary" id="cost-summary" style="display:none;">
             <div class="cost-stat"><div class="cost-stat-value" id="cost-total">—</div><div class="cost-stat-label">原料总成本 (元)</div></div>
@@ -1849,6 +2068,7 @@ input.inRequired, textarea.inRequired, select.inRequired {
           <div class="page-desc">选择两种原料，通过滑块或热力图探索不同配比下的 R 值与 HSC</div>
         </div>
         <div class="page-actions">
+          <button class="btn btn-secondary btn-sm" id="sweep-export-png-btn" onclick="exportHeatmapPNG()">📷 导出 PNG</button>
           <button class="btn btn-green btn-sm" id="sweep-apply-btn">✓ 应用当前组合</button>
         </div>
       </div>
@@ -1971,12 +2191,15 @@ input.inRequired, textarea.inRequired, select.inRequired {
             <canvas class="heatmap-canvas" id="heatmap-canvas" width="400" height="400"></canvas>
             <div id="heatmap-tooltip" style="position:absolute;display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);padding:6px 10px;font-size:var(--f-xs);font-family:var(--mono);pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:10;"></div>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;margin-top:10px;">
-            <span style="font-size:var(--f-xs);color:var(--text3);white-space:nowrap;">等高线间距</span>
-            <input type="range" id="sweep-contour-step" min="1" max="50" value="5" style="flex:1;max-width:200px;">
-            <span id="sweep-contour-step-val" style="font-size:var(--f-xs);font-family:var(--mono);min-width:40px;">5 条</span>
-            <label style="font-size:var(--f-xs);color:var(--text3);display:flex;align-items:center;gap:4px;margin-left:8px;">
-              <input type="checkbox" id="sweep-contour-show" checked> 显示
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <span style="font-size:var(--f-xs);color:var(--text3);white-space:nowrap;">等高线</span>
+            <input type="range" id="sweep-contour-step" min="1" max="50" value="5" style="flex:1;max-width:180px;">
+            <span id="sweep-contour-step-val" style="font-size:var(--f-xs);font-family:var(--mono);min-width:36px;">5 条</span>
+            <label style="font-size:var(--f-xs);color:var(--text3);display:flex;align-items:center;gap:4px;margin-left:4px;">
+              <input type="checkbox" id="sweep-contour-show" checked> 显示等高线
+            </label>
+            <label style="font-size:var(--f-xs);color:var(--text3);display:flex;align-items:center;gap:4px;margin-left:4px;">
+              <input type="checkbox" id="sweep-window-show" checked> 高亮 R∈[1.00,1.15]
             </label>
           </div>
           <div class="heatmap-legend">
@@ -2070,20 +2293,77 @@ input.inRequired, textarea.inRequired, select.inRequired {
   <div class="modal">
     <div class="modal-handle"></div>
     <div class="modal-title">📤 选择导出格式</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
-      <button class="btn btn-primary" onclick="doExport('json')" style="padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px;">
-        <span style="font-size:32px;">📄</span>
+    <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;margin-bottom:12px;">
+      <button class="btn btn-primary" onclick="doExport('json')" style="padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <span style="font-size:28px;">📄</span>
         <div>TXT 数据包</div>
-        <div style="font-size:var(--f-xs);color:var(--text3);">包含完整实验数据</div>
+        <div style="font-size:var(--f-xs);opacity:.85;">完整实验 JSON</div>
       </button>
-      <button class="btn btn-amber" onclick="doExport('pdf')" style="padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px;">
-        <span style="font-size:32px;">📑</span>
+      <button class="btn btn-amber" onclick="doExport('pdf')" style="padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <span style="font-size:28px;">📑</span>
         <div>PDF 报告</div>
-        <div style="font-size:var(--f-xs);color:var(--text3);">可视化实验报告</div>
+        <div style="font-size:var(--f-xs);color:var(--text3);">打印排版报告</div>
+      </button>
+      <button class="btn btn-cyan" onclick="doExport('md')" style="padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <span style="font-size:28px;">📝</span>
+        <div>Markdown</div>
+        <div style="font-size:var(--f-xs);color:var(--text3);">复制笔记格式</div>
       </button>
     </div>
     <button class="btn btn-secondary" style="width:100%;" onclick="closeModal('export-modal')">取消</button>
   </div>
+</div>
+
+<!-- Scale formula modal -->
+<div class="modal-overlay" id="scale-modal" role="dialog" aria-modal="true" aria-label="配方等比例缩放">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">⚖️ 配方等比例缩放</div>
+    <div class="form-group" style="margin-bottom:12px;">
+      <label>缩放方式</label>
+      <div class="chip-row">
+        <button type="button" class="quick-chip active" data-scale-mode="factor" onclick="setScaleMode('factor')">按倍率</button>
+        <button type="button" class="quick-chip" data-scale-mode="solid" onclick="setScaleMode('solid')">按目标固体总质量 (g)</button>
+        <button type="button" class="quick-chip" data-scale-mode="emulsion" onclick="setScaleMode('emulsion')">按目标乳液总质量 (g)</button>
+      </div>
+    </div>
+    <div id="scale-quick-factors" class="chip-row" style="margin-bottom:12px;">
+      <span style="font-size:var(--f-xs);color:var(--text3);">快捷倍率：</span>
+      <button type="button" class="quick-chip" onclick="setScaleVal(0.25)">×0.25</button>
+      <button type="button" class="quick-chip" onclick="setScaleVal(0.5)">×0.5</button>
+      <button type="button" class="quick-chip" onclick="setScaleVal(2)">×2</button>
+      <button type="button" class="quick-chip" onclick="setScaleVal(5)">×5</button>
+      <button type="button" class="quick-chip" onclick="setScaleVal(10)">×10</button>
+    </div>
+    <div class="form-group" style="margin-bottom:10px;">
+      <label id="scale-input-label" for="scale-input-val">缩放倍率</label>
+      <input type="number" id="scale-input-val" step="any" min="0.001" placeholder="如 2">
+    </div>
+    <div id="scale-preview" class="hint" style="margin-bottom:14px;padding:10px 12px;background:var(--bg3);border-radius:var(--rs);font-family:var(--mono);"></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="applyFormulaScale()">✓ 应用缩放</button>
+      <button class="btn btn-secondary" style="flex:1;" onclick="closeModal('scale-modal')">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- Compare experiments modal -->
+<div class="modal-overlay" id="compare-modal" role="dialog" aria-modal="true" aria-label="实验配方对比">
+  <div class="modal modal-wide">
+    <div class="modal-handle"></div>
+    <div class="modal-title">⚖️ 实验配方并排对比</div>
+    <div id="compare-body" style="overflow:auto;max-height:62vh;margin-bottom:14px;"></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-cyan" style="flex:1;" onclick="copyCompareMarkdown()">📝 复制对比表格 (Markdown)</button>
+      <button class="btn btn-secondary" style="flex:1;" onclick="closeModal('compare-modal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Photo Lightbox -->
+<div class="lightbox-overlay" id="photo-lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="照片大图预览">
+  <img id="lightbox-img" src="" alt="实验照片">
+  <div class="lightbox-cap" id="lightbox-cap"></div>
 </div>
 
 <!-- Share modal (mobile) -->
@@ -2185,19 +2465,27 @@ const BUILTIN_PRESETS = Object.freeze([
   { name: 'PCD-2000',   type: 'polyol',  mw: 2000,   f: 2 },
   { name: 'PCD-1000',   type: 'polyol',  mw: 1000,   f: 2 },
   { name: 'PTMEG-2000', type: 'polyol',  mw: 2000,   f: 2 },
+  { name: 'PTMEG-1000', type: 'polyol',  mw: 1000,   f: 2 },
   { name: 'PCL-2000',   type: 'polyol',  mw: 2000,   f: 2 },
   { name: 'PPG-2000',   type: 'polyol',  mw: 2000,   f: 2 },
+  { name: 'PPG-1000',   type: 'polyol',  mw: 1000,   f: 2 },
   { name: 'PEG-2000',   type: 'polyol',  mw: 2000,   f: 2 },
   { name: 'PEG-1000',   type: 'polyol',  mw: 1000,   f: 2 },
   { name: 'IPDI',       type: 'iso',     mw: 222.28, f: 2 },
   { name: 'HDI',        type: 'iso',     mw: 168.19, f: 2 },
+  { name: 'HMDI',       type: 'iso',     mw: 262.35, f: 2 },
   { name: 'MDI',        type: 'iso',     mw: 250.25, f: 2 },
+  { name: 'TDI',        type: 'iso',     mw: 174.16, f: 2 },
   { name: 'DMPA',       type: 'hydro',   mw: 134.13, f: 2 },
   { name: 'DMBA',       type: 'hydro',   mw: 148.16, f: 2 },
   { name: 'BDO',        type: 'chain',   mw:  90.12, f: 2 },
+  { name: 'HDO',        type: 'chain',   mw: 118.17, f: 2 },
+  { name: 'DEG',        type: 'chain',   mw: 106.12, f: 2 },
   { name: 'TMP',        type: 'chain',   mw: 134.17, f: 3 },
   { name: 'EDA',        type: 'amine',   mw:  60.10, f: 0 },
   { name: 'EDA·H2O',    type: 'amine',   mw:  78.11, f: 0 },
+  { name: 'IPDA',       type: 'amine',   mw: 170.30, f: 0 },
+  { name: 'DETA',       type: 'amine',   mw: 103.17, f: 0 },
   { name: 'TEA',        type: 'other',   mw: 101.19, f: 0 },
   { name: 'T9',         type: 'other',   mw: 632.32, f: 0 },
   { name: 'DBTDL',      type: 'other',   mw: 631.56, f: 0 },
@@ -2211,34 +2499,48 @@ const DEFAULT_PROCESS_STEPS = Object.freeze(
   Array.from({ length: 6 }, (_, i) => ({ id: `s${i + 1}`, title: `步骤 ${i + 1}`, sub: '', catalyst: false }))
 );
 
-const DENSITY_MAP = Object.freeze({ HDI: 1.05, MDI: 1.23, BDO: 1.017, TEA: 0.726, EDA: 0.899, 'EDA·H2O': 0.96, DMF: 0.944, NEP: 0.994, NMP: 1.028 });
-const ML_KEYWORDS = Object.freeze(['HDI', 'MDI', 'BDO', 'TEA', 'EDA', 'EDA·H2O', 'DMF', 'NEP', 'NMP']);
+const STANDARD_WPU_STEPS = Object.freeze([
+  { id: 's1', title: '1. 多元醇脱水与预聚', sub: '多元醇 + 异氰酸酯反应生成预聚体', catalyst: true },
+  { id: 's2', title: '2. 亲水扩链反应',     sub: '加入 DMPA/DMBA 及小分子扩链剂', catalyst: false },
+  { id: 's3', title: '3. 调温降粘',         sub: '降温并补加丙酮/溶剂调节粘度', catalyst: false },
+  { id: 's4', title: '4. 中和成盐',         sub: '加入 TEA 中和羧基，充分搅拌', catalyst: false },
+  { id: 's5', title: '5. 高速剪切乳化',     sub: '缓慢/分批加入去离子水高速分散', catalyst: false },
+  { id: 's6', title: '6. 后扩链与后处理',   sub: '滴加胺类扩链剂并减压脱除溶剂', catalyst: false },
+]);
+
+const DENSITY_MAP = Object.freeze({
+  HDI: 1.05, HMDI: 1.066, MDI: 1.23, TDI: 1.22,
+  BDO: 1.017, DEG: 1.118, TEA: 0.726,
+  EDA: 0.899, 'EDA·H2O': 0.96, IPDA: 0.924, DETA: 0.955,
+  DMF: 0.944, NEP: 0.994, NMP: 1.028, '丙酮': 0.784,
+});
+const ML_KEYWORDS = Object.freeze(['HDI', 'HMDI', 'MDI', 'TDI', 'BDO', 'DEG', 'TEA', 'EDA', 'EDA·H2O', 'IPDA', 'DETA', 'DMF', 'NEP', 'NMP']);
 
 const BUILTIN_PRICE_PRESETS = Object.freeze({
   '参考低价 (2026.04)': Object.freeze({
-    'PCD-2000': 14500, 'PCD-1000': 15500, 'PTMEG-2000': 17500, 'PCL-2000': 22500,
-    'PPG-2000': 9000, 'PEG-2000': 9500, 'PEG-1000': 10000,
-    'IPDI': 32000, 'HDI': 28500, 'MDI': 16000,
+    'PCD-2000': 14500, 'PCD-1000': 15500, 'PTMEG-2000': 17500, 'PTMEG-1000': 18500, 'PCL-2000': 22500,
+    'PPG-2000': 9000, 'PPG-1000': 9500, 'PEG-2000': 9500, 'PEG-1000': 10000,
+    'IPDI': 32000, 'HDI': 28500, 'HMDI': 42000, 'MDI': 16000, 'TDI': 14500,
     'DMPA': 22000, 'DMBA': 45000,
-    'BDO': 8500, 'TMP': 12500, 'EDA': 15000, 'EDA·H2O': 12000,
+    'BDO': 8500, 'HDO': 22000, 'DEG': 6000, 'TMP': 12500, 'EDA': 15000, 'EDA·H2O': 12000, 'IPDA': 26000, 'DETA': 24000,
     'TEA': 16500, 'T9': 58000, 'DBTDL': 65000,
     'DMF': 5500, 'NEP': 9500, 'NMP': 8500, '丙酮': 6800,
   }),
   '参考中价 (2026.04)': Object.freeze({
-    'PCD-2000': 16250, 'PCD-1000': 17500, 'PTMEG-2000': 19000, 'PCL-2000': 24250,
-    'PPG-2000': 9750, 'PEG-2000': 10500, 'PEG-1000': 11000,
-    'IPDI': 34000, 'HDI': 30750, 'MDI': 17250,
+    'PCD-2000': 16250, 'PCD-1000': 17500, 'PTMEG-2000': 19000, 'PTMEG-1000': 20000, 'PCL-2000': 24250,
+    'PPG-2000': 9750, 'PPG-1000': 10200, 'PEG-2000': 10500, 'PEG-1000': 11000,
+    'IPDI': 34000, 'HDI': 30750, 'HMDI': 46000, 'MDI': 17250, 'TDI': 15800,
     'DMPA': 24500, 'DMBA': 50000,
-    'BDO': 9000, 'TMP': 13250, 'EDA': 16500, 'EDA·H2O': 13000,
+    'BDO': 9000, 'HDO': 24500, 'DEG': 6600, 'TMP': 13250, 'EDA': 16500, 'EDA·H2O': 13000, 'IPDA': 29000, 'DETA': 26500,
     'TEA': 17250, 'T9': 61500, 'DBTDL': 71500,
     'DMF': 6000, 'NEP': 10500, 'NMP': 9200, '丙酮': 7200,
   }),
   '参考高价 (2026.04)': Object.freeze({
-    'PCD-2000': 18000, 'PCD-1000': 19500, 'PTMEG-2000': 20500, 'PCL-2000': 26000,
-    'PPG-2000': 10500, 'PEG-2000': 11500, 'PEG-1000': 12000,
-    'IPDI': 36000, 'HDI': 33000, 'MDI': 18500,
+    'PCD-2000': 18000, 'PCD-1000': 19500, 'PTMEG-2000': 20500, 'PTMEG-1000': 22000, 'PCL-2000': 26000,
+    'PPG-2000': 10500, 'PPG-1000': 11000, 'PEG-2000': 11500, 'PEG-1000': 12000,
+    'IPDI': 36000, 'HDI': 33000, 'HMDI': 50000, 'MDI': 18500, 'TDI': 17200,
     'DMPA': 27000, 'DMBA': 55000,
-    'BDO': 9500, 'TMP': 14000, 'EDA': 18000, 'EDA·H2O': 14000,
+    'BDO': 9500, 'HDO': 27000, 'DEG': 7200, 'TMP': 14000, 'EDA': 18000, 'EDA·H2O': 14000, 'IPDA': 32000, 'DETA': 29000,
     'TEA': 18000, 'T9': 65000, 'DBTDL': 78000,
     'DMF': 6500, 'NEP': 11500, 'NMP': 10000, '丙酮': 7600,
   }),
@@ -2266,6 +2568,11 @@ let stepCollapsed = {};
 let historyData    = [];
 let selectedReport = null;
 let batchTxtFiles  = [];
+let selectedHistoryIds = new Set();
+let _customPresetsCache = null;
+let _uidCounter = 0;
+let scaleMode = 'factor';
+let costMode = 'theory';
 
 // Photo upload state
 let currentPhotoStep = null;
@@ -2339,7 +2646,60 @@ function calcEquiv(rList, useActual = false) {
     rVal:     ohEq > 0 ? ncoEq / ohEq : 0,
     hsc:      polymerMass > 0 ? (hardMass / polymerMass) * 100 : 0,
     hydroPct: solidMass   > 0 ? (hydroMass / solidMass) * 100 : 0,
+    ncoPct:   (ncoEq > ohEq && polymerMass > 0) ? ((ncoEq - ohEq) * 42.02 / polymerMass) * 100 : 0,
+    shRatio:  (hardMass > 0 && polyolMass > 0) ? (polyolMass / hardMass) : 0,
   };
+}
+
+/** Unified legacy migration helper (EDA chain -> amine, numeric coercion) */
+function migrateReagents(list) {
+  if (!Array.isArray(list)) return [];
+  return list.map(r => {
+    const out = (r.name === 'EDA' && r.type === 'chain') ? { ...r, type: 'amine' } : { ...r };
+    if (out.eq === undefined && out.mass && out.mw) out.eq = calcEqSingle(out.mass, out.mw, out.f);
+    return out;
+  });
+}
+
+/** Generate collision-safe numeric ID */
+function nextUid() {
+  const now = Date.now();
+  _uidCounter = now > _uidCounter ? now : _uidCounter + 1;
+  return _uidCounter;
+}
+
+/** Current time formatted as HH:MM */
+function nowHHMM() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+/** Elapsed minutes label between two HH:MM strings */
+function calcTimeDuration(start, end) {
+  if (!start || !end) return '';
+  const [sh, sm] = start.split(':').map(Number);
+  const [eh, em] = end.split(':').map(Number);
+  if ([sh, sm, eh, em].some(isNaN)) return '';
+  let diff = (eh * 60 + em) - (sh * 60 + sm);
+  if (diff < 0) diff += 1440; // overnight experiment
+  if (diff === 0) return '';
+  const h = Math.floor(diff / 60), m = diff % 60;
+  return h > 0 ? `${h}h ${m}min` : `${m} min`;
+}
+
+/** Update header auto-save indicator */
+function setSaveStatus(state) {
+  const el = document.getElementById('save-status');
+  const txt = document.getElementById('save-status-text');
+  if (!el || !txt) return;
+  el.classList.remove('saving', 'saved');
+  if (state === 'saving') {
+    el.classList.add('saving');
+    txt.textContent = '保存中…';
+  } else {
+    el.classList.add('saved');
+    txt.textContent = '已保存';
+  }
 }
 
 /** Equivalents for a single reagent */
@@ -2374,16 +2734,22 @@ async function init() {
 
   await WPU_DB.init().catch(console.error);
 
-  initExperiments();
+  const hadLocalExps = await initExperiments();
 
   await loadProcessStepsFromDB();
   await loadHistory();
   await loadPrices();
 
-  // Try to restore previously-cached state (legacy path, overrides experiment data)
+  // Restore legacy IndexedDB current/state when localStorage had no experiments
+  // or when cached state matches current experiment and is strictly newer (e.g. localStorage quota overflow)
   const cached = await WPU_DB.get('current', 'state').catch(() => null);
   if (cached) {
-    try { loadState(cached); } catch (e) { console.warn('Failed to restore cached state', e); }
+    const activeExp = experiments.find(e => e.id === currentExpId);
+    const activeEmpty = !activeExp || (!activeExp.reagents?.length && !Object.keys(activeExp.stepData || {}).length);
+    const cachedNewer = cached.savedAt && activeExp?.updatedAt && cached.savedAt > activeExp.updatedAt && cached.expId === activeExp.expId;
+    if (!hadLocalExps || activeEmpty || cachedNewer) {
+      try { loadState(cached); saveCurrentExperiment(); } catch (e) { console.warn('Failed to restore cached state', e); }
+    }
   }
 
   await renderPresetBtns();
@@ -2395,6 +2761,7 @@ async function init() {
   switchPage(savedPage);
 
   checkCardCompletion();
+  setSaveStatus('saved');
 }
 
 /* ════════════════════════════════════════════════════
@@ -2415,6 +2782,12 @@ function bindStaticEvents() {
 
   // Formula page
   document.getElementById('add-reagent-btn').addEventListener('click', addReagent);
+  document.getElementById('add-mass').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addReagent(); } });
+  document.getElementById('gs-val').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); goalSeek(); } });
+  document.getElementById('preset-search')?.addEventListener('input', debounce(() => renderPresetBtns(), 120));
+  document.getElementById('scale-formula-btn')?.addEventListener('click', openScaleModal);
+  document.getElementById('fill-actual-btn')?.addEventListener('click', fillActualFromTheory);
+  document.getElementById('scale-input-val')?.addEventListener('input', updateScalePreview);
   document.getElementById('clear-all-btn').addEventListener('click', () => {
     if (!confirm('确定清空所有原料？')) return;
     reagents = [];
@@ -2422,18 +2795,48 @@ function bindStaticEvents() {
   });
 
   document.getElementById('add-unit').addEventListener('change', toggleDensityField);
-  document.getElementById('sc-slider').addEventListener('input', e => updateSolidContent(e.target.value));
-  document.getElementById('sc-actual-water').addEventListener('input', () => { onActualWaterInput(); autoSave(); });
+  document.getElementById('sc-slider').addEventListener('input', e => { updateSolidContent(e.target.value); autoSave(); });
+  document.getElementById('sc-input')?.addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    if (!isNaN(v) && v >= 5 && v <= 80) { updateSolidContent(v); autoSave(); }
+  });
+  document.querySelectorAll('[data-sc-preset]').forEach(btn => {
+    btn.addEventListener('click', () => { updateSolidContent(parseFloat(btn.dataset.scPreset)); autoSave(); });
+  });
+  document.getElementById('sc-actual-water').addEventListener('input', () => { onActualWaterInput(); checkCardCompletion(); autoSave(); });
   document.getElementById('goal-seek-btn').addEventListener('click', goalSeek);
 
   // Process page
   document.getElementById('add-step-btn').addEventListener('click', openAddStepModal);
+  document.getElementById('apply-wpu-template-btn')?.addEventListener('click', applyStandardWpuTemplate);
 
   // Database page
-  document.getElementById('db-search').addEventListener('input', filterHistory);
+  document.getElementById('db-search').addEventListener('input', debounce(filterHistory, 150));
   document.getElementById('db-sort').addEventListener('change', filterHistory);
   document.getElementById('import-file').addEventListener('change', e => importJSON(e.target));
   document.getElementById('history-import-file').addEventListener('change', e => importAllHistory(e.target));
+  document.getElementById('full-backup-import-file')?.addEventListener('change', e => importFullBackup(e.target));
+  document.getElementById('db-select-all')?.addEventListener('change', e => toggleSelectAllHistory(e.target.checked));
+
+  // Database table delegated click (fixes double-listener bug!)
+  document.getElementById('db-body').addEventListener('click', e => {
+    const chk = e.target.closest('input.db-row-chk');
+    if (chk) {
+      e.stopPropagation();
+      toggleSelectHistory(chk.dataset.id, chk.checked);
+      return;
+    }
+    const btn = e.target.closest('button[data-action]');
+    if (btn) {
+      e.stopPropagation();
+      if (btn.dataset.action === 'edit') loadFromHistory(btn.dataset.id);
+      if (btn.dataset.action === 'dup')  duplicateHistoryToTab(btn.dataset.id);
+      if (btn.dataset.action === 'del')  deleteHistoryItem(btn.dataset.id);
+      return;
+    }
+    const tr = e.target.closest('tr[data-exp-id]');
+    if (tr) viewReport(tr.dataset.expId);
+  });
 
   // Drag & Drop import
   const dropZone = document.getElementById('drop-zone');
@@ -2575,6 +2978,7 @@ function bindStaticEvents() {
     drawHeatmap();
   });
   document.getElementById('sweep-contour-show').addEventListener('change', () => drawHeatmap());
+  document.getElementById('sweep-window-show')?.addEventListener('change', () => drawHeatmap());
 
   // ── Parameter scan mode events ──
   document.getElementById('mode-reagent').addEventListener('click', () => setSweepMode('reagent'));
@@ -2627,20 +3031,53 @@ function bindStaticEvents() {
       if (e.target === overlay) overlay.classList.remove('open');
     });
   });
+
+  // Global keyboard shortcuts (Ctrl/Cmd+S save, Esc close modals/lightbox)
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      saveCurrentToHistory();
+    } else if (e.key === 'Escape') {
+      closeLightbox();
+      document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+      document.getElementById('sidebar')?.classList.remove('open');
+      document.getElementById('sidebar-overlay')?.classList.remove('show');
+    }
+  });
+
+  // Report photo lightbox click delegation
+  document.getElementById('report-content')?.addEventListener('click', e => {
+    const img = e.target.closest('.rpt-photo img');
+    if (!img) return;
+    const cap = img.closest('.rpt-photo')?.querySelector('.rpt-photo-cap')?.textContent || img.alt || '';
+    openLightbox(img.src, cap);
+  });
 }
 
 /* ════════════════════════════════════════════════════
    SECTION 7 — Multi-Experiment Management
 ════════════════════════════════════════════════════ */
-function initExperiments() {
+async function initExperiments() {
+  let hadLocal = false;
   try {
     const saved = localStorage.getItem('wpu-experiments');
-    if (saved) experiments = JSON.parse(saved);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length) { experiments = parsed; hadLocal = true; }
+    }
   } catch (e) {
     experiments = [];
   }
 
-  const savedId = localStorage.getItem('wpu-current-exp-id');
+  // Fallback to IndexedDB full-capacity experiments backup (e.g. if localStorage quota exceeded or cleared)
+  if (!experiments.length) {
+    try {
+      const backup = await WPU_DB.get('config', 'experimentsBackup');
+      if (Array.isArray(backup) && backup.length) { experiments = backup; hadLocal = true; }
+    } catch {}
+  }
+
+  const savedId = localStorage.getItem('wpu-current-exp-id') || await WPU_DB.get('config', 'currentExpId').catch(() => null);
   if (savedId && experiments.find(e => e.id === savedId)) {
     currentExpId = savedId;
   }
@@ -2653,6 +3090,7 @@ function initExperiments() {
 
   loadCurrentExperimentData();
   renderExpTabs();
+  return hadLocal;
 }
 
 /** Create a fresh experiment object with default values */
@@ -2725,20 +3163,47 @@ function saveCurrentExperiment() {
   if (!currentExpId) return;
   const exp = experiments.find(e => e.id === currentExpId);
   if (!exp) return;
+  const expIdEl = document.getElementById('exp-id');
+  const expDateEl = document.getElementById('exp-date');
+  const expOpEl = document.getElementById('exp-operator');
+  const expNoteEl = document.getElementById('exp-note');
+  const awEl = document.getElementById('sc-actual-water');
   Object.assign(exp, {
-    reagents:      [...reagents],
+    reagents:      reagents.map(r => ({ ...r })),
     solidContent,
     stepData:      structuredClone ? structuredClone(stepData) : JSON.parse(JSON.stringify(stepData)),
-    processSteps:  [...processSteps],
+    processSteps:  processSteps.map(s => ({ ...s })),
     stepCollapsed: { ...stepCollapsed },
-    expId:         document.getElementById('exp-id')?.value       || exp.expId,
-    expDate:       document.getElementById('exp-date')?.value     || exp.expDate,
-    expOperator:   document.getElementById('exp-operator')?.value || exp.expOperator,
-    expNote:       document.getElementById('exp-note')?.value     || exp.expNote,
-    actualWater:   document.getElementById('sc-actual-water')?.value || exp.actualWater,
+    expId:         expIdEl   ? expIdEl.value   : exp.expId,
+    expDate:       expDateEl ? expDateEl.value : exp.expDate,
+    expOperator:   expOpEl   ? expOpEl.value   : exp.expOperator,
+    expNote:       expNoteEl ? expNoteEl.value : exp.expNote,
+    actualWater:   awEl      ? awEl.value      : (exp.actualWater ?? ''),
     updatedAt:     new Date().toISOString(),
   });
   persistExperiments();
+}
+
+function duplicateCurrentExperiment() {
+  saveCurrentExperiment();
+  const src = experiments.find(e => e.id === currentExpId);
+  const fresh = makeDefaultExp();
+  if (src) {
+    fresh.expOperator = src.expOperator || '';
+    fresh.expNote = src.expNote ? `${src.expNote} (复制)` : '';
+    fresh.reagents = migrateReagents(src.reagents || []).map(r => ({
+      ...r, id: nextUid(), actual: '', actualVol: '',
+    }));
+    fresh.solidContent = src.solidContent ?? 30;
+    fresh.processSteps = (src.processSteps || DEFAULT_PROCESS_STEPS).map(s => ({ ...s }));
+  }
+  experiments.push(fresh);
+  currentExpId = fresh.id;
+  persistExperiments();
+  loadCurrentExperimentData();
+  renderExpTabs();
+  switchPage('formula');
+  toast(`已复制配方到新实验 ${fresh.expId}（实际称量已清零）`, 'success');
 }
 
 function loadCurrentExperimentData() {
@@ -2768,11 +3233,27 @@ function loadCurrentExperimentData() {
 }
 
 function persistExperiments() {
+  // Always mirror to IndexedDB (unlimited photo capacity)
+  WPU_DB.set('config', 'experimentsBackup', experiments).catch(() => {});
+  WPU_DB.set('config', 'currentExpId', currentExpId).catch(() => {});
   try {
     localStorage.setItem('wpu-experiments', JSON.stringify(experiments));
     localStorage.setItem('wpu-current-exp-id', currentExpId);
   } catch (e) {
-    console.warn('localStorage quota exceeded', e);
+    // If photos exceed localStorage 5MB quota, store lightweight copy without photo base64 in localStorage
+    try {
+      const lite = experiments.map(exp => {
+        const copy = { ...exp, stepData: {} };
+        for (const [k, v] of Object.entries(exp.stepData || {})) {
+          copy.stepData[k] = v?.photos ? { ...v, photos: [] } : v;
+        }
+        return copy;
+      });
+      localStorage.setItem('wpu-experiments', JSON.stringify(lite));
+      localStorage.setItem('wpu-current-exp-id', currentExpId);
+    } catch {
+      console.warn('localStorage quota exceeded; backed up in IndexedDB', e);
+    }
   }
 }
 
@@ -2850,7 +3331,17 @@ function initTheme() {
 }
 function setTheme(t)    { applyTheme(t); localStorage.setItem('wpu-theme', t); }
 function toggleTheme()  { setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
-function applyTheme(t)  { document.documentElement.setAttribute('data-theme', t); }
+function applyTheme(t)  {
+  document.documentElement.setAttribute('data-theme', t);
+  const btn = document.getElementById('theme-toggle-btn');
+  if (btn) btn.textContent = t === 'dark' ? '☀️' : '🌙';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', t === 'dark' ? '#0f172a' : '#3b82f6');
+  // Redraw heatmap if sweep page is active so canvas colors match theme
+  if (document.getElementById('page-sweep')?.classList.contains('active')) {
+    drawHeatmap();
+  }
+}
 
 function initFontScale() { setFontScale(localStorage.getItem('wpu-font-scale') || '100', false); }
 function updateFontScale(v) { setFontScale(v, true); }
@@ -2898,13 +3389,32 @@ const _cardCollapsed = (() => {
   if (saved) {
     try { return JSON.parse(saved); } catch { return {}; }
   }
-  // 默认所有 card 都折叠
+  // 首次使用时展开核心操作卡片，避免全折叠空白感
+  const defaultOpen = new Set(['basic-info', 'add-reagent', 'current-formula', 'solid-content', 'cost-prices', 'sweep-select', 'sweep-heatmap', 'interface-settings']);
   const defaults = {};
   document.querySelectorAll('.card[data-card]').forEach(card => {
-    defaults[card.dataset.card] = true;
+    defaults[card.dataset.card] = !defaultOpen.has(card.dataset.card);
   });
   return defaults;
 })();
+
+function toggleAllFormulaCards() {
+  const cards = Array.from(document.querySelectorAll('#page-formula .card[data-card]'));
+  const anyCollapsed = cards.some(c => c.classList.contains('collapsed'));
+  cards.forEach(c => {
+    c.classList.toggle('collapsed', !anyCollapsed);
+    _cardCollapsed[c.dataset.card] = !anyCollapsed;
+  });
+  try { localStorage.setItem('wpu-card-collapse', JSON.stringify(_cardCollapsed)); } catch {}
+  checkCardCompletion();
+}
+
+function toggleAllProcessSteps() {
+  const cards = Array.from(document.querySelectorAll('#process-steps .step-card'));
+  const anyCollapsed = cards.some(c => c.classList.contains('collapsed'));
+  processSteps.forEach(s => { stepCollapsed[s.id] = !anyCollapsed; });
+  cards.forEach(c => c.classList.toggle('collapsed', !anyCollapsed));
+}
 
 function applyCardCollapse() {
   document.querySelectorAll('.card[data-card]').forEach(card => {
@@ -3004,27 +3514,42 @@ function checkCardCompletion() {
 /* ════════════════════════════════════════════════════
    SECTION 11 — Custom Presets
 ════════════════════════════════════════════════════ */
-async function getCustomPresets()    { return await WPU_DB.get('presets', 'list')  || []; }
-async function saveCustomPresets(p)  { await WPU_DB.set('presets', 'list', p); }
+async function getCustomPresets() {
+  if (_customPresetsCache !== null) return _customPresetsCache;
+  _customPresetsCache = (await WPU_DB.get('presets', 'list')) || [];
+  return _customPresetsCache;
+}
+async function saveCustomPresets(p) {
+  _customPresetsCache = p;
+  await WPU_DB.set('presets', 'list', p);
+}
 
 async function renderPresetBtns() {
   const c    = document.getElementById('preset-btns');
   const frag = document.createDocumentFragment();
+  const q    = (document.getElementById('preset-search')?.value || '').trim().toLowerCase();
 
   const customs = await getCustomPresets();
-  const allPresets = [...BUILTIN_PRESETS, ...customs.map((p, i) => ({...p, _customIdx: i}))];
+  const allPresets = [...BUILTIN_PRESETS, ...customs.map((p, i) => ({ ...p, _customIdx: i }))];
 
   const typeOrder = ['polyol', 'iso', 'chain', 'amine', 'hydro', 'solvent', 'other'];
   const groups = {};
   typeOrder.forEach(t => { groups[t] = []; });
   allPresets.forEach(p => {
     const t = p.type || 'other';
+    if (q) {
+      const matchName = (p.name || '').toLowerCase().includes(q);
+      const matchType = (TYPE_NAME[t] || '').toLowerCase().includes(q);
+      if (!matchName && !matchType) return;
+    }
     if (!groups[t]) groups[t] = [];
     groups[t].push(p);
   });
 
+  let matchedCount = 0;
   typeOrder.forEach(type => {
     if (!groups[type].length) return;
+    matchedCount += groups[type].length;
     groups[type].sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
     const label = document.createElement('div');
@@ -3036,6 +3561,7 @@ async function renderPresetBtns() {
       if (p._customIdx !== undefined) {
         const b = document.createElement('button');
         b.className = 'preset-pill preset-pill-custom';
+        b.title = `MW: ${p.mw}, f: ${p.f}${p.density ? `, ρ: ${p.density}` : ''}`;
         b.addEventListener('click', () => fillPreset(p));
         const nameNode = document.createTextNode(p.name);
         const del = document.createElement('span');
@@ -3048,12 +3574,20 @@ async function renderPresetBtns() {
       } else {
         const b = document.createElement('button');
         b.className = 'preset-pill';
+        b.title = `MW: ${p.mw}, f: ${p.f}`;
         b.textContent = p.name;
         b.addEventListener('click', () => fillPreset(p));
         frag.appendChild(b);
       }
     });
   });
+
+  if (q && matchedCount === 0) {
+    const empty = document.createElement('div');
+    empty.style.cssText = 'font-size:var(--f-xs);color:var(--text3);padding:4px 0;';
+    empty.textContent = `未找到匹配 “${q}” 的预设`;
+    frag.appendChild(empty);
+  }
 
   const add  = document.createElement('button');
   add.className   = 'preset-pill preset-pill-add';
@@ -3263,7 +3797,7 @@ function addReagent() {
   const vol  = unit === 'mL' ? rawAmt : null;
 
   reagents.push({
-    id: Date.now(), name, type, mw, f, unit,
+    id: nextUid(), name, type, mw, f, unit,
     density: unit === 'mL' ? density : null,
     vol, mass, actual: '', actualVol: '',
     eq: calcEqSingle(mass, mw, f),
@@ -3289,6 +3823,38 @@ function removeReagent(id) {
   renderReagents(); updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); autoSave();
 }
 
+function _syncReagentCardBadges(r) {
+  const eqEl = document.getElementById(`eq-${r.id}`);
+  if (eqEl) {
+    eqEl.textContent = r.eq === null ? '不参与当量' : `Eq=${r.eq.toFixed(2)}`;
+    eqEl.className   = `reagent-eq-badge ${r.eq === null ? 'none' : 'has'}`;
+  }
+  const amtEl = document.getElementById(`amt-${r.id}`);
+  if (amtEl) {
+    const hasAc = parseFloat(r.actual) > 0;
+    const thTxt = r.unit === 'mL' && r.vol ? `${fmt(r.vol)} mL` : `${fmt(r.mass)} g`;
+    amtEl.textContent = hasAc ? `${thTxt} ✓` : thTxt;
+    amtEl.classList.toggle('has-actual', hasAc);
+  }
+  const hintEl = document.getElementById(`hint-${r.id}`);
+  if (hintEl && r.unit === 'mL') {
+    hintEl.textContent = `理论质量 ${r.mass.toFixed(2)} g${r.actual ? ` · 实际质量 ${parseFloat(r.actual).toFixed(2)} g` : ''}`;
+  }
+  const devEl = document.getElementById(`dev-${r.id}`);
+  if (devEl) {
+    const ac = parseFloat(r.actual);
+    if (!isNaN(ac) && ac > 0 && r.mass > 0) {
+      const pct = ((ac - r.mass) / r.mass) * 100;
+      const sign = pct >= 0 ? '+' : '';
+      devEl.textContent = `称量偏差：${sign}${pct.toFixed(2)}%（${sign}${(ac - r.mass).toFixed(3)} g）`;
+      devEl.className = `reagent-dev ${Math.abs(pct) > 2 ? 'warn' : 'good'}`;
+      devEl.style.display = 'block';
+    } else {
+      devEl.style.display = 'none';
+    }
+  }
+}
+
 function updateReagentField(id, field, val) {
   const r = reagents.find(x => x.id === id);
   if (!r) return;
@@ -3300,13 +3866,8 @@ function updateReagentField(id, field, val) {
         if (r.unit === 'mL') { r.vol = v; r.mass = v * (r.density || 1); }
         else { r.mass = v; }
         r.eq = calcEqSingle(r.mass, r.mw, r.f);
-        // Update only the eq badge, avoid full re-render
-        const eqEl = document.getElementById(`eq-${id}`);
-        if (eqEl) {
-          eqEl.textContent = r.eq === null ? '不参与当量' : `Eq=${r.eq.toFixed(2)}`;
-          eqEl.className   = `reagent-eq-badge ${r.eq === null ? 'none' : 'has'}`;
-        }
-        updateSummary(); updateSolidContent(solidContent); checkCardCompletion(); autoSave();
+        _syncReagentCardBadges(r);
+        updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); checkCardCompletion(); autoSave();
       }
       break;
     }
@@ -3318,7 +3879,8 @@ function updateReagentField(id, field, val) {
       } else {
         r.actual = val;
       }
-      updateSummary(); checkCardCompletion(); autoSave();
+      _syncReagentCardBadges(r);
+      updateSummary(); updateSolidContent(solidContent); checkCardCompletion(); autoSave();
       break;
     }
     case 'density': {
@@ -3326,8 +3888,13 @@ function updateReagentField(id, field, val) {
       if (!isNaN(v) && v > 0) {
         r.density = v;
         if (r.unit === 'mL' && r.vol) r.mass = r.vol * v;
+        if (r.unit === 'mL' && r.actualVol) {
+          const av = parseFloat(r.actualVol);
+          if (!isNaN(av) && av > 0) r.actual = String(av * v);
+        }
         r.eq = calcEqSingle(r.mass, r.mw, r.f);
-        updateSummary(); updateSolidContent(solidContent); checkCardCompletion(); autoSave();
+        _syncReagentCardBadges(r);
+        updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); checkCardCompletion(); autoSave();
       }
       break;
     }
@@ -3337,11 +3904,114 @@ function updateReagentField(id, field, val) {
       if (!isNaN(v) && (field === 'f' ? v >= 0 : v > 0)) {
         r[field] = v;
         r.eq     = calcEqSingle(r.mass, r.mw, r.f);
-        updateSummary(); updateSolidContent(solidContent); checkCardCompletion(); autoSave();
+        _syncReagentCardBadges(r);
+        updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); checkCardCompletion(); autoSave();
       }
       break;
     }
   }
+}
+
+function fillActualFromTheory() {
+  if (!reagents.length) { toast('请先添加原料', 'error'); return; }
+  let filled = 0;
+  for (const r of reagents) {
+    if (r.unit === 'mL') {
+      if (!r.actualVol && r.vol) {
+        r.actualVol = String(Number(r.vol.toFixed(3)));
+        r.actual = String(r.mass);
+        filled++;
+      }
+    } else if (!r.actual && r.mass) {
+      r.actual = String(Number(r.mass.toFixed(3)));
+      filled++;
+    }
+  }
+  const awEl = document.getElementById('sc-actual-water');
+  const sm = solidMassOf(reagents);
+  if (awEl && !awEl.value && sm > 0 && solidContent > 0) {
+    awEl.value = (sm * (100 - solidContent) / solidContent).toFixed(2);
+    filled++;
+  }
+  if (!filled) { toast('所有实际用量已填写'); return; }
+  renderReagents(); updateSummary(); updateSolidContent(solidContent); checkCardCompletion(); autoSave();
+  toast(`已按理论值填入 ${filled} 项实际用量`, 'success');
+}
+
+/* ── Formula Scaling ── */
+function openScaleModal() {
+  if (!reagents.length) { toast('请先添加原料', 'error'); return; }
+  scaleMode = 'factor';
+  setScaleMode('factor');
+  document.getElementById('scale-input-val').value = '2';
+  updateScalePreview();
+  openModal('scale-modal');
+}
+
+function setScaleMode(mode) {
+  scaleMode = mode;
+  document.querySelectorAll('[data-scale-mode]').forEach(b => b.classList.toggle('active', b.dataset.scaleMode === mode));
+  document.getElementById('scale-quick-factors').style.display = mode === 'factor' ? 'flex' : 'none';
+  const lbl = document.getElementById('scale-input-label');
+  const inp = document.getElementById('scale-input-val');
+  const sm = solidMassOf(reagents);
+  const em = sm > 0 ? sm * 100 / (solidContent || 30) : 0;
+  if (mode === 'factor') {
+    lbl.textContent = '缩放倍率（如 0.5 / 2 / 5）';
+    inp.placeholder = '如 2';
+    inp.value = '2';
+  } else if (mode === 'solid') {
+    lbl.textContent = `目标固体总质量 (g) — 当前 ${sm.toFixed(2)} g`;
+    inp.placeholder = '如 50';
+    inp.value = sm > 0 ? (Math.round(sm * 2)).toString() : '50';
+  } else {
+    lbl.textContent = `目标乳液总质量 (g，按 ${solidContent}% 固含) — 当前 ${em.toFixed(2)} g`;
+    inp.placeholder = '如 100';
+    inp.value = '100';
+  }
+  updateScalePreview();
+}
+
+function setScaleVal(v) {
+  document.getElementById('scale-input-val').value = String(v);
+  updateScalePreview();
+}
+
+function _computeScaleFactor() {
+  const val = parseFloat(document.getElementById('scale-input-val').value);
+  if (isNaN(val) || val <= 0) return null;
+  const sm = solidMassOf(reagents);
+  if (scaleMode === 'factor') return val;
+  if (sm <= 0) return null;
+  if (scaleMode === 'solid') return val / sm;
+  const targetSolid = val * (solidContent || 30) / 100;
+  return targetSolid / sm;
+}
+
+function updateScalePreview() {
+  const el = document.getElementById('scale-preview');
+  const factor = _computeScaleFactor();
+  if (!factor || factor <= 0) {
+    el.textContent = '请输入有效正数以预览缩放结果';
+    return;
+  }
+  const sm = solidMassOf(reagents);
+  const newSm = sm * factor;
+  const newWater = newSm * (100 - solidContent) / solidContent;
+  el.textContent = `倍率 ×${factor.toFixed(3)}  |  固体 ${sm.toFixed(2)}g → ${newSm.toFixed(2)}g  |  理论加水 ${newWater.toFixed(2)}g  |  乳液 ${(newSm + newWater).toFixed(2)}g（R值与HSC保持不变）`;
+}
+
+function applyFormulaScale() {
+  const factor = _computeScaleFactor();
+  if (!factor || factor <= 0) { toast('请输入有效的缩放数值', 'error'); return; }
+  for (const r of reagents) {
+    r.mass = Number((r.mass * factor).toFixed(4));
+    if (r.unit === 'mL' && r.vol) r.vol = Number((r.vol * factor).toFixed(4));
+    r.eq = calcEqSingle(r.mass, r.mw, r.f);
+  }
+  closeModal('scale-modal');
+  renderReagents(); updateSummary(); updateSolidContent(solidContent); updateGoalSeekReagents(); refreshAllReagentTags(); autoSave();
+  toast(`配方已按 ×${factor.toFixed(3)} 等比缩放`, 'success');
 }
 
 function renderReagents() {
@@ -3376,6 +4046,13 @@ function renderReagents() {
     nameEl.className   = 'reagent-name';
     nameEl.textContent = r.name;
 
+    const amtPill = document.createElement('span');
+    const hasAc = parseFloat(r.actual) > 0;
+    const thTxt = r.unit === 'mL' && r.vol ? `${fmt(r.vol)} mL` : `${fmt(r.mass)} g`;
+    amtPill.id = `amt-${r.id}`;
+    amtPill.className = `reagent-amt-pill${hasAc ? ' has-actual' : ''}`;
+    amtPill.textContent = hasAc ? `${thTxt} ✓` : thTxt;
+
     const eqBadge = document.createElement('span');
     eqBadge.id        = `eq-${r.id}`;
     eqBadge.className = `reagent-eq-badge ${eqClass}`;
@@ -3387,7 +4064,7 @@ function renderReagents() {
     delBtn.textContent   = '✕';
     delBtn.dataset.delId = r.id;
 
-    hdr.append(chev, badge, nameEl, eqBadge, delBtn);
+    hdr.append(chev, badge, nameEl, amtPill, eqBadge, delBtn);
 
     // Body
     const body = document.createElement('div');
@@ -3424,10 +4101,25 @@ function renderReagents() {
 
     if (r.unit === 'mL') {
       const hint = document.createElement('div');
-      hint.style.cssText    = 'font-family:var(--sans);font-size:var(--f-xs);color:var(--text3);margin-top:2px;';
+      hint.id               = `hint-${r.id}`;
+      hint.style.cssText    = 'font-family:var(--mono);font-size:var(--f-xs);color:var(--text3);margin-top:2px;';
       hint.textContent      = `理论质量 ${r.mass.toFixed(2)} g${r.actual ? ` · 实际质量 ${parseFloat(r.actual).toFixed(2)} g` : ''}`;
       body.appendChild(hint);
     }
+
+    const dev = document.createElement('div');
+    dev.id = `dev-${r.id}`;
+    const acVal = parseFloat(r.actual);
+    if (!isNaN(acVal) && acVal > 0 && r.mass > 0) {
+      const pct = ((acVal - r.mass) / r.mass) * 100;
+      const sign = pct >= 0 ? '+' : '';
+      dev.className = `reagent-dev ${Math.abs(pct) > 2 ? 'warn' : 'good'}`;
+      dev.textContent = `称量偏差：${sign}${pct.toFixed(2)}%（${sign}${(acVal - r.mass).toFixed(3)} g）`;
+    } else {
+      dev.className = 'reagent-dev';
+      dev.style.display = 'none';
+    }
+    body.appendChild(dev);
 
     wrap.append(hdr, body);
     frag.appendChild(wrap);
@@ -3446,22 +4138,96 @@ function updateSummary() {
   const ac        = calcEquiv(reagents, true);
   const hasActual = reagents.some(r => parseFloat(r.actual) > 0);
 
-  function set(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
+  function set(id, val, cls) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = val;
+    if (cls !== undefined) {
+      el.classList.remove('good', 'warn', 'bad', 'cyan');
+      if (cls) el.classList.add(cls);
+    }
+  }
+
+  const rCls = th.rVal <= 0 ? '' : (th.rVal < 0.98 ? 'bad' : th.rVal > 1.25 ? 'warn' : 'good');
 
   set('s-nco-eq',       th.ncoEq > 0 ? fmt(th.ncoEq)  : '—');
   set('s-nco-eq-a',     hasActual && ac.ncoEq > 0 ? fmt(ac.ncoEq) : '—');
   set('s-oh-eq',        th.ohEq  > 0 ? fmt(th.ohEq)   : '—');
   set('s-oh-eq-a',      hasActual && ac.ohEq  > 0 ? fmt(ac.ohEq)  : '—');
-  set('s-r-val',        th.rVal  > 0 ? fmt(th.rVal)   : '—');
+  set('s-r-val',        th.rVal  > 0 ? fmt(th.rVal)   : '—', rCls);
   set('s-r-val-a',      hasActual && ac.rVal  > 0 ? fmt(ac.rVal)  : '—');
   set('s-hsc',          th.hsc   > 0 ? `${fmt(th.hsc, 1)}%` : '—');
   set('s-hsc-a',        hasActual && ac.hsc   > 0 ? `${fmt(ac.hsc, 1)}%` : '—');
+  set('s-nco-pct',      th.ncoPct > 0 ? `${fmt(th.ncoPct, 2)}%` : '—', th.ncoPct > 0 ? 'cyan' : '');
+  set('s-nco-pct-a',    hasActual && ac.ncoPct > 0 ? `${fmt(ac.ncoPct, 2)}%` : '—');
   set('s-total-mass',   th.totalMass > 0 ? `${fmt(th.totalMass)} g` : '—');
   set('s-total-actual', hasActual ? `${fmt(ac.totalMass)} g` : '—');
   set('s-chain-eq',     th.chainEq  > 0 ? fmt(th.chainEq)  : '—');
   set('s-chain-eq-a',   hasActual && ac.chainEq  > 0 ? fmt(ac.chainEq)  : '—');
   set('s-hydro-pct',    th.hydroPct > 0 ? `${fmt(th.hydroPct, 1)}%` : '—');
   set('s-hydro-pct-a',  hasActual && ac.hydroPct > 0 ? `${fmt(ac.hydroPct, 1)}%` : '—');
+  set('s-sh-ratio',     th.shRatio > 0 ? `${fmt(th.shRatio, 2)} : 1` : '—');
+
+  renderCompositionBar(th);
+  renderFormulaDiagnostics(th);
+}
+
+function renderCompositionBar() {
+  const wrap = document.getElementById('comp-bar-wrap');
+  const bar  = document.getElementById('comp-bar');
+  const leg  = document.getElementById('comp-legend');
+  if (!wrap || !bar || !leg) return;
+
+  const totalAll = reagents.reduce((s, r) => s + (r.mass || 0), 0);
+  if (totalAll <= 0) { wrap.style.display = 'none'; return; }
+
+  const byType = {};
+  for (const r of reagents) byType[r.type] = (byType[r.type] || 0) + (r.mass || 0);
+  const order = ['polyol', 'iso', 'chain', 'amine', 'hydro', 'solvent', 'other'];
+  const colors = {
+    polyol: 'var(--cyan)', iso: 'var(--amber)', chain: 'var(--green)',
+    amine: '#8b5cf6', hydro: '#f97316', solvent: '#a855f7', other: 'var(--text3)',
+  };
+
+  let barHtml = '', legHtml = '';
+  for (const t of order) {
+    if (!byType[t]) continue;
+    const pct = (byType[t] / totalAll) * 100;
+    barHtml += `<div class="comp-seg comp-seg-${t}" style="width:${pct.toFixed(2)}%" title="${TYPE_NAME[t]}: ${byType[t].toFixed(2)}g (${pct.toFixed(1)}%)"></div>`;
+    legHtml += `<span class="comp-legend-item"><span class="comp-dot" style="background:${colors[t]}"></span>${TYPE_NAME[t]} ${pct.toFixed(1)}%</span>`;
+  }
+  bar.innerHTML = barHtml;
+  leg.innerHTML = legHtml;
+  wrap.style.display = 'block';
+}
+
+function renderFormulaDiagnostics(th) {
+  const box = document.getElementById('formula-alerts');
+  if (!box) return;
+  if (!reagents.length) { box.innerHTML = ''; return; }
+
+  const msgs = [];
+  if (th.ohEq > 0 && th.ncoEq > 0) {
+    if (th.rVal < 1.0) {
+      msgs.push({ cls: 'bad', txt: `⚠️ 当前 R 值 (${th.rVal.toFixed(2)}) < 1.00，羟基过量，无法形成 NCO 封端预聚体。` });
+    } else if (th.rVal > 1.3) {
+      msgs.push({ cls: 'warn', txt: `💡 当前 R 值 (${th.rVal.toFixed(2)}) 较高，乳化阶段残余 NCO 与水副反应及发泡风险增加。` });
+    } else if (th.rVal >= 1.0 && th.rVal <= 1.15) {
+      msgs.push({ cls: 'good', txt: `✓ R 值 (${th.rVal.toFixed(2)}) 处于常见 WPU 工艺窗口 [1.00, 1.15]。` });
+    }
+  }
+  if (th.hydroPct > 0 && th.hydroPct < 2.5) {
+    msgs.push({ cls: 'warn', txt: `💡 亲水剂质量占比 (${th.hydroPct.toFixed(1)}%) 偏低，可能影响水相自乳化稳定性。` });
+  } else if (th.hydroPct > 8) {
+    msgs.push({ cls: 'warn', txt: `💡 亲水剂质量占比 (${th.hydroPct.toFixed(1)}%) 偏高，涂膜耐水性可能下降。` });
+  }
+  const hasHydro = reagents.some(r => r.type === 'hydro');
+  const hasTEA   = reagents.some(r => r.name.toUpperCase() === 'TEA');
+  if (hasHydro && !hasTEA && th.hydroEq > 0) {
+    const teaMass = (th.hydroEq / 2) * 101.19; // DMPA/DMBA: 1 COOH per 2 OH eq
+    msgs.push({ cls: 'info', txt: `🧪 提示：尚未添加中和剂 TEA（按 100% 中和度估算约需 TEA ${(teaMass).toFixed(2)} g / ${(teaMass / 0.726).toFixed(2)} mL）。` });
+  }
+  box.innerHTML = msgs.map(m => `<div class="formula-alert ${m.cls}">${m.txt}</div>`).join('');
 }
 
 /* ════════════════════════════════════════════════════
@@ -3469,8 +4235,15 @@ function updateSummary() {
 ════════════════════════════════════════════════════ */
 function updateSolidContent(val) {
   solidContent = parseFloat(val);
-  document.getElementById('sc-slider').value  = solidContent;
+  if (isNaN(solidContent) || solidContent <= 0) solidContent = 30;
+  const slider = document.getElementById('sc-slider');
+  if (slider) slider.value = Math.min(60, Math.max(15, solidContent));
+  const scInp = document.getElementById('sc-input');
+  if (scInp && document.activeElement !== scInp) scInp.value = solidContent;
   document.getElementById('sc-pct').textContent = solidContent.toFixed(2);
+  document.querySelectorAll('[data-sc-preset]').forEach(btn => {
+    btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.scPreset) - solidContent) < 0.01);
+  });
 
   const sm = solidMassOf(reagents);
   if (sm > 0) {
@@ -3522,7 +4295,7 @@ function goalSeek() {
   if (!r) return;
 
   const others   = reagents.filter(x => x.id !== reagentId);
-  const getMetric = c => target === 'r' ? c.rVal : c.hsc;
+  const getMetric = c => target === 'r' ? c.rVal : target === 'hsc' ? c.hsc : c.hydroPct;
   const compute   = mass => calcEquiv([...others, { ...r, mass }], false);
 
   const [vLo, vHi] = [getMetric(compute(0.001)), getMetric(compute(10000))];
@@ -3531,10 +4304,12 @@ function goalSeek() {
   }
 
   let lo = 0.001, hi = 10000, result = null;
+  let fLo = vLo - goalVal;
   for (let i = 0; i < 80; i++) {
-    const mid = (lo + hi) / 2, cv = getMetric(compute(mid));
-    if (Math.abs(cv - goalVal) < 1e-6) { result = mid; break; }
-    (cv - goalVal) * (getMetric(compute(lo)) - goalVal) < 0 ? (hi = mid) : (lo = mid);
+    const mid = (lo + hi) / 2, cv = getMetric(compute(mid)) - goalVal;
+    if (Math.abs(cv) < 1e-6) { result = mid; break; }
+    if (cv * fLo < 0) { hi = mid; }
+    else { lo = mid; fLo = cv; }
     result = mid;
   }
 
@@ -3545,8 +4320,8 @@ function goalSeek() {
     resultEl.style.display = 'block';
     resultEl.innerHTML = `
       <div style="margin-bottom:6px;">✅ 建议将 <strong>${esc(r.name)}</strong> 调整为：</div>
-      <div style="font-size:var(--f-2xl);font-weight:700;margin-bottom:6px;">${dispVal} ${dispUnit}</div>
-      <div style="font-size:var(--f-xs);color:var(--text2);">验证 → R = ${c.rVal.toFixed(2)}，HSC = ${c.hsc.toFixed(2)}%</div>`;
+      <div style="font-size:var(--f-2xl);font-weight:700;font-family:var(--mono);margin-bottom:6px;">${dispVal} ${dispUnit}</div>
+      <div style="font-size:var(--f-xs);color:var(--text2);font-family:var(--mono);">验证 → R = ${c.rVal.toFixed(3)}，HSC = ${c.hsc.toFixed(2)}%，亲水% = ${c.hydroPct.toFixed(2)}%</div>`;
     const applyBtn = document.createElement('button');
     applyBtn.className   = 'btn btn-green btn-sm';
     applyBtn.style.marginTop = '10px';
@@ -3605,13 +4380,47 @@ async function deleteProcessStep(id) {
   toast('步骤已删除');
 }
 
+async function applyStandardWpuTemplate() {
+  if (!confirm('将当前实验步骤替换为「标准 WPU 6 步合成工艺模板」？\n（步骤编号 s1~s6 的已有记录数据会保留对应关系）')) return;
+  processSteps = STANDARD_WPU_STEPS.map(s => ({ ...s }));
+  await saveProcessStepsToDB();
+  renderProcessSteps();
+  autoSave();
+  toast('已套用标准 WPU 工艺模板', 'success');
+}
+
+function editProcessStepTitle(id) {
+  const step = processSteps.find(s => s.id === id);
+  if (!step) return;
+  const title = prompt('修改步骤标题：', step.title);
+  if (title === null || !title.trim()) return;
+  const sub = prompt('修改步骤说明（可留空）：', step.sub || '');
+  step.title = title.trim();
+  if (sub !== null) step.sub = sub.trim();
+  saveProcessStepsToDB();
+  renderProcessSteps();
+  autoSave();
+}
+
+function moveProcessStep(idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= processSteps.length) return;
+  const tmp = processSteps[idx];
+  processSteps[idx] = processSteps[target];
+  processSteps[target] = tmp;
+  saveProcessStepsToDB();
+  renderProcessSteps();
+  autoSave();
+}
+
 function openAddStepModal() {
   const title = prompt(`请输入新步骤标题：`, `步骤 ${processSteps.length + 1}`);
   if (!title?.trim()) return;
   const sub = prompt('步骤说明（可选）：', '') || '';
-  processSteps.push({ id: `sc_${Date.now()}`, title: title.trim(), sub: sub.trim(), catalyst: false });
+  processSteps.push({ id: `sc_${nextUid()}`, title: title.trim(), sub: sub.trim(), catalyst: false });
   saveProcessStepsToDB();
   renderProcessSteps();
+  autoSave();
   toast('步骤已添加', 'success');
 }
 
@@ -3657,6 +4466,32 @@ function renderProcessSteps() {
       titleWrap.appendChild(titleEl);
     }
 
+    const editBtn = document.createElement('button');
+    editBtn.className         = 'btn btn-ghost btn-sm';
+    editBtn.style.padding     = '4px 6px';
+    editBtn.style.fontSize    = 'var(--f-xs)';
+    editBtn.title             = '编辑步骤标题';
+    editBtn.textContent       = '✏️';
+    editBtn.dataset.editStep  = step.id;
+
+    const upBtn = document.createElement('button');
+    upBtn.className           = 'btn btn-ghost btn-sm';
+    upBtn.style.padding       = '4px 6px';
+    upBtn.style.fontSize      = 'var(--f-xs)';
+    upBtn.title               = '上移步骤';
+    upBtn.textContent         = '↑';
+    upBtn.disabled            = idx === 0;
+    upBtn.dataset.moveStep    = `${idx}:-1`;
+
+    const downBtn = document.createElement('button');
+    downBtn.className         = 'btn btn-ghost btn-sm';
+    downBtn.style.padding     = '4px 6px';
+    downBtn.style.fontSize    = 'var(--f-xs)';
+    downBtn.title             = '下移步骤';
+    downBtn.textContent       = '↓';
+    downBtn.disabled          = idx === processSteps.length - 1;
+    downBtn.dataset.moveStep  = `${idx}:1`;
+
     const delBtn = document.createElement('button');
     delBtn.className         = 'btn btn-danger btn-sm btn-del-step';
     delBtn.style.padding     = '4px 8px';
@@ -3668,7 +4503,7 @@ function renderProcessSteps() {
     chevEl.className = 'step-chevron';
     chevEl.textContent = '▼';
 
-    hdr.append(numEl, titleWrap, delBtn, chevEl);
+    hdr.append(numEl, titleWrap, editBtn, upBtn, downBtn, delBtn, chevEl);
 
     // Toggle collapse on header click (not on buttons)
     hdr.addEventListener('click', e => {
@@ -3689,6 +4524,14 @@ function renderProcessSteps() {
       const field = inp.dataset.stepField;
       if (!stepData[step.id]) stepData[step.id] = {};
       stepData[step.id][field] = inp.type === 'checkbox' ? inp.checked : inp.value;
+      if (field === 'coolStart' || field === 'coolEnd') {
+        const durEl = body.querySelector('[data-cool-dur]');
+        if (durEl) {
+          const dur = calcTimeDuration(stepData[step.id].coolStart, stepData[step.id].coolEnd);
+          durEl.textContent = dur ? `耗时 ${dur}` : '';
+          durEl.style.display = dur ? 'inline-flex' : 'none';
+        }
+      }
       refreshStepDoneState(card, step.id);
       checkCardCompletion(); autoSave();
     });
@@ -3705,12 +4548,28 @@ function renderProcessSteps() {
       }
     });
 
-    // Photo area click
+    // Photo area, lightbox & "Now" time stamp clicks
     body.addEventListener('click', e => {
+      const nowBtn = e.target.closest('button[data-now-field]');
+      if (nowBtn) {
+        const field = nowBtn.dataset.nowField;
+        const inp = body.querySelector(`input[data-step-field="${field}"]`);
+        if (inp) {
+          inp.value = nowHHMM();
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        return;
+      }
       if (e.target.closest('.photo-area'))      { triggerPhoto(step.id); return; }
       if (e.target.closest('.photo-thumb-del')) {
         const btn = e.target.closest('.photo-thumb-del');
         removePhoto(step.id, parseInt(btn.dataset.idx));
+        return;
+      }
+      const thumbImg = e.target.closest('.photo-thumb img');
+      if (thumbImg) {
+        const cap = thumbImg.closest('.photo-thumb')?.querySelector('.photo-caption-chip')?.textContent || thumbImg.alt || '';
+        openLightbox(thumbImg.src, `${step.title} · ${cap}`);
       }
     });
 
@@ -3721,12 +4580,19 @@ function renderProcessSteps() {
   container.innerHTML = '';
   container.appendChild(frag);
 
-  // Single top-level delegator for reagent tags + step delete
+  // Single top-level delegator for reagent tags + step header actions
   const handler = e => {
-    const tag    = e.target.closest('.reagent-tag');
-    const delBtn = e.target.closest('[data-del-step]');
-    if (tag)    toggleReagentTag(tag.dataset.sid, tag.dataset.rid, tag);
-    if (delBtn) deleteProcessStep(delBtn.dataset.delStep);
+    const tag     = e.target.closest('.reagent-tag');
+    const delBtn  = e.target.closest('[data-del-step]');
+    const editBtn = e.target.closest('[data-edit-step]');
+    const moveBtn = e.target.closest('[data-move-step]');
+    if (tag)     toggleReagentTag(tag.dataset.sid, tag.dataset.rid, tag);
+    if (delBtn)  deleteProcessStep(delBtn.dataset.delStep);
+    if (editBtn) editProcessStepTitle(editBtn.dataset.editStep);
+    if (moveBtn) {
+      const [i, d] = moveBtn.dataset.moveStep.split(':').map(Number);
+      moveProcessStep(i, d);
+    }
   };
   container.addEventListener('click', handler);
   container._handler = handler;
@@ -3791,11 +4657,12 @@ function buildStepBodyHTML(step, data, stepIdx) {
     ? `<div style="padding:10px;background:var(--amber-dim);border:1px solid var(--amber);border-radius:var(--rs);color:var(--amber);font-size:var(--f-xs);margin-bottom:8px;">💡 请先在配方设计页添加原料</div>`
     : '';
 
+  const coolDur = calcTimeDuration(data.coolStart, data.coolEnd);
   return `
     <div class="form-grid-dense" style="margin-bottom:10px;">
       <div class="form-group"><label>反应温度 (°C)</label><input type="number" placeholder="80" value="${esc(data.temp||'')}" step="any" data-step-field="temp"></div>
       <div class="form-group"><label>搅拌转速 (rpm)</label><input type="number" placeholder="可选" value="${esc(data.rpm||'')}" step="any" data-step-field="rpm"></div>
-      <div class="form-group"><label>加料时间</label><input type="time" value="${esc(addTime)}" data-step-field="addTime"></div>
+      <div class="form-group"><label>加料时间</label><div class="time-input-wrap"><input type="time" value="${esc(addTime)}" data-step-field="addTime"><button type="button" class="btn-now" data-now-field="addTime" title="填入当前时间">此刻</button></div></div>
     </div>
     <div class="form-group" style="margin:10px 0;">
       <label>本步骤加入的原料 <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;">(点击勾选)</span></label>
@@ -3806,12 +4673,13 @@ function buildStepBodyHTML(step, data, stepIdx) {
     <div class="check-row">
       <input type="checkbox" id="cool-${esc(sid)}" ${data.needCool ? 'checked' : ''} data-step-field="needCool">
       <label for="cool-${esc(sid)}">需要调温步骤</label>
+      <span class="duration-chip" data-cool-dur style="display:${coolDur ? 'inline-flex' : 'none'};">${coolDur ? `耗时 ${coolDur}` : ''}</span>
     </div>
     <div data-cool-block style="display:${data.needCool ? 'block' : 'none'};">
       <div class="form-grid-dense" style="margin:8px 0;">
-        <div class="form-group"><label>调温开始</label><input type="time" value="${esc(data.coolStart||'')}" data-step-field="coolStart"></div>
+        <div class="form-group"><label>调温开始</label><div class="time-input-wrap"><input type="time" value="${esc(data.coolStart||'')}" data-step-field="coolStart"><button type="button" class="btn-now" data-now-field="coolStart">此刻</button></div></div>
         <div class="form-group"><label>目标温度 (°C)</label><input type="number" placeholder="40" value="${esc(data.coolTargetTemp||'')}" step="any" data-step-field="coolTargetTemp"></div>
-        <div class="form-group"><label>调温完成</label><input type="time" value="${esc(data.coolEnd||'')}" data-step-field="coolEnd"></div>
+        <div class="form-group"><label>调温完成</label><div class="time-input-wrap"><input type="time" value="${esc(data.coolEnd||'')}" data-step-field="coolEnd"><button type="button" class="btn-now" data-now-field="coolEnd">此刻</button></div></div>
       </div>
     </div>
     <div class="form-group" style="margin:10px 0;">
@@ -3846,8 +4714,10 @@ function toggleReagentTag(sid, ridStr, tagEl) {
   }
 
   updateSelectedSummary(sid);
+  refreshAllReagentTags(); // 同步刷新后续步骤的 (已用) 状态
   const card = document.getElementById(`scard-${sid}`);
   if (card) refreshStepDoneState(card, sid);
+  checkCardCompletion();
   autoSave();
 }
 
@@ -3998,13 +4868,7 @@ function loadState(s) {
   if (s.expNote)     document.getElementById('exp-note').value      = s.expNote;
   if (s.expOperator) document.getElementById('exp-operator').value  = s.expOperator;
   if (Array.isArray(s.reagents)) {
-    // 数据迁移：将历史数据中类型为'chain'的EDA自动转换为'amine'类型
-    reagents = s.reagents.map(r => {
-      if (r.name === 'EDA' && r.type === 'chain') {
-        return { ...r, type: 'amine' };
-      }
-      return r;
-    });
+    reagents = migrateReagents(s.reagents);
   }
   if (s.solidContent !== undefined) solidContent = s.solidContent;
   if (s.stepData && typeof s.stepData === 'object') stepData = s.stepData;
@@ -4027,9 +4891,13 @@ const _debouncedPersist = debounce(async () => {
   const state = getState();
   await WPU_DB.set('current', 'state', state).catch(console.error);
   saveCurrentExperiment();
+  setSaveStatus('saved');
 }, 600);
 
-function autoSave() { _debouncedPersist(); }
+function autoSave() {
+  setSaveStatus('saving');
+  _debouncedPersist();
+}
 
 function newExperiment() {
   if (!confirm('新建实验将开启新标签页，当前数据会保留。确认继续？')) return;
@@ -4064,7 +4932,13 @@ async function loadHistory() {
   }
   filterHistory();
   updateRptSelect();
+  updateHistoryCountBadge();
   await updateStorageInfo();
+}
+
+function updateHistoryCountBadge() {
+  const el = document.getElementById('nav-history-count');
+  if (el) el.textContent = String(historyData.length);
 }
 
 function _computeMainSystem(entry) {
@@ -4100,12 +4974,16 @@ function filterHistory() {
   const q      = document.getElementById('db-search').value.toLowerCase();
   const sort   = document.getElementById('db-sort').value;
   let filtered = historyData.filter(h =>
-    [h.expId, h.expOperator, h.mainSystem, h.expNote].some(v => (v || '').toLowerCase().includes(q))
+    [h.expId, h.expOperator, h.mainSystem, h.expNote, h.expDate].some(v => (v || '').toLowerCase().includes(q))
   );
   const [field, dir] = sort.split('-');
   filtered.sort((a, b) => {
     if (field === 'id') {
       const cmp = (a.expId || '').localeCompare(b.expId || '', undefined, { numeric: true });
+      return dir === 'desc' ? -cmp : cmp;
+    }
+    if (field === 'date') {
+      const cmp = (a.expDate || '').localeCompare(b.expDate || '');
       return dir === 'desc' ? -cmp : cmp;
     }
     const av = parseFloat(a[field === 'hsc' ? 'hsc' : 'rVal']) || 0;
@@ -4118,39 +4996,175 @@ function filterHistory() {
 function renderDBTable(data) {
   const tbody = document.getElementById('db-body');
   if (!data.length) {
-    tbody.innerHTML = '<tr><td colspan="9" class="db-empty">暂无记录</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="10" class="db-empty">暂无记录</td></tr>';
+    updateCompareBtn();
     return;
   }
   const frag = document.createDocumentFragment();
   for (const h of data) {
     const r      = parseFloat(h.rVal);
     const rClass = isNaN(r) ? '' : r < 0.95 ? 'cell-r-bad' : r > 1.15 ? 'cell-r-warn' : 'cell-r-good';
+    const checked = selectedHistoryIds.has(h.expId);
     const tr     = document.createElement('tr');
+    tr.dataset.expId = h.expId;
     tr.innerHTML = `
-      <td>${esc(h.expId)}</td>
-      <td>${h.expDate || '—'}</td>
+      <td style="text-align:center;"><input type="checkbox" class="db-row-chk" data-id="${esc(h.expId)}" ${checked ? 'checked' : ''} aria-label="选择 ${esc(h.expId)}"></td>
+      <td style="font-family:var(--mono);">${esc(h.expId)}</td>
+      <td style="font-family:var(--mono);">${esc(h.expDate || '—')}</td>
       <td>${esc(h.expOperator || '—')}</td>
       <td style="font-size:var(--f-xs);">${esc(h.mainSystem || '—')}</td>
-      <td class="${rClass}">${h.rVal || '—'}</td>
-      <td>${h.hsc || '—'}%</td>
-      <td>${h.solidContent || '—'}%</td>
-      <td style="font-size:var(--f-xs);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(h.expNote || '—')}</td>
+      <td class="${rClass}" style="font-family:var(--mono);">${esc(h.rVal || '—')}</td>
+      <td style="font-family:var(--mono);">${h.hsc != null && h.hsc !== '' ? esc(h.hsc) + '%' : '—'}</td>
+      <td style="font-family:var(--mono);">${h.solidContent != null && h.solidContent !== '' ? esc(h.solidContent) + '%' : '—'}</td>
+      <td style="font-size:var(--f-xs);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(h.expNote || '')}">${esc(h.expNote || '—')}</td>
       <td style="text-align:right;white-space:nowrap;">
-        <button class="btn btn-secondary btn-sm" data-action="edit" data-id="${esc(h.expId)}">✏️</button>
-        <button class="btn btn-danger    btn-sm" data-action="del"  data-id="${esc(h.expId)}">🗑️</button>
+        <button class="btn btn-secondary btn-sm" data-action="edit" data-id="${esc(h.expId)}" title="加载到编辑器">✏️</button>
+        <button class="btn btn-cyan      btn-sm" data-action="dup"  data-id="${esc(h.expId)}" title="复制为新实验">📋</button>
+        <button class="btn btn-danger    btn-sm" data-action="del"  data-id="${esc(h.expId)}" title="删除记录">🗑️</button>
       </td>`;
-    tr.addEventListener('click', () => viewReport(h.expId));
-    tr.addEventListener('click', e => {
-      const btn = e.target.closest('button[data-action]');
-      if (!btn) return;
-      e.stopPropagation();
-      if (btn.dataset.action === 'edit') loadFromHistory(btn.dataset.id);
-      if (btn.dataset.action === 'del')  deleteHistoryItem(btn.dataset.id);
-    });
     frag.appendChild(tr);
   }
   tbody.innerHTML = '';
   tbody.appendChild(frag);
+  updateCompareBtn();
+}
+
+function toggleSelectHistory(expId, checked) {
+  if (checked) selectedHistoryIds.add(expId);
+  else selectedHistoryIds.delete(expId);
+  updateCompareBtn();
+}
+
+function toggleSelectAllHistory(checked) {
+  document.querySelectorAll('#db-body input.db-row-chk').forEach(chk => {
+    chk.checked = checked;
+    if (checked) selectedHistoryIds.add(chk.dataset.id);
+    else selectedHistoryIds.delete(chk.dataset.id);
+  });
+  updateCompareBtn();
+}
+
+function updateCompareBtn() {
+  const validIds = new Set(historyData.map(h => h.expId));
+  for (const id of Array.from(selectedHistoryIds)) {
+    if (!validIds.has(id)) selectedHistoryIds.delete(id);
+  }
+  const n = selectedHistoryIds.size;
+  const cntEl = document.getElementById('compare-count');
+  const btn = document.getElementById('compare-selected-btn');
+  if (cntEl) cntEl.textContent = String(n);
+  if (btn) btn.disabled = n < 2;
+}
+
+function duplicateHistoryToTab(expId) {
+  const entry = historyData.find(h => h.expId === expId);
+  if (!entry) { toast('记录未找到', 'error'); return; }
+  const fresh = makeDefaultExp();
+  fresh.expOperator = entry.expOperator || '';
+  fresh.expNote = entry.expNote ? `${entry.expNote} (基于 ${expId})` : `基于 ${expId}`;
+  fresh.reagents = migrateReagents(entry.reagents || []).map(r => ({
+    ...r, id: nextUid(), actual: '', actualVol: '',
+  }));
+  fresh.solidContent = entry.solidContent ?? 30;
+  fresh.processSteps = Array.isArray(entry.processSteps)
+    ? JSON.parse(JSON.stringify(entry.processSteps))
+    : DEFAULT_PROCESS_STEPS.map(s => ({ ...s }));
+  experiments.push(fresh);
+  persistExperiments();
+  switchToExperiment(fresh.id);
+  switchPage('formula');
+  toast(`已基于 ${expId} 创建新实验 ${fresh.expId}`, 'success');
+}
+
+function _buildCompareData() {
+  const entries = historyData.filter(h => selectedHistoryIds.has(h.expId));
+  if (entries.length < 2) return null;
+  const stats = entries.map(e => {
+    const rList = migrateReagents(e.reagents || []);
+    const th = calcEquiv(rList, false);
+    const sm = solidMassOf(rList);
+    const sc = e.solidContent ?? 30;
+    const water = sm > 0 ? sm * (100 - sc) / sc : 0;
+    return { entry: e, rList, th, sm, sc, water };
+  });
+  const allReagentNames = [];
+  for (const s of stats) {
+    for (const r of s.rList) {
+      if (!allReagentNames.includes(r.name)) allReagentNames.push(r.name);
+    }
+  }
+  return { stats, allReagentNames };
+}
+
+function openCompareModal() {
+  const cmp = _buildCompareData();
+  if (!cmp) { toast('请至少选择 2 条实验进行对比', 'error'); return; }
+  const { stats, allReagentNames } = cmp;
+
+  const isDiff = vals => new Set(vals.map(v => String(v))).size > 1;
+
+  const metricRows = [
+    ['实验日期', stats.map(s => s.entry.expDate || '—')],
+    ['操作人', stats.map(s => s.entry.expOperator || '—')],
+    ['主体系', stats.map(s => s.entry.mainSystem || _computeMainSystem(s.entry))],
+    ['R 值 (NCO/OH)', stats.map(s => fmt(s.th.rVal, 3))],
+    ['HSC 硬段 (%)', stats.map(s => `${fmt(s.th.hsc, 1)}%`)],
+    ['剩余 %NCO', stats.map(s => s.th.ncoPct > 0 ? `${fmt(s.th.ncoPct, 2)}%` : '—')],
+    ['亲水基团 (%)', stats.map(s => `${fmt(s.th.hydroPct, 2)}%`)],
+    ['目标固含量 (%)', stats.map(s => `${s.sc}%`)],
+    ['固体总质量 (g)', stats.map(s => fmt(s.sm))],
+    ['理论加水量 (g)', stats.map(s => fmt(s.water))],
+    ['实验目的', stats.map(s => s.entry.expNote || '—')],
+  ];
+
+  const reagentRows = allReagentNames.map(name => [
+    `🧪 ${name}`,
+    stats.map(s => {
+      const r = s.rList.find(x => x.name === name);
+      if (!r) return '—';
+      const pct = s.sm > 0 && r.type !== 'solvent' ? ` (${(r.mass / s.sm * 100).toFixed(1)}%)` : '';
+      return `${fmt(r.mass)} g${pct}`;
+    }),
+  ]);
+
+  const allRows = [...metricRows, ...reagentRows];
+  const thead = `<tr><th>对比项</th>${stats.map(s => `<th>${esc(s.entry.expId)}</th>`).join('')}</tr>`;
+  const tbody = allRows.map(([label, vals]) => {
+    const diff = isDiff(vals);
+    return `<tr><td>${esc(label)}</td>${vals.map(v => `<td class="${diff ? 'compare-diff' : ''}">${esc(v)}</td>`).join('')}</tr>`;
+  }).join('');
+
+  document.getElementById('compare-body').innerHTML = `<table class="compare-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
+  openModal('compare-modal');
+}
+
+async function copyCompareMarkdown() {
+  const cmp = _buildCompareData();
+  if (!cmp) return;
+  const { stats, allReagentNames } = cmp;
+  const header = `| 对比项 | ${stats.map(s => s.entry.expId).join(' | ')} |`;
+  const sep = `| :--- | ${stats.map(() => ':---:').join(' | ')} |`;
+  const lines = [
+    header, sep,
+    `| 主体系 | ${stats.map(s => s.entry.mainSystem || _computeMainSystem(s.entry)).join(' | ')} |`,
+    `| R 值 | ${stats.map(s => fmt(s.th.rVal, 3)).join(' | ')} |`,
+    `| HSC (%) | ${stats.map(s => fmt(s.th.hsc, 1) + '%').join(' | ')} |`,
+    `| 亲水基团 (%) | ${stats.map(s => fmt(s.th.hydroPct, 2) + '%').join(' | ')} |`,
+    `| 固含量 (%) | ${stats.map(s => s.sc + '%').join(' | ')} |`,
+    `| 固体质量 (g) | ${stats.map(s => fmt(s.sm)).join(' | ')} |`,
+    `| 理论加水 (g) | ${stats.map(s => fmt(s.water)).join(' | ')} |`,
+    ...allReagentNames.map(name => `| ${name} | ${stats.map(s => {
+      const r = s.rList.find(x => x.name === name);
+      return r ? `${fmt(r.mass)} g` : '—';
+    }).join(' | ')} |`),
+  ];
+  const md = lines.join('\n');
+  try {
+    await navigator.clipboard.writeText(md);
+    toast('对比表格已复制为 Markdown', 'success');
+  } catch {
+    showCopyModal('📝 对比表格 Markdown', md);
+  }
 }
 
 async function viewReport(expId) {
@@ -4248,8 +5262,10 @@ async function clearHistory() {
   if (!confirm('确定清空所有历史记录？')) return;
   await WPU_DB.clear('history').catch(console.error);
   historyData = [];
+  selectedHistoryIds.clear();
   renderDBTable([]);
   updateRptSelect();
+  updateHistoryCountBadge();
   toast('历史已清空');
 }
 
@@ -4257,14 +5273,21 @@ async function deleteHistoryItem(expId) {
   if (!confirm(`确定删除实验 ${expId}？`)) return;
   await WPU_DB.delete('history', expId).catch(console.error);
   historyData = historyData.filter(h => h.expId !== expId);
+  selectedHistoryIds.delete(expId);
   filterHistory();
   updateRptSelect();
+  updateHistoryCountBadge();
   toast('已删除');
 }
 
 async function updateStorageInfo() {
   try {
-    const total = await WPU_DB.getStorageSize();
+    let total = 0;
+    if (navigator.storage?.estimate) {
+      const est = await navigator.storage.estimate();
+      if (est && typeof est.usage === 'number') total = est.usage;
+    }
+    if (!total) total = await WPU_DB.getStorageSize();
     const mb    = (total / 1024 / 1024).toFixed(2);
     const pct   = Math.min(total / (100 * 1024 * 1024) * 100, 100);
     document.getElementById('storage-used').textContent  = `${mb} MB`;
@@ -4410,6 +5433,162 @@ function renderReport(entry) {
       ${processHTML}
     </div>
     ${photosSection}`;
+}
+
+function buildMarkdownReport(entry) {
+  const rList = migrateReagents(entry.reagents || []);
+  const th = calcEquiv(rList, false);
+  const ac = calcEquiv(rList, true);
+  const hasActual = rList.some(r => parseFloat(r.actual) > 0);
+  const sm = solidMassOf(rList);
+  const asm = actualSolidMassOf(rList);
+  const sc = entry.solidContent || 30;
+  const water = sm > 0 ? sm * (100 - sc) / sc : 0;
+  const aw = parseFloat(entry.actualWater) || 0;
+  const actualSC = (asm > 0 && aw > 0) ? `${(asm / (asm + aw) * 100).toFixed(2)}%` : '—';
+  const steps = Array.isArray(entry.processSteps) ? entry.processSteps : processSteps;
+
+  const lines = [
+    `# WPU 实验记录：${entry.expId || '未命名'}`,
+    '',
+    `- **实验日期**：${entry.expDate || '—'}`,
+    `- **操作人**：${entry.expOperator || '—'}`,
+    `- **主体系**：${entry.mainSystem || _computeMainSystem(entry)}`,
+    `- **实验目的**：${entry.expNote || '—'}`,
+    '',
+    '## 一、原料配方',
+    '',
+    '| 原料 | 类型 | MW | f | 理论用量 | 实际用量 | 理论 Eq |',
+    '| :--- | :---: | :---: | :---: | :---: | :---: | :---: |',
+    ...rList.map(r => {
+      const thD = r.unit === 'mL' && r.vol ? `${r.vol} mL (${r.mass.toFixed(2)} g)` : `${r.mass} g`;
+      const am = parseFloat(r.actual) || 0;
+      const acD = r.actual ? (r.unit === 'mL' && r.actualVol ? `${r.actualVol} mL (${am.toFixed(2)} g)` : `${r.actual} g`) : '—';
+      const thEq = (r.f > 0 && r.eq != null) ? r.eq.toFixed(2) : '—';
+      return `| ${r.name} | ${TYPE_NAME[r.type] || r.type} | ${r.mw} | ${r.f} | ${thD} | ${acD} | ${thEq} |`;
+    }),
+    '',
+    '## 二、关键当量参数',
+    '',
+    '| 参数 | 理论值 | 实际值 |',
+    '| :--- | :---: | :---: |',
+    `| R 值 (NCO/OH) | ${fmt(th.rVal, 3)} | ${hasActual ? fmt(ac.rVal, 3) : '—'} |`,
+    `| HSC 硬段含量 | ${fmt(th.hsc, 1)}% | ${hasActual ? fmt(ac.hsc, 1) + '%' : '—'} |`,
+    `| 剩余 %NCO | ${th.ncoPct > 0 ? fmt(th.ncoPct, 2) + '%' : '—'} | ${hasActual && ac.ncoPct > 0 ? fmt(ac.ncoPct, 2) + '%' : '—'} |`,
+    `| 亲水基团含量 | ${fmt(th.hydroPct, 2)}% | ${hasActual ? fmt(ac.hydroPct, 2) + '%' : '—'} |`,
+    `| 固含量 | ${sc}% | ${actualSC} |`,
+    `| 固体总质量 | ${fmt(sm)} g | ${asm > 0 ? fmt(asm) + ' g' : '—'} |`,
+    `| 加水量 | ${fmt(water)} g | ${aw > 0 ? fmt(aw) + ' g' : '—'} |`,
+    '',
+    '## 三、合成工艺记录',
+    '',
+    ...steps.map((step, idx) => {
+      const d = (entry.stepData || {})[step.id] || {};
+      const parts = [];
+      if (d.temp) parts.push(`温度 ${d.temp}°C`);
+      if (d.rpm) parts.push(`转速 ${d.rpm} rpm`);
+      if (d.addTime) parts.push(`加料 ${d.addTime}`);
+      if (d.needCool) {
+        const dur = calcTimeDuration(d.coolStart, d.coolEnd);
+        parts.push(`调温 ${d.coolStart || '?'}→${d.coolEnd || '?'} (${d.coolTargetTemp ? d.coolTargetTemp + '°C' : ''}${dur ? ', ' + dur : ''})`);
+      }
+      const addedR = (d.addedReagents || []).map(rid => {
+        if (rid === 'water') return '水';
+        const r = rList.find(x => String(x.id) === String(rid));
+        return r ? `${r.name}(${r.unit === 'mL' ? `${((r.vol || r.mass) || 0).toFixed(2)}mL` : `${(r.mass || 0).toFixed(2)}g`})` : null;
+      }).filter(Boolean);
+      if (addedR.length) parts.push(`加料：${addedR.join(' + ')}`);
+      if (d.obs) parts.push(`现象：${d.obs}`);
+      return `${idx + 1}. **${step.title}**：${parts.length ? parts.join('；') : '（暂无记录）'}`;
+    }),
+  ];
+  return lines.join('\n');
+}
+
+async function copyReportMarkdown(entry = selectedReport) {
+  const target = entry || getState();
+  const md = buildMarkdownReport(target);
+  try {
+    await navigator.clipboard.writeText(md);
+    toast('Markdown 报告已复制到剪贴板', 'success');
+  } catch {
+    showCopyModal(`📝 Markdown 报告 — ${target.expId || '当前实验'}`, md);
+  }
+}
+
+async function exportFullBackup() {
+  const backup = {
+    type: 'wpu-full-backup',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    history: historyData,
+    customPresets: await getCustomPresets(),
+    prices: priceMap,
+    pricePresets: (await WPU_DB.get('config', 'pricePresets')) || {},
+    processSteps,
+  };
+  const json = JSON.stringify(backup, null, 2);
+  const fileName = `wpu_full_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  if (!await _downloadFile(fileName, json, 'application/json')) {
+    showCopyModal('💾 全量备份 JSON', json);
+  }
+}
+
+async function importFullBackup(input) {
+  const file = input.files[0]; if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data && data.type === 'wpu-full-backup') {
+      const hCount = Array.isArray(data.history) ? data.history.length : 0;
+      const pCount = Array.isArray(data.customPresets) ? data.customPresets.length : 0;
+      if (!confirm(`检测到 WPU 全量备份（含 ${hCount} 条历史记录、${pCount} 个自定义预设及价格配置）。\n将合并导入现有数据，继续？`)) {
+        input.value = ''; return;
+      }
+      if (Array.isArray(data.history) && data.history.length) await importHistoryArray(data.history);
+      if (Array.isArray(data.customPresets) && data.customPresets.length) {
+        const customs = await getCustomPresets();
+        for (const p of data.customPresets) {
+          if (p.name && !customs.some(c => c.name === p.name) && !BUILTIN_PRESETS.some(c => c.name === p.name)) customs.push(p);
+        }
+        await saveCustomPresets(customs);
+        await Promise.all([renderPresetBtns(), renderCustomPresetsList()]);
+      }
+      if (data.prices && typeof data.prices === 'object') {
+        priceMap = { ...priceMap, ...data.prices };
+        await savePrices();
+      }
+      if (data.pricePresets && typeof data.pricePresets === 'object') {
+        const existingPP = (await WPU_DB.get('config', 'pricePresets')) || {};
+        await WPU_DB.set('config', 'pricePresets', { ...existingPP, ...data.pricePresets });
+      }
+      input.value = '';
+      toast('全量备份已恢复', 'success');
+    } else if (Array.isArray(data)) {
+      await importHistoryArray(data);
+      input.value = '';
+    } else if (data && (data.expId || data.reagents)) {
+      await handleDroppedFile(file);
+      input.value = '';
+    } else {
+      toast('无法识别的备份文件格式', 'error');
+    }
+  } catch (err) {
+    toast('备份解析失败：' + err.message, 'error');
+  }
+}
+
+function openLightbox(src, caption = '') {
+  const lb = document.getElementById('photo-lightbox');
+  const img = document.getElementById('lightbox-img');
+  const cap = document.getElementById('lightbox-cap');
+  if (!lb || !img) return;
+  img.src = src;
+  if (cap) cap.textContent = caption;
+  lb.classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('photo-lightbox')?.classList.remove('open');
 }
 
 /* ════════════════════════════════════════════════════
@@ -4717,12 +5896,14 @@ function buildExcelWb(dataArr) {
 }
 
 async function exportToExcel() {
+  if (typeof XLSX === 'undefined') { toast('Excel 导出组件尚未加载（请检查网络）', 'error'); return; }
   if (!historyData.length) { toast('暂无历史记录', 'error'); return; }
   XLSX.writeFile(buildExcelWb(historyData), `wpu_history_${new Date().toISOString().slice(0, 10)}.xlsx`);
   toast(`已导出 ${historyData.length} 条记录`, 'success');
 }
 
 async function importFromExcel(input) {
+  if (typeof XLSX === 'undefined') { toast('Excel 解析组件尚未加载（请检查网络）', 'error'); return; }
   const file = input.files[0]; if (!file) return;
   try {
     const wb      = XLSX.read(new Uint8Array(await file.arrayBuffer()), { type: 'array' });
@@ -4766,6 +5947,7 @@ function selectBatchTxtFiles() {
 }
 
 async function convertTxtToExcel() {
+  if (typeof XLSX === 'undefined') { toast('Excel 导出组件尚未加载（请检查网络）', 'error'); return; }
   if (!batchTxtFiles.length) { toast('请先选择文件', 'error'); return; }
   const allData = [];
   for (const file of batchTxtFiles) {
@@ -4803,40 +5985,41 @@ function doExport(type) {
   closeModal('export-modal');
   if (type === 'json') exportJSON();
   else if (type === 'pdf') exportPDF();
+  else if (type === 'md') copyReportMarkdown(getState());
 }
 
 async function exportCurrentPDF() {
   if (!selectedReport) { toast('请先在报告页选择实验', 'error'); return; }
-  // Temporarily switch context to selected report
-  const snapshot = JSON.stringify({ reagents, solidContent, stepData, processSteps });
-  loadState(selectedReport);
-  if (selectedReport.processSteps) processSteps = JSON.parse(JSON.stringify(selectedReport.processSteps));
-  await exportPDF();
-  // Restore
-  const prev = JSON.parse(snapshot);
-  reagents = prev.reagents; solidContent = prev.solidContent; stepData = prev.stepData; processSteps = prev.processSteps;
-  renderProcessSteps();
+  await exportPDF(selectedReport, false);
 }
 
-async function exportPDF() {
+async function exportPDF(targetState = null, saveToHist = true) {
+  if (!window.jspdf || typeof html2canvas === 'undefined') {
+    toast('PDF 组件尚未加载完成（离线模式下暂不可用）', 'error');
+    return;
+  }
   const btn = document.getElementById('pdf-btn');
   if (btn) { btn.disabled = true; btn.textContent = '⏳ 生成中…'; }
 
   try {
-    const state     = getState();
-    await saveCurrentToHistory();
-    const th        = calcEquiv(reagents, false);
-    const ac        = calcEquiv(reagents, true);
-    const hasActual = reagents.some(r => parseFloat(r.actual) > 0);
-    const sm        = solidMassOf(reagents);
-    const asm       = actualSolidMassOf(reagents);
-    const water     = sm > 0 ? sm * (100 - solidContent) / solidContent : 0;
-    const awInput   = parseFloat(document.getElementById('sc-actual-water').value) || 0;
+    const state     = targetState ? JSON.parse(JSON.stringify(targetState)) : getState();
+    if (saveToHist && !targetState) await saveCurrentToHistory();
+    const rList     = migrateReagents(state.reagents || []);
+    const sData     = state.stepData || {};
+    const pSteps    = Array.isArray(state.processSteps) && state.processSteps.length ? state.processSteps : processSteps;
+    const scVal     = state.solidContent ?? 30;
+    const th        = calcEquiv(rList, false);
+    const ac        = calcEquiv(rList, true);
+    const hasActual = rList.some(r => parseFloat(r.actual) > 0);
+    const sm        = solidMassOf(rList);
+    const asm       = actualSolidMassOf(rList);
+    const water     = sm > 0 ? sm * (100 - scVal) / scVal : 0;
+    const awInput   = parseFloat(state.actualWater) || 0;
     const actualSC  = (asm > 0 && awInput > 0) ? `${(asm / (asm + awInput) * 100).toFixed(2)}%` : '—';
 
     const PX_PER_MM = 3.7795, CW_MM = 180, CW_PX = Math.round(CW_MM * PX_PER_MM * 1.5);
 
-    const fRows = reagents.map((r, i) => {
+    const fRows = rList.map((r, i) => {
       const thEq = (r.f > 0 && r.eq != null) ? r.eq.toFixed(2) : '—';
       const am   = parseFloat(r.actual) || 0;
       const acEq = (r.f > 0 && am > 0) ? calcEqSingle(am, r.mw, r.f).toFixed(2) : '—';
@@ -4861,7 +6044,7 @@ async function exportPDF() {
       ['HSC 硬段含量',  `${fmt(th.hsc, 1)}%`, hasActual ? `${fmt(ac.hsc, 1)}%` : '—'],
       ['固体总质量',    `${fmt(sm)} g`,   asm > 0 ? `${fmt(asm)} g` : '—'],
       ['加水量',        `${fmt(water)} g`, awInput > 0 ? `${fmt(awInput)} g` : '—'],
-      ['固含量',        `${solidContent}%`, actualSC],
+      ['固含量',        `${scVal}%`, actualSC],
       ['乳液总质量',    `${fmt(sm + water)} g`, (asm > 0 && awInput > 0) ? `${fmt(asm + awInput)} g` : '—'],
     ].map((row, i) => `<tr style="background:${i % 2 ? '#f8fafc' : '#fff'}">
       <td style="padding:4px 6px;border:1px solid #e2e8f0;font-weight:600;">${row[0]}</td>
@@ -4869,17 +6052,17 @@ async function exportPDF() {
       <td style="padding:4px 6px;border:1px solid #e2e8f0;text-align:center;${row[2] && row[2] !== '—' ? 'color:#16a34a;font-weight:600;' : ''}">${row[2]}</td>
     </tr>`).join('');
 
-    const stepRowsHTML = processSteps.map(step => {
-      const d       = stepData[step.id] || {};
+    const stepRowsHTML = pSteps.map(step => {
+      const d       = sData[step.id] || {};
       const params  = [d.temp ? `温度 ${d.temp}°C` : '', d.rpm ? `转速 ${d.rpm}rpm` : ''].filter(Boolean).join('，');
       const addTime = d.addTime || '';
       const times   = [addTime ? `加料 ${addTime}` : '', d.needCool && d.coolStart ? `调温开始 ${d.coolStart}` : '', d.needCool && d.coolEnd ? `调温完成 ${d.coolEnd}` : ''].filter(Boolean).join(' · ');
       const addedR  = (d.addedReagents || []).map(rid => {
         if (rid === 'water') return '💧水';
-        const r = reagents.find(x => String(x.id) === String(rid));
+        const r = rList.find(x => String(x.id) === String(rid));
         return r ? `${r.name}(${r.unit === 'mL' ? `${((r.vol || r.mass) || 0).toFixed(2)}mL` : `${(r.mass || 0).toFixed(2)}g`})` : null;
       }).filter(Boolean);
-      const reagentsStr = addedR.length ? `<div style="color:#059669;font-weight:500;">🧪 加入：${addedR.join(' + ')}</div>` : '';
+      const reagentsStr = addedR.length ? `<div style="color:#059669;font-weight:500;">🧪 加入：${esc(addedR.join(' + '))}</div>` : '';
       return `<tr>
         <td style="padding:4px 6px;border:1px solid #e2e8f0;font-weight:700;vertical-align:top;white-space:nowrap;">${esc(step.title)}</td>
         <td style="padding:4px 6px;border:1px solid #e2e8f0;line-height:1.7;font-size:22px;">
@@ -4922,8 +6105,8 @@ async function exportPDF() {
 
     // Photo appendix
     const allPhotos = [];
-    processSteps.forEach(step => {
-      (stepData[step.id]?.photos || []).filter(p => p?.data).forEach(p => allPhotos.push({ stepTitle: step.title, ...p }));
+    pSteps.forEach(step => {
+      (sData[step.id]?.photos || []).filter(p => p?.data).forEach(p => allPhotos.push({ stepTitle: step.title, ...p }));
     });
     if (allPhotos.length) {
       const titleC = await renderBlock(`<div style="${SH}">五、实验照片附录</div>`, CW_PX);
@@ -5008,43 +6191,63 @@ async function savePrices() {
   await WPU_DB.set('config', 'prices', priceMap);
 }
 
+function setCostMode(mode) {
+  costMode = mode;
+  document.getElementById('cost-mode-theory')?.classList.toggle('active', mode === 'theory');
+  document.getElementById('cost-mode-actual')?.classList.toggle('active', mode === 'actual');
+  renderCostPage();
+}
+
+function _costMassOf(r) {
+  if (costMode === 'actual') {
+    const a = parseFloat(r.actual);
+    return (!isNaN(a) && a > 0) ? a : r.mass;
+  }
+  return r.mass;
+}
+
 function renderCostPage() {
   const wrap = document.getElementById('cost-table-wrap');
   const summaryEl = document.getElementById('cost-summary');
+  const barWrap = document.getElementById('cost-bar-wrap');
 
   if (!reagents.length) {
     wrap.innerHTML = '<div class="empty-state"><div class="empty-icon">💰</div><div class="empty-text">请先添加原料到配方中</div></div>';
     summaryEl.style.display = 'none';
+    if (barWrap) barWrap.style.display = 'none';
     return;
   }
 
-  let html = '<table class="cost-table"><thead><tr><th>试剂</th><th>类型</th><th>质量</th><th>单价 (元/吨)</th><th>小计 (元)</th></tr></thead><tbody>';
-  let totalCost = 0, totalMass = 0;
+  let html = '<div style="overflow-x:auto;"><table class="cost-table"><thead><tr><th>试剂</th><th>类型</th><th>质量</th><th>单价 (元/吨)</th><th>小计 (元)</th><th>占比</th></tr></thead><tbody>';
 
   for (const r of reagents) {
     const price = priceMap[r.name] || 0;
-    const subtotal = price > 0 ? (r.mass * price / 1e6) : 0;
-    totalCost += subtotal;
-    totalMass += r.mass;
-    const typeLabel = { iso:'异氰酸酯', polyol:'聚醇', chain:'扩链剂', amine:'胺类', hydro:'亲水剂', solvent:'溶剂', other:'其他' }[r.type] || r.type;
-    html += `<tr>
+    const m = _costMassOf(r);
+    const subtotal = price > 0 ? (m * price / 1e6) : 0;
+    const typeLabel = { iso:'异氰酸酯', polyol:'多元醇', chain:'扩链剂', amine:'胺类', hydro:'亲水剂', solvent:'溶剂', other:'其他' }[r.type] || r.type;
+    html += `<tr data-cost-row-id="${r.id}">
       <td><strong>${esc(r.name)}</strong></td>
       <td><span class="type-badge type-${r.type}">${typeLabel}</span></td>
-      <td class="price-tag">${fmt(r.mass)} g</td>
+      <td class="price-tag">${fmt(m)} g</td>
       <td><input type="number" data-cost-name="${esc(r.name)}" value="${price || ''}" placeholder="输入单价" min="0" step="1"></td>
-      <td class="cost-subtotal" style="color:${subtotal > 0 ? 'var(--green)' : 'var(--text3)'}">${subtotal > 0 ? '¥' + subtotal.toFixed(4) : '—'}</td>
+      <td class="cost-subtotal" data-cost-sub="${r.id}" style="color:${subtotal > 0 ? 'var(--green)' : 'var(--text3)'}">${subtotal > 0 ? '¥' + subtotal.toFixed(4) : '—'}</td>
+      <td class="price-tag" data-cost-share="${r.id}">—</td>
     </tr>`;
   }
-  html += '</tbody></table>';
+  html += '</tbody></table></div>';
   wrap.innerHTML = html;
 
-  // Bind input events on price fields
+  // Bind input events on price fields — sync same-name reagents & live-update subtotals!
   wrap.querySelectorAll('input[data-cost-name]').forEach(inp => {
     inp.addEventListener('input', () => {
       const name = inp.dataset.costName;
       const val = parseFloat(inp.value);
       if (!isNaN(val) && val > 0) priceMap[name] = val;
       else delete priceMap[name];
+      // Sync duplicate reagent inputs with same name if any
+      wrap.querySelectorAll(`input[data-cost-name]`).forEach(other => {
+        if (other !== inp && other.dataset.costName === name) other.value = inp.value;
+      });
       updateCostCalc();
       savePrices();
       autoSave();
@@ -5058,14 +6261,56 @@ function renderCostPage() {
 
 function updateCostCalc() {
   let totalCost = 0, solidMass = 0;
+  const rows = [];
   for (const r of reagents) {
     const price = priceMap[r.name] || 0;
-    totalCost += r.mass * price / 1e6;
-    if (r.type !== 'solvent') solidMass += r.mass;
+    const m = _costMassOf(r);
+    const sub = price > 0 ? (m * price / 1e6) : 0;
+    totalCost += sub;
+    if (r.type !== 'solvent') solidMass += m;
+    rows.push({ r, sub });
+  }
+
+  // Update per-row subtotals and shares live
+  for (const { r, sub } of rows) {
+    const subEl = document.querySelector(`[data-cost-sub="${r.id}"]`);
+    if (subEl) {
+      subEl.textContent = sub > 0 ? '¥' + sub.toFixed(4) : '—';
+      subEl.style.color = sub > 0 ? 'var(--green)' : 'var(--text3)';
+    }
+    const shareEl = document.querySelector(`[data-cost-share="${r.id}"]`);
+    if (shareEl) {
+      shareEl.textContent = (sub > 0 && totalCost > 0) ? `${(sub / totalCost * 100).toFixed(1)}%` : '—';
+    }
+  }
+
+  // Update stacked cost breakdown bar
+  const barWrap = document.getElementById('cost-bar-wrap');
+  const barEl   = document.getElementById('cost-bar');
+  const legEl   = document.getElementById('cost-bar-legend');
+  if (barWrap && barEl && legEl) {
+    if (totalCost > 0) {
+      const palette = ['#3b82f6', '#f59e0b', '#10b981', '#8b5cf6', '#06b6d4', '#f97316', '#ec4899', '#64748b'];
+      const sorted = rows.filter(x => x.sub > 0).sort((a, b) => b.sub - a.sub);
+      barEl.innerHTML = sorted.map((x, i) => {
+        const pct = (x.sub / totalCost) * 100;
+        const col = palette[i % palette.length];
+        return `<div class="cost-bar-seg" style="width:${pct.toFixed(2)}%;background:${col}" title="${esc(x.r.name)}: ¥${x.sub.toFixed(4)} (${pct.toFixed(1)}%)"></div>`;
+      }).join('');
+      legEl.innerHTML = sorted.map((x, i) => {
+        const pct = (x.sub / totalCost) * 100;
+        const col = palette[i % palette.length];
+        return `<span class="comp-legend-item"><span class="comp-dot" style="background:${col}"></span>${esc(x.r.name)} ${pct.toFixed(1)}%</span>`;
+      }).join('');
+      barWrap.style.display = 'block';
+    } else {
+      barWrap.style.display = 'none';
+    }
   }
 
   const sc = solidContent || 30;
-  const water = solidMass > 0 ? solidMass * (100 - sc) / sc : 0;
+  const aw = parseFloat(document.getElementById('sc-actual-water')?.value) || 0;
+  const water = (costMode === 'actual' && aw > 0) ? aw : (solidMass > 0 ? solidMass * (100 - sc) / sc : 0);
   const emulsionMass = solidMass + water;
 
   function set(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
@@ -5091,6 +6336,7 @@ async function saveCostPreset() {
 async function loadCostPreset(name) {
   if (BUILTIN_PRICE_PRESETS[name]) {
     priceMap = { ...BUILTIN_PRICE_PRESETS[name] };
+    await savePrices();
     renderCostPage();
     toast('已加载方案: ' + name, 'success');
     return;
@@ -5098,12 +6344,14 @@ async function loadCostPreset(name) {
   const presets = (await WPU_DB.get('config', 'pricePresets')) || {};
   if (presets[name]) {
     priceMap = { ...presets[name] };
+    await savePrices();
     renderCostPage();
     toast('已加载方案: ' + name, 'success');
   }
 }
 
 async function deleteCostPreset(name) {
+  if (!confirm(`确定删除价格方案「${name}」？`)) return;
   const presets = (await WPU_DB.get('config', 'pricePresets')) || {};
   delete presets[name];
   await WPU_DB.set('config', 'pricePresets', presets);
@@ -5115,24 +6363,38 @@ async function renderCostPresets() {
   const presets = (await WPU_DB.get('config', 'pricePresets')) || {};
   const builtinKeys = Object.keys(BUILTIN_PRICE_PRESETS);
   const customKeys = Object.keys(presets);
-  let html = '';
-  // Built-in presets
-  for (const k of builtinKeys) {
-    html += `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);">
-      <span style="flex:1;font-size:var(--f-sm);color:var(--text2);">${esc(k)}</span>
-      <button class="btn btn-sm btn-secondary" onclick="loadCostPreset('${esc(k)}')">加载</button>
-    </div>`;
+  const frag = document.createDocumentFragment();
+
+  const addRow = (k, isBuiltin) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);';
+    const sp = document.createElement('span');
+    sp.style.cssText = `flex:1;font-size:var(--f-sm);${isBuiltin ? 'color:var(--text2);' : ''}`;
+    sp.textContent = k;
+    const loadBtn = document.createElement('button');
+    loadBtn.className = 'btn btn-sm btn-secondary';
+    loadBtn.textContent = '加载';
+    loadBtn.addEventListener('click', () => loadCostPreset(k));
+    row.append(sp, loadBtn);
+    if (!isBuiltin) {
+      const delBtn = document.createElement('button');
+      delBtn.className = 'btn btn-sm btn-danger';
+      delBtn.textContent = '删除';
+      delBtn.addEventListener('click', () => deleteCostPreset(k));
+      row.appendChild(delBtn);
+    }
+    frag.appendChild(row);
+  };
+
+  builtinKeys.forEach(k => addRow(k, true));
+  customKeys.forEach(k => addRow(k, false));
+
+  el.innerHTML = '';
+  if (!builtinKeys.length && !customKeys.length) {
+    el.innerHTML = '<div style="color:var(--text3);font-size:var(--f-sm);">暂无保存的方案</div>';
+  } else {
+    el.appendChild(frag);
   }
-  // User presets
-  for (const k of customKeys) {
-    html += `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);">
-      <span style="flex:1;font-size:var(--f-sm);">${esc(k)}</span>
-      <button class="btn btn-sm btn-secondary" onclick="loadCostPreset('${esc(k)}')">加载</button>
-      <button class="btn btn-sm btn-danger" onclick="deleteCostPreset('${esc(k)}')">删除</button>
-    </div>`;
-  }
-  if (!html) html = '<div style="color:var(--text3);font-size:var(--f-sm);">暂无保存的方案</div>';
-  el.innerHTML = html;
 }
 
 function exportPrices() {
@@ -5287,6 +6549,58 @@ function metricToColor(val, minV, maxV) {
   return [Math.round(a[0] + (b[0]-a[0])*f), Math.round(a[1] + (b[1]-a[1])*f), Math.round(a[2] + (b[2]-a[2])*f)];
 }
 
+/** Zero-allocation linear coefficient builder for ~100x faster heatmap evaluation.
+ *  Mathematically identical to calcEquiv(reagents, false).
+ */
+function _reagentLinearCoefs(r) {
+  if (!r || r.type === 'solvent') return { dNco: 0, dOh: 0, dHard: 0, dPoly: 0, dHydro: 0, dSolid: 0 };
+  const c = { dNco: 0, dOh: 0, dHard: 0, dPoly: 0, dHydro: 0, dSolid: 1 };
+  if (!r.f || !r.mw) return c;
+  const k = r.f / r.mw;
+  switch (r.type) {
+    case 'iso':    c.dNco = k;  c.dHard = 1; c.dPoly = 1; break;
+    case 'polyol': c.dOh  = k;  c.dPoly = 1; break;
+    case 'chain':  c.dOh  = k;  c.dHard = 1; c.dPoly = 1; break;
+    case 'amine':  c.dNco = -k; c.dHard = 1; c.dPoly = 1; break;
+    case 'hydro':  c.dOh  = k;  c.dHard = 1; c.dPoly = 1; c.dHydro = 1; break;
+  }
+  return c;
+}
+
+function _buildSweepModel(idA, idB) {
+  const base = { nco: 0, oh: 0, hard: 0, poly: 0, hydro: 0, solid: 0 };
+  let coefA = _reagentLinearCoefs(null);
+  let coefB = _reagentLinearCoefs(null);
+  for (const r of reagents) {
+    if (r.id === idA) { coefA = _reagentLinearCoefs(r); continue; }
+    if (idB && r.id === idB) { coefB = _reagentLinearCoefs(r); continue; }
+    const c = _reagentLinearCoefs(r);
+    const m = r.mass || 0;
+    base.nco   += c.dNco   * m;
+    base.oh    += c.dOh    * m;
+    base.hard  += c.dHard  * m;
+    base.poly  += c.dPoly  * m;
+    base.hydro += c.dHydro * m;
+    base.solid += c.dSolid * m;
+  }
+  return { base, coefA, coefB };
+}
+
+function _evalSweepModel(model, mA, mB) {
+  const { base, coefA, coefB } = model;
+  const nco   = base.nco   + coefA.dNco   * mA + coefB.dNco   * mB;
+  const oh    = base.oh    + coefA.dOh    * mA + coefB.dOh    * mB;
+  const hard  = base.hard  + coefA.dHard  * mA + coefB.dHard  * mB;
+  const poly  = base.poly  + coefA.dPoly  * mA + coefB.dPoly  * mB;
+  const hydro = base.hydro + coefA.dHydro * mA + coefB.dHydro * mB;
+  const solid = base.solid + coefA.dSolid * mA + coefB.dSolid * mB;
+  return {
+    rVal:     oh > 0 ? nco / oh : 0,
+    hsc:      poly > 0 ? (hard / poly) * 100 : 0,
+    hydroPct: solid > 0 ? (hydro / solid) * 100 : 0,
+  };
+}
+
 function drawHeatmap() {
   const canvas = document.getElementById('heatmap-canvas');
   const ctx = canvas.getContext('2d');
@@ -5297,7 +6611,7 @@ function drawHeatmap() {
     return;
   }
 
-  // 原有的试剂扫描模式
+  // 试剂扫描模式
   const idA = parseInt(document.getElementById('sweep-reagent-a').value);
   const idB = parseInt(document.getElementById('sweep-reagent-b').value);
   if (!idA) return;
@@ -5312,58 +6626,97 @@ function drawHeatmap() {
   const hiB = rB ? (parseFloat(document.getElementById('sweep-hi-b').value) || rB.mass * 2) : 1;
 
   // Layout constants — margins for axes
-  const ML = 56, MR = 60, MT = 8, MB = 40;  // left, right, top, bottom
-  const GW = 240, GH = rB ? 240 : 60;        // grid (heatmap) area
+  const ML = 56, MR = 64, MT = 10, MB = 42;
+  const GW = 240, GH = rB ? 240 : 60;
   const CW = ML + GW + MR;
   const CH = MT + GH + MB;
 
-  canvas.width  = CW * 2;   // 2x for sharpness on retina
+  canvas.width  = CW * 2;
   canvas.height = CH * 2;
-  canvas.style.width  = CW + 'px';
-  canvas.style.height = CH + 'px';
-  ctx.scale(2, 2);
+  canvas.style.width  = '100%';
+  canvas.style.maxWidth = CW + 'px';
+  canvas.style.height = 'auto';
 
-  // Compute grid values
+  // Build cached offscreen base canvas for instant 60fps crosshair updates
+  const baseCanvas = document.createElement('canvas');
+  baseCanvas.width = CW * 2;
+  baseCanvas.height = CH * 2;
+  const bctx = baseCanvas.getContext('2d');
+  bctx.scale(2, 2);
+
+  // Zero-allocation fast grid evaluation
+  const model = _buildSweepModel(idA, idB);
   const values = new Float32Array(GW * GH);
+  const rValues = new Float32Array(GW * GH);
   let minV = Infinity, maxV = -Infinity;
+  const spanA = hiA - loA, spanB = hiB - loB;
+  const invW = GW > 1 ? 1 / (GW - 1) : 0;
+  const invH = GH > 1 ? 1 / (GH - 1) : 0;
 
   for (let gy = 0; gy < GH; gy++) {
+    const mB = rB ? (loB + spanB * (GH - 1 - gy) * invH) : 0;
+    const rowOff = gy * GW;
     for (let gx = 0; gx < GW; gx++) {
-      const mA = loA + (hiA - loA) * gx / (GW - 1);
-      const mB = rB ? (loB + (hiB - loB) * (GH - 1 - gy) / (GH - 1)) : 0;
-      const testR = reagents.map(r => {
-        if (r.id === idA) return { ...r, mass: mA, eq: calcEqSingle(mA, r.mw, r.f) };
-        if (rB && r.id === idB) return { ...r, mass: mB, eq: calcEqSingle(mB, r.mw, r.f) };
-        return r;
-      });
-      const c = calcEquiv(testR, false);
+      const mA = loA + spanA * gx * invW;
+      const c = _evalSweepModel(model, mA, mB);
       const v = sweepMetric === 'r' ? c.rVal : sweepMetric === 'hsc' ? c.hsc : c.hydroPct;
-      values[gy * GW + gx] = v;
+      values[rowOff + gx] = v;
+      rValues[rowOff + gx] = c.rVal;
       if (v < minV) minV = v;
       if (v > maxV) maxV = v;
     }
   }
 
-  sweepCache = { loA, hiA, loB, hiB, GW, GH, values, minV, maxV, idA, idB, ML, MT, MR, MB, CW, CH };
-
   // -- Background --
-  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg3').trim() || '#f1f5f9';
-  ctx.fillRect(0, 0, CW, CH);
+  bctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg3').trim() || '#f1f5f9';
+  bctx.fillRect(0, 0, CW, CH);
 
   // -- Heatmap pixels into offscreen canvas --
   const offscreen = document.createElement('canvas');
   offscreen.width = GW; offscreen.height = GH;
   const octx = offscreen.getContext('2d');
   const imgData = octx.createImageData(GW, GH);
+  const showWindow = document.getElementById('sweep-window-show')?.checked;
   for (let i = 0; i < GW * GH; i++) {
-    const [r, g, b] = metricToColor(values[i], minV, maxV);
-    imgData.data[i*4]   = r;
-    imgData.data[i*4+1] = g;
-    imgData.data[i*4+2] = b;
-    imgData.data[i*4+3] = 255;
+    let [r, g, b] = metricToColor(values[i], minV, maxV);
+    // Subtle translucent emerald tint inside R in [1.00, 1.15] window
+    if (showWindow && rValues[i] >= 1.0 && rValues[i] <= 1.15) {
+      r = Math.round(r * 0.82 + 16 * 0.18);
+      g = Math.round(g * 0.82 + 230 * 0.18);
+      b = Math.round(b * 0.82 + 150 * 0.18);
+    }
+    imgData.data[i * 4]     = r;
+    imgData.data[i * 4 + 1] = g;
+    imgData.data[i * 4 + 2] = b;
+    imgData.data[i * 4 + 3] = 255;
   }
   octx.putImageData(imgData, 0, 0);
-  ctx.drawImage(offscreen, ML, MT, GW, GH);
+  bctx.drawImage(offscreen, ML, MT, GW, GH);
+
+  // -- Window boundary contours (R=1.00 & R=1.15) --
+  if (showWindow) {
+    bctx.strokeStyle = 'rgba(52,211,153,0.92)';
+    bctx.lineWidth = 1.4;
+    bctx.setLineDash([]);
+    for (const rBound of [1.0, 1.15]) {
+      bctx.beginPath();
+      for (let gy = 0; gy < GH - 1; gy++) {
+        for (let gx = 0; gx < GW - 1; gx++) {
+          const v00 = rValues[gy * GW + gx], v10 = rValues[gy * GW + gx + 1];
+          const v01 = rValues[(gy + 1) * GW + gx], v11 = rValues[(gy + 1) * GW + gx + 1];
+          if ((v00 - rBound) * (v10 - rBound) < 0) {
+            const t = (rBound - v00) / (v10 - v00);
+            bctx.moveTo(ML + gx + t, MT + gy); bctx.lineTo(ML + gx + t, MT + gy + 0.6);
+          }
+          if ((v00 - rBound) * (v01 - rBound) < 0) {
+            const t = (rBound - v00) / (v01 - v00);
+            bctx.moveTo(ML + gx, MT + gy + t); bctx.lineTo(ML + gx + 0.6, MT + gy + t);
+          }
+        }
+      }
+      bctx.stroke();
+    }
+  }
 
   // -- Contour lines --
   const showContour = document.getElementById('sweep-contour-show')?.checked;
@@ -5372,83 +6725,82 @@ function drawHeatmap() {
   if (showContour && contourCount > 0 && range > 0) {
     const contourStep = range / contourCount;
     const start = Math.ceil(minV / contourStep) * contourStep;
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 3]);
+    bctx.setLineDash([4, 3]);
     for (let level = start; level <= maxV; level += contourStep) {
       const isSpecial = (sweepMetric === 'r' && Math.abs(level - 1.0) < contourStep * 0.01);
-      ctx.strokeStyle = isSpecial ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.45)';
-      ctx.lineWidth = isSpecial ? 1.8 : 0.8;
-      ctx.beginPath();
+      bctx.strokeStyle = isSpecial ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.45)';
+      bctx.lineWidth = isSpecial ? 1.8 : 0.8;
+      bctx.beginPath();
       for (let gy = 0; gy < GH - 1; gy++) {
         for (let gx = 0; gx < GW - 1; gx++) {
-          const v00 = values[gy*GW+gx], v10 = values[gy*GW+gx+1];
-          const v01 = values[(gy+1)*GW+gx], v11 = values[(gy+1)*GW+gx+1];
+          const v00 = values[gy * GW + gx], v10 = values[gy * GW + gx + 1];
+          const v01 = values[(gy + 1) * GW + gx], v11 = values[(gy + 1) * GW + gx + 1];
           if ((v00 - level) * (v10 - level) < 0) {
             const t = (level - v00) / (v10 - v00);
-            ctx.moveTo(ML + gx + t, MT + gy);
-            ctx.lineTo(ML + gx + t, MT + gy + 0.5);
+            bctx.moveTo(ML + gx + t, MT + gy);
+            bctx.lineTo(ML + gx + t, MT + gy + 0.5);
           }
           if ((v00 - level) * (v01 - level) < 0) {
             const t = (level - v00) / (v01 - v00);
-            ctx.moveTo(ML + gx, MT + gy + t);
-            ctx.lineTo(ML + gx + 0.5, MT + gy + t);
+            bctx.moveTo(ML + gx, MT + gy + t);
+            bctx.lineTo(ML + gx + 0.5, MT + gy + t);
           }
           if ((v10 - level) * (v11 - level) < 0) {
             const t = (level - v10) / (v11 - v10);
-            ctx.moveTo(ML + gx + 1, MT + gy + t);
-            ctx.lineTo(ML + gx + 1, MT + gy + t + 0.5);
+            bctx.moveTo(ML + gx + 1, MT + gy + t);
+            bctx.lineTo(ML + gx + 1, MT + gy + t + 0.5);
           }
           if ((v01 - level) * (v11 - level) < 0) {
             const t = (level - v01) / (v11 - v01);
-            ctx.moveTo(ML + gx + t, MT + gy + 1);
-            ctx.lineTo(ML + gx + t + 0.5, MT + gy + 1);
+            bctx.moveTo(ML + gx + t, MT + gy + 1);
+            bctx.lineTo(ML + gx + t + 0.5, MT + gy + 1);
           }
         }
       }
-      ctx.stroke();
+      bctx.stroke();
     }
-    ctx.setLineDash([]);
-    ctx.lineWidth = 1;
+    bctx.setLineDash([]);
+    bctx.lineWidth = 1;
   }
 
   // -- Grid lines (5 divisions) --
   const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text3').trim() || '#94a3b8';
   const borderColor = getComputedStyle(document.documentElement).getPropertyValue('--border').trim() || '#e2e8f0';
-  ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 0.5;
+  bctx.strokeStyle = borderColor;
+  bctx.lineWidth = 0.5;
   const ticks = 5;
-  ctx.font = '10px IBM Plex Mono, monospace';
-  ctx.fillStyle = textColor;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
+  bctx.font = '10px IBM Plex Mono, monospace';
+  bctx.fillStyle = textColor;
+  bctx.textAlign = 'center';
+  bctx.textBaseline = 'top';
   for (let i = 0; i <= ticks; i++) {
     const x = ML + GW * i / ticks;
     const val = loA + (hiA - loA) * i / ticks;
-    ctx.beginPath(); ctx.moveTo(x, MT); ctx.lineTo(x, MT + GH); ctx.stroke();
-    ctx.fillText(val.toFixed(1), x, MT + GH + 4);
+    bctx.beginPath(); bctx.moveTo(x, MT); bctx.lineTo(x, MT + GH); bctx.stroke();
+    bctx.fillText(val.toFixed(1), x, MT + GH + 4);
   }
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'middle';
+  bctx.textAlign = 'right';
+  bctx.textBaseline = 'middle';
   for (let i = 0; i <= ticks; i++) {
     const y = MT + GH * i / ticks;
     const val = rB ? (hiB - (hiB - loB) * i / ticks) : 0;
-    ctx.beginPath(); ctx.moveTo(ML, y); ctx.lineTo(ML + GW, y); ctx.stroke();
-    if (rB) ctx.fillText(val.toFixed(1), ML - 4, y);
+    bctx.beginPath(); bctx.moveTo(ML, y); bctx.lineTo(ML + GW, y); bctx.stroke();
+    if (rB) bctx.fillText(val.toFixed(1), ML - 4, y);
   }
 
-  // -- Axis labels --
-  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text2').trim() || '#64748b';
-  ctx.font = '11px Noto Sans SC, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  ctx.fillText(esc(rA.name) + ' (g)', ML + GW / 2, MT + GH + 22);
+  // -- Axis labels (raw text, NOT HTML-escaped!) --
+  bctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text2').trim() || '#64748b';
+  bctx.font = '11px Noto Sans SC, sans-serif';
+  bctx.textAlign = 'center';
+  bctx.textBaseline = 'top';
+  bctx.fillText(rA.name + ' (g)', ML + GW / 2, MT + GH + 22);
   if (rB) {
-    ctx.save();
-    ctx.translate(12, MT + GH / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.textBaseline = 'middle';
-    ctx.fillText(esc(rB.name) + ' (g)', 0, 0);
-    ctx.restore();
+    bctx.save();
+    bctx.translate(12, MT + GH / 2);
+    bctx.rotate(-Math.PI / 2);
+    bctx.textBaseline = 'middle';
+    bctx.fillText(rB.name + ' (g)', 0, 0);
+    bctx.restore();
   }
 
   // -- Colorbar --
@@ -5456,34 +6808,60 @@ function drawHeatmap() {
   for (let i = 0; i < cbH; i++) {
     const t = 1 - i / (cbH - 1);
     const [r, g, b] = metricToColor(minV + (maxV - minV) * t, minV, maxV);
-    ctx.fillStyle = `rgb(${r},${g},${b})`;
-    ctx.fillRect(cbX, cbY + i, cbW, 1);
+    bctx.fillStyle = `rgb(${r},${g},${b})`;
+    bctx.fillRect(cbX, cbY + i, cbW, 1);
   }
-  ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(cbX, cbY, cbW, cbH);
-  // Colorbar labels
-  ctx.fillStyle = textColor;
-  ctx.font = '9px IBM Plex Mono, monospace';
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'top';
-  ctx.fillText(maxV.toFixed(2), cbX + cbW + 3, cbY);
-  ctx.textBaseline = 'bottom';
-  ctx.fillText(minV.toFixed(2), cbX + cbW + 3, cbY + cbH);
-  // Mid label
-  ctx.textBaseline = 'middle';
-  ctx.fillText(((minV + maxV) / 2).toFixed(2), cbX + cbW + 3, cbY + cbH / 2);
+  bctx.strokeStyle = borderColor;
+  bctx.lineWidth = 1;
+  bctx.strokeRect(cbX, cbY, cbW, cbH);
+  bctx.fillStyle = textColor;
+  bctx.font = '9px IBM Plex Mono, monospace';
+  bctx.textAlign = 'left';
+  bctx.textBaseline = 'top';
+  bctx.fillText(maxV.toFixed(2), cbX + cbW + 3, cbY);
+  bctx.textBaseline = 'bottom';
+  bctx.fillText(minV.toFixed(2), cbX + cbW + 3, cbY + cbH);
+  bctx.textBaseline = 'middle';
+  bctx.fillText(((minV + maxV) / 2).toFixed(2), cbX + cbW + 3, cbY + cbH / 2);
 
   // Update legend
   document.getElementById('heatmap-lo-label').textContent = minV.toFixed(2);
   document.getElementById('heatmap-hi-label').textContent = maxV.toFixed(2);
 
+  sweepCache = { mode: 'reagent', loA, hiA, loB, hiB, GW, GH, values, minV, maxV, idA, idB, ML, MT, MR, MB, CW, CH, baseCanvas };
+
+  // Composite base + crosshair onto visible canvas
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  ctx.drawImage(baseCanvas, 0, 0, CW, CH);
   drawCrosshairOverlay(ctx);
 }
 
 /* ════════════════════════════════════════════════════
-   参数扫描模式热力图绘制
+   参数扫描模式热力图绘制（连续三角光栅化，无空洞）
 ════════════════════════════════════════════════════ */
+function _rasterTri(x0, y0, a0, b0, x1, y1, a1, b1, x2, y2, a2, b2, GW, GH, massAOut, massBOut, hit) {
+  const minX = Math.max(0, Math.floor(Math.min(x0, x1, x2)));
+  const maxX = Math.min(GW - 1, Math.ceil(Math.max(x0, x1, x2)));
+  const minY = Math.max(0, Math.floor(Math.min(y0, y1, y2)));
+  const maxY = Math.min(GH - 1, Math.ceil(Math.max(y0, y1, y2)));
+  const denom = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2);
+  if (Math.abs(denom) < 1e-9) return;
+  const invD = 1 / denom;
+  for (let py = minY; py <= maxY; py++) {
+    for (let px = minX; px <= maxX; px++) {
+      const w0 = ((y1 - y2) * (px - x2) + (x2 - x1) * (py - y2)) * invD;
+      const w1 = ((y2 - y0) * (px - x2) + (x0 - x2) * (py - y2)) * invD;
+      const w2 = 1 - w0 - w1;
+      if (w0 >= -1e-4 && w1 >= -1e-4 && w2 >= -1e-4) {
+        const idx = py * GW + px;
+        massAOut[idx] = w0 * a0 + w1 * a1 + w2 * a2;
+        massBOut[idx] = w0 * b0 + w1 * b1 + w2 * b2;
+        hit[idx] = 1;
+      }
+    }
+  }
+}
+
 function drawParamScanHeatmap(ctx, canvas) {
   const idA = parseInt(document.getElementById('sweep-reagent-a').value);
   const idB = parseInt(document.getElementById('sweep-reagent-b').value);
@@ -5495,7 +6873,6 @@ function drawParamScanHeatmap(ctx, canvas) {
   const targetReagent = reagents.find(r => r.id === targetReagentId);
   if (!targetReagent) return;
 
-  // 读取参数范围
   const xLo = parseFloat(document.getElementById('param-x-lo').value) || paramScanConfig.xLo;
   const xHi = parseFloat(document.getElementById('param-x-hi').value) || paramScanConfig.xHi;
   const yLo = parseFloat(document.getElementById('param-y-lo').value) || paramScanConfig.yLo;
@@ -5504,141 +6881,136 @@ function drawParamScanHeatmap(ctx, canvas) {
   const xAxis = paramScanConfig.xAxis;
   const yAxis = paramScanConfig.yAxis;
 
-  // Layout constants - 使用和试剂扫描相同的尺寸
-  const ML = 56, MR = 65, MT = 8, MB = 40;
-  const GW = 200, GH = 200;  // 提高分辨率
+  const ML = 56, MR = 65, MT = 10, MB = 42;
+  const GW = 220, GH = 220;
   const CW = ML + GW + MR;
   const CH = MT + GH + MB;
 
   canvas.width  = CW * 2;
   canvas.height = CH * 2;
-  canvas.style.width  = CW + 'px';
-  canvas.style.height = CH + 'px';
-  ctx.scale(2, 2);
+  canvas.style.width  = '100%';
+  canvas.style.maxWidth = CW + 'px';
+  canvas.style.height = 'auto';
 
-  // 先建立试剂用量到参数的映射（正向计算，快速）
+  const baseCanvas = document.createElement('canvas');
+  baseCanvas.width = CW * 2;
+  baseCanvas.height = CH * 2;
+  const bctx = baseCanvas.getContext('2d');
+  bctx.scale(2, 2);
+
   const loA = parseFloat(document.getElementById('sweep-lo-a').value) || 0.01;
   const hiA = parseFloat(document.getElementById('sweep-hi-a').value) || rA.mass * 2;
   const loB = rB ? (parseFloat(document.getElementById('sweep-lo-b').value) || 0.01) : 0;
   const hiB = rB ? (parseFloat(document.getElementById('sweep-hi-b').value) || rB.mass * 2) : 0;
 
-  // 预计算正向映射表（使用较低分辨率）
-  const forwardMap = new Map();
-  const forwardSteps = 100; // 预计算精度
+  const model = _buildSweepModel(idA, idB);
+  const N = 120; // 120x120 mesh -> 14,400 fast evaluations (<2ms)
+  const stride = N + 1;
+  const meshGX = new Float32Array(stride * stride);
+  const meshGY = new Float32Array(stride * stride);
+  const meshMA = new Float32Array(stride * stride);
+  const meshMB = new Float32Array(stride * stride);
+  const xSpan = xHi - xLo || 1e-6;
+  const ySpan = yHi - yLo || 1e-6;
 
-  for (let i = 0; i <= forwardSteps; i++) {
-    for (let j = 0; j <= forwardSteps; j++) {
-      const mA = loA + (hiA - loA) * i / forwardSteps;
-      const mB = rB ? (loB + (hiB - loB) * j / forwardSteps) : 0;
-
-      const testR = reagents.map(r => {
-        if (r.id === idA) return { ...r, mass: mA };
-        if (rB && r.id === idB) return { ...r, mass: mB };
-        return r;
-      });
-      const c = calcEquiv(testR, false);
-
+  for (let i = 0; i <= N; i++) {
+    const mA = loA + (hiA - loA) * i / N;
+    for (let j = 0; j <= N; j++) {
+      const mB = rB ? (loB + (hiB - loB) * j / N) : 0;
+      const c = _evalSweepModel(model, mA, mB);
       const pv = getParamValue(c, xAxis);
       const py = getParamValue(c, yAxis);
-
-      // 使用字符串键来存储
-      const keyX = Math.round(pv * 100) / 100;
-      const keyY = Math.round(py * 10) / 10;
-      const key = `${keyX},${keyY}`;
-
-      forwardMap.set(key, { massA: mA, massB: mB, paramX: pv, paramY: py });
+      const k = i * stride + j;
+      meshGX[k] = (pv - xLo) / xSpan * (GW - 1);
+      meshGY[k] = (yHi - py) / ySpan * (GH - 1);
+      meshMA[k] = mA;
+      meshMB[k] = mB;
     }
   }
 
-  // 计算热图数据
   const values = new Float32Array(GW * GH);
   const massAValues = new Float32Array(GW * GH);
   const massBValues = new Float32Array(GW * GH);
-  let minV = Infinity, maxV = -Infinity;
-  let hasValidData = false;
+  const hit = new Uint8Array(GW * GH);
 
-  const paramNameX = xAxis === 'r' ? 'R值' : xAxis === 'hsc' ? 'HSC' : '亲水%';
-  const paramNameY = yAxis === 'r' ? 'R值' : yAxis === 'hsc' ? 'HSC' : '亲水%';
-
-  for (let gy = 0; gy < GH; gy++) {
-    for (let gx = 0; gx < GW; gx++) {
-      const targetX = xLo + (xHi - xLo) * gx / (GW - 1);
-      const targetY = yLo + (yHi - yLo) * (GH - 1 - gy) / (GH - 1);
-
-      // 在预计算表中查找最近的值
-      const keyX = Math.round(targetX * 100) / 100;
-      const keyY = Math.round(targetY * 10) / 10;
-      const key = `${keyX},${keyY}`;
-
-      let massA = 0, massB = 0;
-
-      if (forwardMap.has(key)) {
-        const result = forwardMap.get(key);
-        massA = result.massA;
-        massB = result.massB;
-        hasValidData = true;
-      }
-
-      // 计算显示值
-      let displayValue = 0;
-      if (targetReagent.id === idA) {
-        displayValue = massA;
-      } else if (targetReagent.id === idB) {
-        displayValue = massB;
-      } else {
-        displayValue = targetReagent.mass || 0;
-      }
-
-      values[gy * GW + gx] = displayValue;
-      massAValues[gy * GW + gx] = massA;
-      massBValues[gy * GW + gx] = massB;
-
-      if (displayValue > 0) {
-        if (displayValue < minV) minV = displayValue;
-        if (displayValue > maxV) maxV = displayValue;
-      }
+  // Rasterize each sample mesh quad as two triangles directly into parameter space (zero holes!)
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < N; j++) {
+      const k00 = i * stride + j;
+      const k10 = (i + 1) * stride + j;
+      const k01 = i * stride + j + 1;
+      const k11 = (i + 1) * stride + j + 1;
+      _rasterTri(
+        meshGX[k00], meshGY[k00], meshMA[k00], meshMB[k00],
+        meshGX[k10], meshGY[k10], meshMA[k10], meshMB[k10],
+        meshGX[k11], meshGY[k11], meshMA[k11], meshMB[k11],
+        GW, GH, massAValues, massBValues, hit
+      );
+      _rasterTri(
+        meshGX[k00], meshGY[k00], meshMA[k00], meshMB[k00],
+        meshGX[k11], meshGY[k11], meshMA[k11], meshMB[k11],
+        meshGX[k01], meshGY[k01], meshMA[k01], meshMB[k01],
+        GW, GH, massAValues, massBValues, hit
+      );
     }
   }
 
+  let minV = Infinity, maxV = -Infinity;
+  let hasValidData = false;
+  for (let i = 0; i < GW * GH; i++) {
+    if (!hit[i]) continue;
+    hasValidData = true;
+    const displayValue = targetReagent.id === idA
+      ? massAValues[i]
+      : (targetReagent.id === idB ? massBValues[i] : (targetReagent.mass || 0));
+    values[i] = displayValue;
+    if (displayValue > 0) {
+      if (displayValue < minV) minV = displayValue;
+      if (displayValue > maxV) maxV = displayValue;
+    }
+  }
+
+  const paramNameX = xAxis === 'r' ? 'R值' : xAxis === 'hsc' ? 'HSC (%)' : '亲水 (%)';
+  const paramNameY = yAxis === 'r' ? 'R值' : yAxis === 'hsc' ? 'HSC (%)' : '亲水 (%)';
+
   if (!hasValidData || minV === Infinity || maxV <= 0) {
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
     ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg3').trim() || '#f1f5f9';
     ctx.fillRect(0, 0, CW, CH);
     ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text3').trim() || '#94a3b8';
-    ctx.font = '14px Noto Sans SC, sans-serif';
+    ctx.font = '13px Noto Sans SC, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('参数范围超出可行域，请调整范围', CW / 2, CH / 2);
+    ctx.fillText('参数范围超出可行域，请调整范围或勾选自动计算', CW / 2, CH / 2);
     return;
   }
 
-  sweepCache = { mode: 'param', loA: xLo, hiA: xHi, loB: yLo, hiB: yHi, GW, GH, values, minV, maxV,
-                 massAValues, massBValues, xAxis, yAxis, targetReagentId, ML, MT, MR, MB, CW, CH };
-
   // -- Background --
-  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg3').trim() || '#f1f5f9';
-  ctx.fillRect(0, 0, CW, CH);
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  bctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg3').trim() || '#f1f5f9';
+  bctx.fillRect(0, 0, CW, CH);
 
   // -- Heatmap pixels --
   const offscreen = document.createElement('canvas');
   offscreen.width = GW; offscreen.height = GH;
   const octx = offscreen.getContext('2d');
   const imgData = octx.createImageData(GW, GH);
+  const bgRgb = isDark ? [30, 41, 59] : [236, 240, 245];
   for (let i = 0; i < GW * GH; i++) {
-    const v = values[i];
-    if (v > 0) {
-      const [r, g, b] = metricToColor(v, minV, maxV);
-      imgData.data[i*4]   = r;
-      imgData.data[i*4+1] = g;
-      imgData.data[i*4+2] = b;
-      imgData.data[i*4+3] = 255;
+    if (hit[i] && values[i] > 0) {
+      const [r, g, b] = metricToColor(values[i], minV, maxV);
+      imgData.data[i * 4]     = r;
+      imgData.data[i * 4 + 1] = g;
+      imgData.data[i * 4 + 2] = b;
+      imgData.data[i * 4 + 3] = 255;
     } else {
-      imgData.data[i*4]   = 240;
-      imgData.data[i*4+1] = 240;
-      imgData.data[i*4+2] = 240;
-      imgData.data[i*4+3] = 255;
+      imgData.data[i * 4]     = bgRgb[0];
+      imgData.data[i * 4 + 1] = bgRgb[1];
+      imgData.data[i * 4 + 2] = bgRgb[2];
+      imgData.data[i * 4 + 3] = 255;
     }
   }
   octx.putImageData(imgData, 0, 0);
-  ctx.drawImage(offscreen, ML, MT, GW, GH);
+  bctx.drawImage(offscreen, ML, MT, GW, GH);
 
   // -- Contour lines --
   const showContour = document.getElementById('sweep-contour-show')?.checked;
@@ -5647,147 +7019,161 @@ function drawParamScanHeatmap(ctx, canvas) {
   if (showContour && contourCount > 0 && range > 0) {
     const contourStep = range / contourCount;
     const start = Math.ceil(minV / contourStep) * contourStep;
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 3]);
+    bctx.setLineDash([4, 3]);
     for (let level = start; level <= maxV; level += contourStep) {
-      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-      ctx.lineWidth = 0.8;
-      ctx.beginPath();
+      bctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      bctx.lineWidth = 0.8;
+      bctx.beginPath();
       for (let gy = 0; gy < GH - 1; gy++) {
         for (let gx = 0; gx < GW - 1; gx++) {
-          const v00 = values[gy*GW+gx], v10 = values[gy*GW+gx+1];
-          const v01 = values[(gy+1)*GW+gx], v11 = values[(gy+1)*GW+gx+1];
+          const i00 = gy * GW + gx, i10 = i00 + 1, i01 = i00 + GW, i11 = i01 + 1;
+          if (!hit[i00] || !hit[i10] || !hit[i01] || !hit[i11]) continue;
+          const v00 = values[i00], v10 = values[i10], v01 = values[i01], v11 = values[i11];
           if ((v00 - level) * (v10 - level) < 0) {
             const t = (level - v00) / (v10 - v00);
-            ctx.moveTo(ML + gx + t, MT + gy);
-            ctx.lineTo(ML + gx + t, MT + gy + 0.5);
+            bctx.moveTo(ML + gx + t, MT + gy); bctx.lineTo(ML + gx + t, MT + gy + 0.5);
           }
           if ((v00 - level) * (v01 - level) < 0) {
             const t = (level - v00) / (v01 - v00);
-            ctx.moveTo(ML + gx, MT + gy + t);
-            ctx.lineTo(ML + gx + 0.5, MT + gy + t);
-          }
-          if ((v10 - level) * (v11 - level) < 0) {
-            const t = (level - v10) / (v11 - v10);
-            ctx.moveTo(ML + gx + 1, MT + gy + t);
-            ctx.lineTo(ML + gx + 1, MT + gy + t + 0.5);
-          }
-          if ((v01 - level) * (v11 - level) < 0) {
-            const t = (level - v01) / (v11 - v01);
-            ctx.moveTo(ML + gx + t, MT + gy + 1);
-            ctx.lineTo(ML + gx + t + 0.5, MT + gy + 1);
+            bctx.moveTo(ML + gx, MT + gy + t); bctx.lineTo(ML + gx + 0.5, MT + gy + t);
           }
         }
       }
-      ctx.stroke();
+      bctx.stroke();
     }
-    ctx.setLineDash([]);
-    ctx.lineWidth = 1;
+    bctx.setLineDash([]);
+    bctx.lineWidth = 1;
   }
 
   // -- Grid lines --
   const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text3').trim() || '#94a3b8';
   const borderColor = getComputedStyle(document.documentElement).getPropertyValue('--border').trim() || '#e2e8f0';
-  ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 0.5;
+  bctx.strokeStyle = borderColor;
+  bctx.lineWidth = 0.5;
   const ticks = 5;
-  ctx.font = '10px IBM Plex Mono, monospace';
-  ctx.fillStyle = textColor;
+  bctx.font = '10px IBM Plex Mono, monospace';
+  bctx.fillStyle = textColor;
 
-  // X-axis labels
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
+  bctx.textAlign = 'center';
+  bctx.textBaseline = 'top';
   for (let i = 0; i <= ticks; i++) {
     const x = ML + GW * i / ticks;
     const val = xLo + (xHi - xLo) * i / ticks;
-    ctx.beginPath(); ctx.moveTo(x, MT); ctx.lineTo(x, MT + GH); ctx.stroke();
+    bctx.beginPath(); bctx.moveTo(x, MT); bctx.lineTo(x, MT + GH); bctx.stroke();
     const fmtVal = xAxis === 'hsc' || xAxis === 'hydro' ? val.toFixed(1) : val.toFixed(2);
-    ctx.fillText(fmtVal, x, MT + GH + 4);
+    bctx.fillText(fmtVal, x, MT + GH + 4);
   }
 
-  // Y-axis labels
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'middle';
+  bctx.textAlign = 'right';
+  bctx.textBaseline = 'middle';
   for (let i = 0; i <= ticks; i++) {
     const y = MT + GH * i / ticks;
     const val = yHi - (yHi - yLo) * i / ticks;
-    ctx.beginPath(); ctx.moveTo(ML, y); ctx.lineTo(ML + GW, y); ctx.stroke();
+    bctx.beginPath(); bctx.moveTo(ML, y); bctx.lineTo(ML + GW, y); bctx.stroke();
     const fmtVal = yAxis === 'hsc' || yAxis === 'hydro' ? val.toFixed(1) : val.toFixed(2);
-    ctx.fillText(fmtVal, ML - 4, y);
+    bctx.fillText(fmtVal, ML - 4, y);
   }
 
   // -- Axis labels --
-  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text2').trim() || '#64748b';
-  ctx.font = '11px Noto Sans SC, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  ctx.fillText(paramNameX, ML + GW / 2, MT + GH + 22);
+  bctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text2').trim() || '#64748b';
+  bctx.font = '11px Noto Sans SC, sans-serif';
+  bctx.textAlign = 'center';
+  bctx.textBaseline = 'top';
+  bctx.fillText(paramNameX, ML + GW / 2, MT + GH + 22);
 
-  ctx.save();
-  ctx.translate(12, MT + GH / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.textBaseline = 'middle';
-  ctx.fillText(paramNameY, 0, 0);
-  ctx.restore();
+  bctx.save();
+  bctx.translate(12, MT + GH / 2);
+  bctx.rotate(-Math.PI / 2);
+  bctx.textBaseline = 'middle';
+  bctx.fillText(paramNameY, 0, 0);
+  bctx.restore();
 
   // -- Colorbar --
   const cbX = ML + GW + 12, cbW = 14, cbY = MT, cbH = GH;
   for (let i = 0; i < cbH; i++) {
     const t = 1 - i / (cbH - 1);
     const [r, g, b] = metricToColor(minV + (maxV - minV) * t, minV, maxV);
-    ctx.fillStyle = `rgb(${r},${g},${b})`;
-    ctx.fillRect(cbX, cbY + i, cbW, 1);
+    bctx.fillStyle = `rgb(${r},${g},${b})`;
+    bctx.fillRect(cbX, cbY + i, cbW, 1);
   }
-  ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(cbX, cbY, cbW, cbH);
+  bctx.strokeStyle = borderColor;
+  bctx.lineWidth = 1;
+  bctx.strokeRect(cbX, cbY, cbW, cbH);
 
-  // Colorbar labels
-  ctx.fillStyle = textColor;
-  ctx.font = '9px IBM Plex Mono, monospace';
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'top';
-  ctx.fillText(maxV.toFixed(2) + 'g', cbX + cbW + 3, cbY);
-  ctx.textBaseline = 'bottom';
-  ctx.fillText(minV.toFixed(2) + 'g', cbX + cbW + 3, cbY + cbH);
-  ctx.textBaseline = 'middle';
-  ctx.fillText(((minV + maxV) / 2).toFixed(2) + 'g', cbX + cbW + 3, cbY + cbH / 2);
+  bctx.fillStyle = textColor;
+  bctx.font = '9px IBM Plex Mono, monospace';
+  bctx.textAlign = 'left';
+  bctx.textBaseline = 'top';
+  bctx.fillText(maxV.toFixed(2) + 'g', cbX + cbW + 3, cbY);
+  bctx.textBaseline = 'bottom';
+  bctx.fillText(minV.toFixed(2) + 'g', cbX + cbW + 3, cbY + cbH);
+  bctx.textBaseline = 'middle';
+  bctx.fillText(((minV + maxV) / 2).toFixed(2) + 'g', cbX + cbW + 3, cbY + cbH / 2);
 
-  // Update legend
   document.getElementById('heatmap-lo-label').textContent = minV.toFixed(2) + 'g';
   document.getElementById('heatmap-hi-label').textContent = maxV.toFixed(2) + 'g';
+
+  sweepCache = {
+    mode: 'param', loA: xLo, hiA: xHi, loB: yLo, hiB: yHi, GW, GH, values, minV, maxV,
+    massAValues, massBValues, hit, xAxis, yAxis, targetReagentId, idA, idB, model, ML, MT, MR, MB, CW, CH, baseCanvas,
+  };
+
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  ctx.drawImage(baseCanvas, 0, 0, CW, CH);
+  drawCrosshairOverlay(ctx);
 }
 
 function drawCrosshairOverlay(ctx) {
   if (!sweepCache) return;
-  const { loA, hiA, loB, hiB, GW, GH, idA, idB, ML, MT } = sweepCache;
+  const { loA, hiA, loB, hiB, GW, GH, idB, ML, MT } = sweepCache;
 
   const massA = parseFloat(document.getElementById('sweep-slider-a').value);
   const massB = parseFloat(document.getElementById('sweep-slider-b').value);
 
-  const gx = (massA - loA) / (hiA - loA) * (GW - 1);
-  const gy = idB ? ((hiB - massB) / (hiB - loB) * (GH - 1)) : GH / 2;
+  let gx, gy;
+  if (sweepCache.mode === 'param' && sweepCache.model) {
+    const c = _evalSweepModel(sweepCache.model, massA, idB ? massB : 0);
+    const pv = getParamValue(c, sweepCache.xAxis);
+    const py = getParamValue(c, sweepCache.yAxis);
+    gx = (pv - loA) / ((hiA - loA) || 1) * (GW - 1);
+    gy = (hiB - py) / ((hiB - loB) || 1) * (GH - 1);
+  } else {
+    gx = (massA - loA) / ((hiA - loA) || 1) * (GW - 1);
+    gy = idB ? ((hiB - massB) / ((hiB - loB) || 1) * (GH - 1)) : GH / 2;
+  }
   const cx = ML + Math.max(0, Math.min(GW - 1, gx));
   const cy = MT + Math.max(0, Math.min(GH - 1, gy));
 
-  // Crosshair lines
-  ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.6)';
   ctx.lineWidth = 1;
   ctx.setLineDash([]);
   ctx.beginPath(); ctx.moveTo(ML, cy); ctx.lineTo(ML + GW, cy); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(cx, MT); ctx.lineTo(cx, MT + GH); ctx.stroke();
 
-  // Center marker
   ctx.fillStyle = '#fff';
-  ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+  ctx.strokeStyle = 'rgba(0,0,0,0.65)';
   ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 }
 
 function drawHeatmapCrosshair() {
-  // drawHeatmap() already calls drawCrosshairOverlay at the end,
-  // so a full redraw is all we need.
-  drawHeatmap();
+  // Instant 60fps blit from cached baseCanvas — zero pixel recalculation!
+  if (!sweepCache || !sweepCache.baseCanvas) { drawHeatmap(); return; }
+  const canvas = document.getElementById('heatmap-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  ctx.drawImage(sweepCache.baseCanvas, 0, 0, sweepCache.CW, sweepCache.CH);
+  drawCrosshairOverlay(ctx);
+}
+
+function exportHeatmapPNG() {
+  const canvas = document.getElementById('heatmap-canvas');
+  if (!canvas || !sweepCache) { toast('请先生成热力图', 'error'); return; }
+  const expId = (document.getElementById('exp-id')?.value || 'wpu').replace(/[/\\:*?"<>|]/g, '-');
+  canvas.toBlob(async blob => {
+    if (!blob) { toast('热力图导出失败', 'error'); return; }
+    await _downloadFile(`${expId}_heatmap_${sweepMode}.png`, blob, 'image/png');
+  }, 'image/png');
 }
 
 function handleHeatmapInteraction(clientX, clientY, isTap) {
@@ -5816,28 +7202,29 @@ function handleHeatmapInteraction(clientX, clientY, isTap) {
 
   // 根据模式显示不同的提示信息
   if (sweepCache.mode === 'param') {
-    // 参数扫描模式
-    const { loA, hiA, loB, hiB, xAxis, yAxis, massAValues, massBValues } = sweepCache;
+    const { loA, hiA, loB, hiB, xAxis, yAxis, massAValues, massBValues, hit } = sweepCache;
     const paramX = loA + (hiA - loA) * cgx / (GW - 1);
     const paramY = hiB - (hiB - loB) * cgy / (GH - 1);
-    const massA = massAValues[cgy * GW + cgx];
-    const massB = massBValues[cgy * GW + cgx];
+    const idx = cgy * GW + cgx;
+    const massA = massAValues[idx];
+    const massB = massBValues[idx];
+    const inDomain = hit ? !!hit[idx] : (massA > 0);
 
-    const paramNameX = xAxis === 'r' ? 'R' : xAxis === 'hsc' ? 'HSC' : '亲水%';
-    const paramNameY = yAxis === 'r' ? 'R' : yAxis === 'hsc' ? 'HSC' : '亲水%';
+    const fmtAxis = (axis, val) => axis === 'r' ? `R=${val.toFixed(2)}` : `${axis === 'hsc' ? 'HSC' : '亲水'}=${val.toFixed(1)}%`;
+    const msg = inDomain
+      ? `${fmtAxis(xAxis, paramX)}, ${fmtAxis(yAxis, paramY)} → ${fmt(v)}g`
+      : `${fmtAxis(xAxis, paramX)}, ${fmtAxis(yAxis, paramY)}（超出可行域）`;
 
-    tooltip.textContent = `${paramNameX}=${paramX.toFixed(2)}, ${paramNameY}=${paramY.toFixed(1)}% → ${fmt(v)}g`;
+    tooltip.textContent = msg;
+    document.getElementById('heatmap-hover-info').textContent = msg;
 
-    document.getElementById('heatmap-hover-info').textContent =
-      `${paramNameX}=${paramX.toFixed(2)}, ${paramNameY}=${paramY.toFixed(1)}% → ${fmt(v)}g`;
-
-    if (isTap && massA > 0 && massB > 0) {
+    if (isTap && inDomain && massA > 0) {
       document.getElementById('sweep-slider-a').value = massA;
-      document.getElementById('sweep-slider-b').value = massB;
+      if (sweepCache.idB && massB > 0) document.getElementById('sweep-slider-b').value = massB;
       document.getElementById('sweep-val-a').textContent = fmt(massA) + ' g';
-      document.getElementById('sweep-val-b').textContent = fmt(massB) + ' g';
+      if (sweepCache.idB && massB > 0) document.getElementById('sweep-val-b').textContent = fmt(massB) + ' g';
       updateSweepResults();
-      drawHeatmap();
+      drawHeatmapCrosshair();
     }
   } else {
     // 试剂扫描模式
@@ -5975,25 +7362,24 @@ function updateParamScanRanges() {
   const loB = rB ? (parseFloat(document.getElementById('sweep-lo-b').value) || 0.01) : 0;
   const hiB = rB ? (parseFloat(document.getElementById('sweep-hi-b').value) || rB.mass * 2) : 0;
 
-  // Sample the parameter space to find min/max
+  // Sample the parameter space with zero-allocation sweep model
+  const model = _buildSweepModel(idA, idB);
   let minR = Infinity, maxR = -Infinity;
   let minHSC = Infinity, maxHSC = -Infinity;
   let minHydro = Infinity, maxHydro = -Infinity;
 
-  const samples = 20;
+  const samples = 24;
   for (let i = 0; i <= samples; i++) {
+    const mA = loA + (hiA - loA) * i / samples;
     for (let j = 0; j <= samples; j++) {
-      const mA = loA + (hiA - loA) * i / samples;
       const mB = rB ? (loB + (hiB - loB) * j / samples) : 0;
-      const testR = reagents.map(r => {
-        if (r.id === idA) return { ...r, mass: mA };
-        if (rB && r.id === idB) return { ...r, mass: mB };
-        return r;
-      });
-      const c = calcEquiv(testR, false);
-      minR = Math.min(minR, c.rVal); maxR = Math.max(maxR, c.rVal);
-      minHSC = Math.min(minHSC, c.hsc); maxHSC = Math.max(maxHSC, c.hsc);
-      minHydro = Math.min(minHydro, c.hydroPct); maxHydro = Math.max(maxHydro, c.hydroPct);
+      const c = _evalSweepModel(model, mA, mB);
+      if (c.rVal < minR) minR = c.rVal;
+      if (c.rVal > maxR) maxR = c.rVal;
+      if (c.hsc < minHSC) minHSC = c.hsc;
+      if (c.hsc > maxHSC) maxHSC = c.hsc;
+      if (c.hydroPct < minHydro) minHydro = c.hydroPct;
+      if (c.hydroPct > maxHydro) maxHydro = c.hydroPct;
     }
   }
 
