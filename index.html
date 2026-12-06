@@ -5020,22 +5020,32 @@ function closeExperiment(expId, e) {
       { label: '取消', cls: 'btn-secondary' },
       { label: '直接关闭', cls: 'btn-danger', onClick: () => _performCloseExperiment(expId) },
       { label: '存入历史并关闭', cls: 'btn-primary', onClick: async () => {
-        if (exp.expId?.trim()) {
-          const rList = migrateReagents(exp.reagents || []);
-          const th = calcEquiv(rList, false);
-          const entry = {
-            ...exp,
-            reagents: rList,
-            rVal: th.rVal.toFixed(2),
-            hsc: th.hsc.toFixed(2),
-            mainSystem: _computeMainSystem(exp),
-            savedAt: new Date().toISOString(),
-          };
-          await WPU_DB.set('history', entry.expId, entry).catch(() => {});
+        if (!exp.expId?.trim()) {
+          if (currentExpId !== expId) switchToExperiment(expId);
+          switchPage('formula');
+          document.getElementById('exp-id')?.focus();
+          toast('请先填写实验编号后再归档', 'error');
+          return;
+        }
+        const rList = migrateReagents(exp.reagents || []);
+        const th = calcEquiv(rList, false);
+        const entry = {
+          ...exp,
+          reagents: rList,
+          rVal: th.rVal.toFixed(2),
+          hsc: th.hsc.toFixed(2),
+          mainSystem: _computeMainSystem(exp),
+          savedAt: new Date().toISOString(),
+        };
+        try {
+          await WPU_DB.set('history', entry.expId, entry);
           await loadHistory();
+        } catch (err) {
+          toast('归档失败，未关闭标签：' + (err?.message || '未知错误'), 'error');
+          return;
         }
         _performCloseExperiment(expId);
-        toast(`已归档并关闭 ${exp.expId || ''}`, 'success');
+        toast(`已归档并关闭 ${exp.expId}`, 'success');
       } },
     ]);
     return;
@@ -6114,12 +6124,15 @@ function applyFormulaScale() {
   const clearActual = !!document.getElementById('scale-clear-actual')?.checked &&
     document.getElementById('scale-clear-actual-wrap')?.style.display !== 'none';
   for (const r of reagents) {
-    if (r.unit === 'mL' && r.vol && r.density > 0) {
+    if (r.unit === 'mL' && r.vol > 0 && r.density > 0) {
       r.vol = Math.max(0.0001, Number((r.vol * factor).toFixed(4)));
       r.mass = Math.max(0.0001, Number((r.vol * r.density).toFixed(4)));
-    } else {
+    } else if (r.mass > 0) {
       r.mass = Math.max(0.0001, Number((r.mass * factor).toFixed(4)));
-      if (r.unit === 'mL' && r.vol) r.vol = Math.max(0.0001, Number((r.vol * factor).toFixed(4)));
+      if (r.unit === 'mL' && r.vol > 0) r.vol = Math.max(0.0001, Number((r.vol * factor).toFixed(4)));
+    } else {
+      r.mass = 0;
+      if (r.unit === 'mL') r.vol = 0;
     }
     if (clearActual) { r.actual = ''; r.actualVol = ''; }
     r.eq = calcEqSingle(r.mass, r.mw, r.f);
@@ -10667,8 +10680,9 @@ function solveAutoWindow(reagentList, freeIdSet, boundsById, win, objective, aut
   const minTotalSolid = model.base.solid + minFreeSolid;
   const maxTotalSolid = model.base.solid + maxFreeSolid;
 
+  const anchorScale = !win.mass && (model.base.solid < 1e-12 || activeKeys.length < n);
   let autoMassBand = null;
-  if (!win.mass && curTotalSolid > 1e-6) {
+  if (anchorScale && curTotalSolid > 1e-6) {
     const bLo = Math.max(model.base.solid + 1e-3, curTotalSolid * 0.85);
     const bHi = curTotalSolid * 1.15;
     if (bLo <= maxTotalSolid && bHi >= minTotalSolid) {
@@ -10678,9 +10692,9 @@ function solveAutoWindow(reagentList, freeIdSet, boundsById, win, objective, aut
   const effWin = autoMassBand ? { ...win, _implicitMass: autoMassBand } : win;
 
   const pool = [];
-  const evalAndPush = (xVec, tag) => {
+  const evalAndPush = (xVec, tag, winEval = effWin) => {
     const xC = Float64Array.from(xVec, (val, j) => Math.max(lo[j], Math.min(hi[j], val)));
-    const ev = _windowObj(model, xC, x0, effWin, effObjective);
+    const ev = _windowObj(model, xC, x0, winEval, effObjective);
     pool.push({
       x: xC, c: ev.c, viol: ev.viol, primary: ev.primary, score: ev.score,
       feasible: ev.viol <= 1e-8, tag,
@@ -10689,7 +10703,6 @@ function solveAutoWindow(reagentList, freeIdSet, boundsById, win, objective, aut
 
   evalAndPush(x0, 'current');
 
-  const anchorScale = !win.mass && (model.base.solid < 1e-12 || activeKeys.length < n);
   const mAnchor = Math.max(minTotalSolid + 1e-3, Math.min(maxTotalSolid - 1e-3, curTotalSolid > 1e-6 ? curTotalSolid : 100));
 
   for (let s = 0; s < targetSamples.length; s++) {
@@ -10719,7 +10732,24 @@ function solveAutoWindow(reagentList, freeIdSet, boundsById, win, objective, aut
     evalAndPush(opt.x, 'refined');
   }
 
-  const feas = pool.filter(p => p.feasible).sort((a, b) => a.primary - b.primary);
+  let feas = pool.filter(p => p.feasible).sort((a, b) => a.primary - b.primary);
+  // Never let implicit ±15% band falsely reject a feasible user window
+  if (!feas.length && autoMassBand) {
+    for (let s = 0; s < Math.min(targetSamples.length, 24); s++) {
+      const sys = _buildLinearSystem(model, targetSamples[s]);
+      const res = _solveLinearExactOrBox(sys.rows, sys.rhs, lo, hi, x0);
+      if (res.exact) evalAndPush(res.x, 'relaxed', win);
+      else if (res.xUnc) evalAndPush(res.xUnc, 'relaxed-clamp', win);
+    }
+    for (const item of pool) {
+      const ev = _windowObj(model, item.x, x0, win, effObjective);
+      item.viol = ev.viol;
+      item.primary = ev.primary;
+      item.score = ev.score;
+      item.feasible = ev.viol <= 1e-8;
+    }
+    feas = pool.filter(p => p.feasible).sort((a, b) => a.primary - b.primary);
+  }
   const src = feas.length ? feas : pool.sort((a, b) => a.viol - b.viol || a.primary - b.primary);
   const top = [];
   for (const thresh of [0.08, 0.03, 0.008]) {
